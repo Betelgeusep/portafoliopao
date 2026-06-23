@@ -1,19 +1,19 @@
 ---
-const technologies = [
-  "astro",
-  "vue",
-  "react",
-  "typeScript",
-  "tailwindcss",
-  "next",
-  "nodejs",
-  "HTML5",
-  "CSS3",
-  "javaScript",
-  "git",
-  "supabase",
-  "mysql",
-  "bash",
+const skills = [
+  "Network Security",
+  "Threat Detection",
+  "Ethical Hacking",
+  "Trustworthy AI",
+  "Cyber Resilience",
+  "Privacy & Ethics",
+  "Cisco CCST",
+  "Digital Trust",
+  "CTF",
+  "AI & Security",
+  "Linux",
+  "Wireshark",
+  "Human-centered Security",
+  "Bash",
 ];
 ---
 
@@ -23,22 +23,14 @@ const technologies = [
 
   <div class="flex animate-scroll w-max will-change-transform">
     {
-      [...technologies, ...technologies].map((tech, index) => (
-        <div 
+      [...skills, ...skills].map((skill, index) => (
+        <div
           class="flex items-center gap-2 pr-12 md:pr-20 group transition-all duration-300"
-          aria-hidden={index >= technologies.length ? "true" : "false"}
+          aria-hidden={index >= skills.length ? "true" : "false"}
         >
-          <img
-            src={`/svg/${tech}.svg`}
-            alt={tech}
-            class="h-7 w-auto object-contain transition-transform group-hover:scale-110 opacity-60"
-            width="30"
-            height="30"
-            loading={index < technologies.length ? "eager" : "lazy"}
-            decoding="async"
-          />
-          <span class="text-lg font-medium text-[var(--white-icon)] whitespace-nowrap">
-            {tech.charAt(0).toUpperCase() + tech.slice(1)}
+          <span class="text-[var(--sec)] opacity-60 text-lg">◆</span>
+          <span class="text-lg font-medium text-[var(--white-icon)] whitespace-nowrap group-hover:text-white transition-colors">
+            {skill}
           </span>
         </div>
       ))

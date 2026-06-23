@@ -1,0 +1,1007 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+---
+
+<Layout title="EDR in Bolivian SMEs | Research">
+  <Nav />
+
+  <main class="text-[var(--white)] max-w-4xl mx-auto py-16 px-2">
+
+    <!-- ── HEADER ─────────────────────────────────────────────────────────── -->
+    <div class="mb-8">
+      <div class="flex flex-wrap gap-2 mb-4">
+        <span class="text-xs px-3 py-1 rounded-full bg-[var(--sec)] text-black font-semibold">Bachelor's Thesis · TFG</span>
+        <span class="text-xs px-3 py-1 rounded-full border border-[#ffffff20] text-[var(--white-icon)]">Cybersecurity</span>
+        <span class="text-xs px-3 py-1 rounded-full border border-[#ffffff20] text-[var(--white-icon)]">EDR · Endpoint Detection</span>
+        <span class="text-xs px-3 py-1 rounded-full border border-[#ffffff20] text-[var(--white-icon)]">NIST CSF 2.0</span>
+        <span class="text-xs px-3 py-1 rounded-full border border-[#ffffff20] text-[var(--white-icon)]">Bolivia · LATAM</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold leading-tight mb-4">
+        Cyber Threat Analysis Using EDR Technology to Strengthen Information Security in Cochabamba SMEs
+      </h1>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--white-icon)]">
+        <span>Paola C. Medrano Pizarrozo</span>
+        <span class="text-[#ffffff30]">·</span>
+        <span>Universidad Privada Domingo Savio</span>
+        <span class="text-[#ffffff30]">·</span>
+        <span>Network &amp; Telecommunications Engineering</span>
+        <span class="text-[#ffffff30]">·</span>
+        <span>April – July 2024</span>
+      </div>
+      <p class="text-[#ffffff40] text-xs mt-1">Advisor: Lic. Vladimir Wilmar Rojas Condori</p>
+    </div>
+
+    <!-- ── RESEARCH CONTRIBUTION ─────────────────────────────────────────── -->
+    <section class="mb-8">
+      <div class="bg-[#0d1f2d] border border-[var(--sec)]/30 rounded-xl p-5">
+        <h2 class="text-[var(--sec)] text-xs font-semibold uppercase tracking-widest mb-3">Original contribution</h2>
+        <p class="text-[var(--white-icon)] text-sm leading-relaxed mb-4">
+          To my knowledge at time of writing, there was no published empirical study documenting a real EDR deployment in Bolivian SMEs, nor primary threat intelligence data from this specific LATAM context. This work contributes:
+        </p>
+        <div class="space-y-2">
+          {[
+            { n: "1", text: "A documented real-world EDR deployment across two operational SMEs — not a lab simulation — yielding original threat telemetry from 16 endpoints over 2 months." },
+            { n: "2", text: "The first NIST CSF 2.0 evaluation (106 subcategories) applied to micro-SMEs in Bolivia, establishing a reproducible baseline measurement methodology for this context." },
+            { n: "3", text: "Empirical evidence of the piracy → malware infection chain in resource-constrained environments: illegal software activators (KMSpico-type) as the dominant threat vector, accounting for the majority of trojan and cryptomining detections." },
+            { n: "4", text: "A practical security improvement algorithm designed specifically for SMEs with no prior security posture — bridging the gap between international standards (ISO/IEC 27001, NIST CSF, GDPR) and organizations that have no baseline to start from." },
+          ].map(c => (
+            <div class="flex gap-3 bg-[#ffffff05] rounded-lg px-3 py-2.5">
+              <span class="text-[var(--sec)] font-bold text-sm shrink-0">{c.n}</span>
+              <p class="text-[var(--white-icon)] text-xs leading-relaxed">{c.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RESEARCH QUESTIONS ─────────────────────────────────────────────── -->
+    <section class="mb-8">
+      <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+        <h2 class="text-[var(--sec)] text-xs font-semibold uppercase tracking-widest mb-3">Research questions</h2>
+        <div class="space-y-3">
+          {[
+            { rq: "RQ1", q: "What are the most prevalent cyber threats in Bolivian SMEs, and what are their primary entry vectors?", finding: "Trojans dominate (60.94%) in both companies; the primary vector is illegal software activators, not phishing or external exploitation as commonly assumed." },
+            { rq: "RQ2", q: "Can an EDR solution be successfully integrated into resource-constrained SMEs with existing legacy infrastructure?", finding: "Yes — deployment succeeded on all 16 accessible endpoints (x64, Windows 7–11), with three deployment methods adapted to constraints (USB, offline installer, email link)." },
+            { rq: "RQ3", q: "What security posture gaps exist in these SMEs, and how can they be addressed using international frameworks?", finding: "Both companies scored 1.5/4 on NIST CSF 2.0. Critical gaps: identity management, awareness training, incident response planning, and governance oversight." },
+            { rq: "RQ4", q: "Is EDR investment economically justified for SMEs with revenues under 1M Bs/year?", finding: "ROI of 173–801% — economically viable even for micro-enterprises when ransomware risk, cryptomining energy theft, and remediation costs are factored in." },
+          ].map(r => (
+            <div class="border border-[#ffffff08] rounded-lg p-3">
+              <div class="flex gap-2 items-start mb-1.5">
+                <span class="text-[var(--sec)] font-mono text-xs font-bold shrink-0">{r.rq}</span>
+                <p class="text-white text-xs font-medium leading-snug">{r.q}</p>
+              </div>
+              <p class="text-[var(--white-icon)] text-xs leading-relaxed pl-8"><span class="text-[var(--sec)] font-semibold">Finding: </span>{r.finding}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKILLS DEMONSTRATED ──────────────────────────────────────────── -->
+    <section class="mb-10">
+      <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+        <h2 class="text-[var(--sec)] text-xs font-semibold uppercase tracking-widest mb-4">Technical & research skills applied</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+          {[
+            { icon: "🛡", label: "EDR Deployment", sub: "Sangfor Endpoint Secure" },
+            { icon: "🔍", label: "Threat Analysis", sub: "Classification & triage" },
+            { icon: "📡", label: "Network Assessment", sub: "Port scanning, topology" },
+            { icon: "📋", label: "NIST CSF 2.0", sub: "106-subcategory eval." },
+            { icon: "🔐", label: "ISO/IEC 27001", sub: "Controls & governance" },
+            { icon: "💶", label: "Security Economics", sub: "ROI & cost-benefit" },
+            { icon: "🧩", label: "MITRE ATT&CK", sub: "Threat classification" },
+            { icon: "🔬", label: "Field Research", sub: "Interviews, observation" },
+          ].map(s => (
+            <div class="bg-[#101010] rounded-lg p-3 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">{s.icon}</span>
+              <div>
+                <p class="text-white text-xs font-semibold leading-tight">{s.label}</p>
+                <p class="text-[var(--white-icon)] text-[10px]">{s.sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── OVERVIEW ──────────────────────────────────────────────────────── -->
+    <section class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-6 mb-6">
+      <h2 class="text-[var(--sec)] text-xs font-semibold uppercase tracking-widest mb-3">Overview</h2>
+      <p class="text-[var(--white-icon)] leading-relaxed text-sm">
+        This is a field case study conducted as my final undergraduate thesis. Bolivian SMEs represent 44% of national GDP yet lack the resources and awareness to defend against modern cyber threats. I deployed <em>Sangfor Endpoint Secure</em> EDR on two real companies in Cochabamba, monitored their endpoints for two months, and applied the NIST CSF 2.0 framework to evaluate their security posture. Within these two companies I detected 234 malware instances, 2 APT-level indicators, and 632 suspicious PowerShell alerts — with trojans representing 60.94% of detections, primarily introduced through illegal software activators. I proposed a practical security improvement algorithm and demonstrated a positive ROI of 173–801% for EDR adoption at this scale.
+      </p>
+    </section>
+
+    <!-- ── SCOPE & LIMITATIONS ───────────────────────────────────────────── -->
+    <div class="bg-[#ffffff05] border border-[#ffffff10] rounded-xl px-4 py-4 mb-10 text-xs text-[var(--white-icon)]">
+      <p class="text-white font-semibold mb-2">Scope & Limitations</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {[
+          { label: "Sample size", text: "Two companies — findings describe these specific environments. Statistical generalization requires a larger sample across sectors and regions." },
+          { label: "Monitoring period", text: "Two months (May–July 2024). Seasonal threat patterns and long-term persistence of APT threats cannot be assessed from this window." },
+          { label: "NIST CSF scoring", text: "Derived from CEO/user interviews + EDR logs + direct observation. Scoring 106 subcategories via qualitative data introduces subjectivity." },
+          { label: "EDR coverage", text: "Company B: personal devices were excluded (permission denied), limiting completeness of the threat picture for that environment." },
+        ].map(l => (
+          <div>
+            <span class="text-[var(--sec)] font-semibold">{l.label}: </span>{l.text}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ── CONTEXT STATS ──────────────────────────────────────────────────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-2">Bolivia's Cybersecurity Landscape</h2>
+      <p class="text-[var(--white-icon)] text-sm mb-6">Bolivia ranks 140th out of 194 countries in the Global Cybersecurity Index — the worst performer in South America — yet SMEs drive 44% of GDP and 70% of private employment.</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4 text-center">
+          <p class="text-3xl font-bold text-[var(--sec)]">140°</p>
+          <p class="text-xs text-[var(--white-icon)] mt-1">Global Cybersecurity Index (194 countries)</p>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4 text-center">
+          <p class="text-3xl font-bold text-[var(--sec)]">60%+</p>
+          <p class="text-xs text-[var(--white-icon)] mt-1">of SMEs experienced a cyber incident in the past 2 years</p>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4 text-center">
+          <p class="text-3xl font-bold text-[var(--sec)]">84%</p>
+          <p class="text-xs text-[var(--white-icon)] mt-1">of attack victims received no guidance or support afterwards</p>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4 text-center">
+          <p class="text-3xl font-bold text-[var(--sec)]">43%</p>
+          <p class="text-xs text-[var(--white-icon)] mt-1">of 137B LATAM cyberattacks in 2023 targeted SMEs</p>
+        </div>
+      </div>
+      <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+        <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">Cyber risk exposure indicators in Bolivia (%)</h3>
+        <canvas id="contextChart" class="max-h-52"></canvas>
+      </div>
+    </section>
+
+    <!-- ── SME ENVIRONMENT PROFILE ────────────────────────────────────────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-2">SME Environment Profiles</h2>
+      <p class="text-[var(--white-icon)] text-sm mb-6">Understanding the technical environment is key to interpreting the threat findings. Both companies operate in Cochabamba's Cercado province with minimal IT governance.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+        <!-- Company A -->
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-semibold text-[var(--sec)]">Company A — Geotechnical Engineering</h3>
+            <span class="text-xs border border-[#ffffff20] text-[var(--white-icon)] px-2 py-0.5 rounded">12 endpoints</span>
+          </div>
+          <p class="text-[var(--white-icon)] text-xs mb-3 leading-relaxed">~10 years in operation. Provides soil studies, terrain stability analysis, foundation engineering, and geotechnical risk evaluation for national construction and infrastructure projects.</p>
+          <ul class="space-y-1.5 text-sm text-[var(--white-icon)]">
+            <li class="flex gap-2"><span class="text-[var(--sec)] shrink-0 text-xs">OS</span> Windows 7 Ultimate / 10 Pro / 11 Home — <strong class="text-white">most unpatched</strong></li>
+            <li class="flex gap-2"><span class="text-[var(--sec)] shrink-0 text-xs">Apps</span> AutoCAD, ArcGIS, Civil 3D, Geo5, RocScience, Plaxis, Surfer — <strong class="text-white">majority unlicensed</strong></li>
+            <li class="flex gap-2"><span class="text-[var(--sec)] shrink-0 text-xs">Network</span> PPPoE · Mikrotik Router + Switch · 192.168.0.0/24 · <strong class="text-white">flat (no segmentation)</strong></li>
+            <li class="flex gap-2"><span class="text-[var(--sec)] shrink-0 text-xs">Revenue</span> ~500,000 Bs/year</li>
+            <li class="flex gap-2 items-start"><span class="text-red-400 shrink-0 text-xs mt-0.5">⚠</span><span><strong class="text-red-300">Received lawsuit</strong> from an international company for delivering services using pirated software (AutoCAD activators)</span></li>
+          </ul>
+        </div>
+        <!-- Company B -->
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-semibold text-[var(--sec)]">Company B — Telecommunications</h3>
+            <span class="text-xs border border-[#ffffff20] text-[var(--white-icon)] px-2 py-0.5 rounded">4 endpoints</span>
+          </div>
+          <p class="text-[var(--white-icon)] text-xs mb-3 leading-relaxed">~5 years in operation. Designs, builds, and maintains telecom infrastructure: radio base stations, antenna installation, 5G SWAP upgrades, GPON fiber networks, and data centers. Expanding to Chile.</p>
+          <ul class="space-y-1.5 text-sm text-[var(--white-icon)]">
+            <li class="flex gap-2"><span class="text-[var(--sec)] shrink-0 text-xs">OS</span> Windows 7 Ultimate / 10 Pro / 11 Pro — <strong class="text-white">all unpatched</strong></li>
+            <li class="flex gap-2"><span class="text-[var(--sec)] shrink-0 text-xs">Apps</span> Office suite only — <strong class="text-white">Windows Security as sole protection</strong></li>
+            <li class="flex gap-2"><span class="text-[var(--sec)] shrink-0 text-xs">Network</span> ISP TIGO · TP-Link Router · DHCP · 192.168.1.0/24 · <strong class="text-white">flat (no segmentation)</strong></li>
+            <li class="flex gap-2"><span class="text-[var(--sec)] shrink-0 text-xs">Revenue</span> ~600,000 Bs/year</li>
+            <li class="flex gap-2 items-start"><span class="text-red-400 shrink-0 text-xs mt-0.5">⚠</span><span><strong class="text-red-300">Replaced server hardware</strong> believing it was physically broken — EDR later revealed it was silently running cryptomining malware</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Network architecture risk -->
+      <div class="bg-[#0b0b0b] border border-red-900/30 rounded-xl p-5 mb-5">
+        <h3 class="text-xs font-semibold text-red-400 uppercase tracking-widest mb-3">Flat network architecture — unrestricted lateral movement</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <p class="text-[var(--white-icon)] text-xs leading-relaxed mb-3">Neither company implemented network segmentation. Every device sits on the same subnet with no VLAN, no firewall rules between workstations, and no VPN. A single compromised endpoint gives an attacker direct access to <strong class="text-white">all devices on the network</strong>, including the file server.</p>
+            <div class="space-y-1.5 text-xs text-[var(--white-icon)]">
+              <div class="flex justify-between border-b border-[#ffffff08] pb-1"><span>Company A</span><span class="font-mono text-white">PPPoE · Mikrotik · 192.168.0.0/24</span></div>
+              <div class="flex justify-between border-b border-[#ffffff08] pb-1"><span>Company B</span><span class="font-mono text-white">TIGO ISP · TP-Link · 192.168.1.0/24 (DHCP)</span></div>
+              <div class="flex justify-between"><span>Network segmentation</span><span class="text-red-400 font-semibold">None</span></div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            {[
+              { port: "3389 — RDP", risk: "Brute-force entry point", score: 95 },
+              { port: "445 — SMB", risk: "Ransomware spread (18 endpoints)", score: 92 },
+              { port: "135 — RPC", risk: "Remote code execution (18 endpoints)", score: 85 },
+              { port: "139/137/138 — NetBIOS", risk: "Legacy protocol leakage", score: 70 },
+              { port: "53 — DNS", risk: "Potential tunneling", score: 50 },
+            ].map(p => (
+              <div>
+                <div class="flex justify-between text-xs mb-0.5">
+                  <span class="font-mono text-white">{p.port}</span>
+                  <span class="text-[var(--white-icon)]">{p.risk}</span>
+                </div>
+                <div class="h-1 bg-[#ffffff08] rounded-full">
+                  <div class="h-full bg-red-500 rounded-full opacity-80" style={`width:${p.score}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Open ports & users -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">Risky open ports detected by EDR</h3>
+          <div class="space-y-2">
+            {[
+              { port: "3389 (RDP)", risk: "Remote desktop — brute-force target", score: 95 },
+              { port: "445 (SMB)", risk: "File sharing — ransomware vector (18 endpoints)", score: 90 },
+              { port: "135 (RPC)", risk: "Remote procedure calls (18 endpoints)", score: 85 },
+              { port: "139/138/137", risk: "NetBIOS — legacy protocol exposure", score: 70 },
+              { port: "53 (DNS)", risk: "DNS tunneling potential", score: 55 },
+            ].map(p => (
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-mono text-white">{p.port}</span>
+                  <span class="text-[var(--white-icon)]">{p.risk}</span>
+                </div>
+                <div class="h-1.5 bg-[#ffffff10] rounded-full">
+                  <div class="h-full bg-red-500 rounded-full" style={`width:${p.score}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">User & access management gaps</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-[#101010] rounded-lg p-3 text-center">
+              <p class="text-2xl font-bold text-red-400">89</p>
+              <p class="text-xs text-[var(--white-icon)]">total users across both companies</p>
+            </div>
+            <div class="bg-[#101010] rounded-lg p-3 text-center">
+              <p class="text-2xl font-bold text-red-400">36</p>
+              <p class="text-xs text-[var(--white-icon)]">inactive user accounts (40.4% of total)</p>
+            </div>
+            <div class="bg-[#101010] rounded-lg p-3 text-center">
+              <p class="text-2xl font-bold text-yellow-400">0%</p>
+              <p class="text-xs text-[var(--white-icon)]">endpoints with regular password rotation</p>
+            </div>
+            <div class="bg-[#101010] rounded-lg p-3 text-center">
+              <p class="text-2xl font-bold text-yellow-400">0%</p>
+              <p class="text-xs text-[var(--white-icon)]">endpoints with security policies defined</p>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--white-icon)] mt-3 leading-relaxed">Multiple admin accounts had weak or no passwords. No MFA implemented. Most endpoints connected to the internet without VPN or network segmentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── THREAT FINDINGS ────────────────────────────────────────────────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-2">Threat Intelligence Findings</h2>
+      <p class="text-[var(--white-icon)] text-sm mb-6">
+        The EDR monitored both companies from <strong class="text-white">May 1 – July 1, 2024</strong> (Company A) and <strong class="text-white">May 7 – July 1, 2024</strong> (Company B), detecting <strong class="text-white">234 malware instances</strong>, <strong class="text-white">2 APT-level threats</strong>, and <strong class="text-white">632 PowerShell alerts</strong>.
+      </p>
+
+      <!-- Detection totals -->
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4 text-center">
+          <p class="text-3xl font-bold text-[var(--sec)]">234</p>
+          <p class="text-xs text-[var(--white-icon)] mt-1">malware detections</p>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4 text-center">
+          <p class="text-3xl font-bold text-red-400">2</p>
+          <p class="text-xs text-[var(--white-icon)] mt-1">APT-level indicators (MITRE ATT&CK T1071, T1105)</p>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4 text-center">
+          <p class="text-3xl font-bold text-yellow-400">632</p>
+          <p class="text-xs text-[var(--white-icon)] mt-1">PowerShell suspicious alerts</p>
+        </div>
+      </div>
+
+      <!-- Donut + breakdown side by side -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">Malware type distribution — Companies A & B</h3>
+          <canvas id="threatChart"></canvas>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5 flex flex-col justify-between">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-3">Why trojans dominate (60.94%)</h3>
+          <p class="text-[var(--white-icon)] text-sm leading-relaxed mb-4">
+            The primary vector is <strong class="text-white">illegal software activators</strong> (e.g. KMSpico) used to activate unlicensed Windows and professional tools like AutoCAD. These activators bundle trojans that are indistinguishable from legitimate processes to traditional antivirus.
+          </p>
+          <ul class="space-y-2">
+            {[
+              { color: "bg-blue-500", label: "Trojan", count: "142", pct: "60.94%" },
+              { color: "bg-sky-400", label: "PUP Software", count: "36", pct: "15.45%" },
+              { color: "bg-pink-500", label: "Others (adware, hacktools)", count: "23", pct: "9.87%" },
+              { color: "bg-orange-500", label: "Cryptomining", count: "16", pct: "6.87%" },
+              { color: "bg-yellow-400", label: "Activator", count: "15", pct: "6.44%" },
+              { color: "bg-purple-500", label: "Backdoor Program", count: "2", pct: "0.86%" },
+            ].map(t => (
+              <li class="flex items-center gap-2 text-sm">
+                <span class={`w-2.5 h-2.5 rounded-full ${t.color} shrink-0`}></span>
+                <span class="text-[var(--white-icon)] flex-1">{t.label}</span>
+                <span class="font-mono text-white text-xs">{t.count}</span>
+                <span class="text-[var(--sec)] text-xs w-12 text-right">{t.pct}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Company-specific threats -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">Top threats — Company A (engineering)</h3>
+          <div class="space-y-2">
+            {[
+              { name: "Trojan.Agent.GAIU", count: 34, pct: 19.65 },
+              { name: "Trojan.Win32.Zpevdio.B", count: 22, pct: 12.72 },
+              { name: "Suspicious.Win32.Save.a", count: 16, pct: 9.25 },
+              { name: "Adware.Generic-Script.Save.*", count: 15, pct: 5.67 },
+              { name: "Application.Hacktool.ON", count: 12, pct: 6.94 },
+            ].map(t => (
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-mono text-[var(--white-icon)] truncate max-w-[65%]">{t.name}</span>
+                  <span class="text-white shrink-0">{t.count} ({t.pct}%)</span>
+                </div>
+                <div class="h-1.5 bg-[#ffffff10] rounded-full">
+                  <div class="h-full bg-blue-500 rounded-full" style={`width:${Math.min(t.pct * 4, 100)}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="text-[var(--white-icon)] text-xs mt-3">Most-affected endpoint: <strong class="text-white">DESKTOP-7FASG65</strong> (88 threats, 37.61%)</p>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">Top threats — Company B (administrative)</h3>
+          <div class="space-y-2">
+            {[
+              { name: "Adware.Win32.Save.MediaGet", count: 5, pct: 26.32 },
+              { name: "Application.Hacktool.KMSActivator.IN", count: 5, pct: 26.32 },
+              { name: "Adware.Win32.MediaGet.urwdg", count: 3, pct: 15.79 },
+              { name: "Application.Agent.BKD", count: 1, pct: 5.26 },
+              { name: "Trojan.GenericKD.40149531", count: 1, pct: 5.26 },
+            ].map(t => (
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-mono text-[var(--white-icon)] truncate max-w-[65%]">{t.name}</span>
+                  <span class="text-white shrink-0">{t.count} ({t.pct}%)</span>
+                </div>
+                <div class="h-1.5 bg-[#ffffff10] rounded-full">
+                  <div class="h-full bg-sky-400 rounded-full" style={`width:${Math.min(t.pct * 3, 100)}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="text-[var(--white-icon)] text-xs mt-3">Most-affected endpoint: <strong class="text-white">SERVER</strong> (admin permissions on all users)</p>
+        </div>
+      </div>
+
+      <!-- APT findings -->
+      <div class="bg-[#0b0b0b] border border-red-900/40 rounded-xl p-5 mb-6">
+        <h3 class="text-xs font-semibold text-red-400 uppercase tracking-widest mb-3">Advanced Persistent Threat (APT) Indicators — Company A only</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="border border-[#ffffff10] rounded-lg p-3">
+            <p class="font-mono text-white text-xs mb-1">DESKTOP-3VHFVU9 — <span class="text-red-400">HIGH</span></p>
+            <p class="text-[var(--white-icon)] text-xs leading-relaxed">MITRE ATT&CK <strong class="text-white">T1071</strong> (Application Layer Protocol): malicious traffic embedded inside <code class="bg-[#ffffff10] px-1 rounded">chrome.exe</code>, blending with normal web traffic to evade network detection.</p>
+          </div>
+          <div class="border border-[#ffffff10] rounded-lg p-3">
+            <p class="font-mono text-white text-xs mb-1">Gosler — <span class="text-yellow-400">MEDIUM</span></p>
+            <p class="text-[var(--white-icon)] text-xs leading-relaxed">MITRE ATT&CK <strong class="text-white">T1105</strong> (Ingress Tool Transfer): Java + Minecraft-based executable creation, 12 alerts. IOA indicator — early-stage exploitation attempt.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CRYPTOMINING DEEP DIVE ──────────────────────────────────────── -->
+      <div class="bg-[#0b0b0b] border border-orange-900/40 rounded-xl p-5 mb-6">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-orange-400">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </span>
+          <h3 class="text-sm font-bold text-orange-400 uppercase tracking-widest">Cryptomining: The Silent Performance Drain</h3>
+        </div>
+
+        <!-- The story -->
+        <div class="bg-[#1a1100] border border-orange-800/30 rounded-lg p-4 mb-5">
+          <p class="text-xs font-semibold text-orange-300 uppercase tracking-widest mb-2">Case study — Company B</p>
+          <p class="text-[var(--white-icon)] text-sm leading-relaxed">
+            Before this study, Company B noticed severe server performance degradation. With no security monitoring in place, the IT team concluded the hardware was physically failing and <strong class="text-white">replaced the entire server</strong>. The real culprit — cryptomining malware running silently in the background — was never identified and migrated to the new hardware. The EDR deployment finally revealed the truth: <strong class="text-orange-300">the machine was actively mining cryptocurrency for an unknown attacker</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+          <!-- Energy math -->
+          <div>
+            <h4 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-3">Energy consumption — calculated from the study</h4>
+            <div class="space-y-2 text-sm">
+              {[
+                { label: "Extra power per infected endpoint", value: "300 W", note: "cryptomining GPU/CPU overhead" },
+                { label: "Daily operation", value: "8 h/day", note: "working hours" },
+                { label: "Annual operation", value: "350 days", note: "excluding holidays" },
+                { label: "Extra consumption per endpoint", value: "840 kWh/yr", note: "300W × 8h × 350d ÷ 1000" },
+                { label: "Bolivia electricity cost", value: "0.60 Bs/kWh", note: "national average" },
+                { label: "Endpoints affected (Company A)", value: "2 PCs", note: "confirmed by EDR logs" },
+              ].map(r => (
+                <div class="flex justify-between items-start border-b border-[#ffffff08] pb-1.5">
+                  <div>
+                    <p class="text-[var(--white-icon)] text-xs">{r.label}</p>
+                    <p class="text-[#ffffff50] text-[10px]">{r.note}</p>
+                  </div>
+                  <span class="font-mono text-white text-sm shrink-0 ml-3">{r.value}</span>
+                </div>
+              ))}
+              <div class="bg-orange-900/30 border border-orange-700/40 rounded-lg p-3 mt-1">
+                <div class="flex justify-between items-center">
+                  <span class="text-orange-300 text-sm font-semibold">Annual electricity stolen</span>
+                  <span class="font-mono text-orange-300 text-lg font-bold">1,008 Bs</span>
+                </div>
+                <p class="text-[#ffffff50] text-xs mt-0.5">840 kWh × 0.60 Bs × 2 endpoints — paid by the company, mined for the attacker</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance impact + chart -->
+          <div>
+            <h4 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-3">Performance impact on endpoints</h4>
+            <canvas id="cryptoChart" class="max-h-44 mb-3"></canvas>
+            <div class="space-y-2 text-xs text-[var(--white-icon)]">
+              <div class="flex items-start gap-2">
+                <span class="text-orange-400 shrink-0 mt-0.5">→</span>
+                <span><strong class="text-white">CPU/GPU maxed out:</strong> legitimate engineering software (AutoCAD, Civil 3D, ArcGIS) became unusable on affected workstations — users experienced constant freezing.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-orange-400 shrink-0 mt-0.5">→</span>
+                <span><strong class="text-white">Invisible to legacy AV:</strong> cryptomining processes disguise themselves as normal system activity — Windows Security and Panda did not trigger any alert.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-orange-400 shrink-0 mt-0.5">→</span>
+                <span><strong class="text-white">File corruption:</strong> Company A reported files being corrupted due to malicious activity. The origin was unknown until EDR behavioral analysis traced it.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Piracy chain -->
+        <div>
+          <h4 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-3">The piracy → cryptomining infection chain</h4>
+          <div class="flex flex-wrap items-center gap-1 text-xs">
+            {[
+              { step: "1", label: "Download KMSpico / activator", color: "bg-red-900/60 border-red-700/40 text-red-300" },
+              { step: "→", label: "", color: "" },
+              { step: "2", label: "Trojan bundled silently installs", color: "bg-orange-900/60 border-orange-700/40 text-orange-300" },
+              { step: "→", label: "", color: "" },
+              { step: "3", label: "Cryptominer runs in background", color: "bg-yellow-900/60 border-yellow-700/40 text-yellow-300" },
+              { step: "→", label: "", color: "" },
+              { step: "4", label: "CPU/GPU consumed, system slows", color: "bg-amber-900/60 border-amber-700/40 text-amber-300" },
+              { step: "→", label: "", color: "" },
+              { step: "5", label: "IT replaces hardware (wrong diagnosis)", color: "bg-red-900/60 border-red-700/40 text-red-300" },
+            ].map(s => s.step === "→" ? (
+              <span class="text-[var(--white-icon)]">→</span>
+            ) : (
+              <div class={`border rounded-lg px-2.5 py-1.5 ${s.color}`}>
+                <span class="font-bold mr-1">{s.step}.</span>{s.label}
+              </div>
+            ))}
+          </div>
+          <p class="text-[#ffffff40] text-xs mt-2">Both companies used software activators (KMSpico-type) to bypass licensing for Windows, AutoCAD, Civil 3D, and Office. These were the primary entry point for both trojans and cryptominers.</p>
+        </div>
+      </div>
+
+      <!-- Detection timeline + detection engines -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">Incident frequency timeline (May – July 2024)</h3>
+          <canvas id="timelineChart" class="max-h-52"></canvas>
+          <p class="text-xs text-[var(--white-icon)] mt-2">Peak in early June caused by software activator usage. Detections drop after EDR containment measures.</p>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">Detections by Sangfor EDR engine</h3>
+          <canvas id="enginesChart" class="max-h-52"></canvas>
+          <p class="text-xs text-[var(--white-icon)] mt-2">Gene Analysis Engine caught the most threats. Multiple engines working in parallel detected malware missed by traditional AV.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── NIST CSF EVALUATION ────────────────────────────────────────────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-2">Security Posture: NIST CSF 2.0</h2>
+      <p class="text-[var(--white-icon)] text-sm mb-6">106 subcategories across 6 NIST functions were evaluated (0–4 scale). Both companies scored <strong class="text-white">1.5/4</strong>, indicating cybersecurity risk management is <em>not yet integrated</em> into organizational practices.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">NIST CSF score: current vs. 12-month target</h3>
+          <canvas id="nistChart" class="max-h-48"></canvas>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">Critical gap areas identified</h3>
+          <ul class="space-y-2 text-sm text-[var(--white-icon)]">
+            {[
+              "Identity Management & Access Control",
+              "Cybersecurity Awareness & Training",
+              "Continuous Security Monitoring",
+              "Incident Response Planning",
+              "Governance Oversight (GV.OV)",
+              "Identify Improvement processes (ID.IM)",
+            ].map(gap => (
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-red-400 shrink-0"></span>
+                {gap}
+              </li>
+            ))}
+          </ul>
+          <p class="text-xs text-[var(--white-icon)] mt-4 leading-relaxed">The most critical insight: neither company has a security policy, incident response plan, or cybersecurity committee. Technology alone (EDR) is not sufficient — governance must improve in parallel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ROI & COST-BENEFIT ─────────────────────────────────────────────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-6">Economic Viability</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">Return on Investment (%)</h3>
+          <canvas id="roiChart" class="max-h-52"></canvas>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+          <h3 class="text-xs font-semibold text-[var(--white-icon)] uppercase tracking-widest mb-4">Cost vs. Total Benefits (Bs.)</h3>
+          <canvas id="costBenefitChart" class="max-h-52"></canvas>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#0b0b0b] border border-[#38bdf820] rounded-xl p-5">
+          <p class="text-[var(--white-icon)] text-xs uppercase tracking-widest mb-1">Company A — 12 endpoints</p>
+          <p class="text-3xl font-bold text-[var(--sec)]">173.2% ROI</p>
+          <p class="text-[var(--white-icon)] text-xs mt-2">EDR cost: 7,056 Bs/yr · Benefits: 19,275 Bs · Ransomware risk avoided: 16,431 Bs</p>
+        </div>
+        <div class="bg-[#0b0b0b] border border-[#38bdf820] rounded-xl p-5">
+          <p class="text-[var(--white-icon)] text-xs uppercase tracking-widest mb-1">Company B — 4 endpoints</p>
+          <p class="text-3xl font-bold text-[var(--sec)]">801.6% ROI</p>
+          <p class="text-[var(--white-icon)] text-xs mt-2">EDR cost: 2,352 Bs/yr · Benefits: 21,205 Bs · Ransomware risk avoided: 18,349 Bs</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECURITY PLAN FLOWCHART ────────────────────────────────────────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-2">SME Security Improvement Algorithm</h2>
+      <p class="text-[var(--white-icon)] text-sm mb-6">
+        A step-by-step security algorithm was proposed for SMEs that have no existing security strategy. Starting from the NIST CSF assessment, it guides organizations to reach a score of 4.0/4 within 12 months, aligned with ISO/IEC 27001 and GDPR.
+      </p>
+
+      <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-6 overflow-x-auto">
+        <!-- Flowchart built in HTML/CSS -->
+        <div class="flex flex-col items-center gap-0 min-w-[320px]">
+
+          <!-- START -->
+          <div class="bg-[var(--sec)] text-black text-xs font-bold px-6 py-2 rounded-full">START</div>
+          <div class="w-px h-6 bg-[#ffffff30]"></div>
+
+          <!-- Step 1 -->
+          <div class="w-full max-w-sm bg-[#0d1f2d] border border-[var(--sec)] rounded-xl p-3 text-center">
+            <p class="text-[var(--sec)] text-xs font-bold uppercase tracking-widest mb-1">Step 1</p>
+            <p class="text-white text-sm font-semibold">NIST CSF 2.0 Assessment</p>
+            <p class="text-[var(--white-icon)] text-xs mt-1">Evaluate 106 subcategories across Govern, Identify, Protect, Detect, Respond, Recover</p>
+          </div>
+          <div class="w-px h-4 bg-[#ffffff30]"></div>
+
+          <!-- Decision diamond -->
+          <div class="bg-yellow-900/60 border border-yellow-500/50 rounded-lg px-5 py-2.5 text-center">
+            <p class="text-yellow-300 text-xs font-semibold">Score &lt; 2.0?</p>
+          </div>
+          <!-- YES arrow -->
+          <div class="flex gap-8 items-start mt-0">
+            <div class="flex flex-col items-center">
+              <div class="w-px h-4 bg-[#ffffff30]"></div>
+              <div class="bg-red-900/60 border border-red-500/40 rounded-lg px-3 py-2 text-center">
+                <p class="text-red-300 text-xs font-bold">YES → Critical Risk</p>
+                <p class="text-[var(--white-icon)] text-xs">Immediate containment:<br/>isolate compromised endpoints</p>
+              </div>
+            </div>
+          </div>
+          <div class="w-px h-4 bg-[#ffffff30]"></div>
+
+          <!-- Step 2 -->
+          <div class="w-full max-w-sm bg-[#0b0b0b] border border-[#ffffff20] rounded-xl p-3 text-center">
+            <p class="text-[var(--sec)] text-xs font-bold uppercase tracking-widest mb-1">Step 2</p>
+            <p class="text-white text-sm font-semibold">Deploy EDR Solution</p>
+            <p class="text-[var(--white-icon)] text-xs mt-1">Install agents on all endpoints. Observe 1 week without restrictions to establish baseline behavior.</p>
+          </div>
+          <div class="w-px h-4 bg-[#ffffff30]"></div>
+
+          <!-- Step 3 -->
+          <div class="w-full max-w-sm bg-[#0b0b0b] border border-[#ffffff20] rounded-xl p-3 text-center">
+            <p class="text-[var(--sec)] text-xs font-bold uppercase tracking-widest mb-1">Step 3</p>
+            <p class="text-white text-sm font-semibold">Activate EDR Protection Modules</p>
+            <div class="grid grid-cols-2 gap-1.5 mt-2">
+              {["Antimalware (all engines)", "Real-time Protection", "Anti-Ransomware Honeypot", "Brute-Force Detection", "WebShell Detection", "Hot Patching"].map(m => (
+                <span class="bg-[#ffffff08] text-[var(--white-icon)] text-xs px-2 py-1 rounded text-left">{m}</span>
+              ))}
+            </div>
+          </div>
+          <div class="w-px h-4 bg-[#ffffff30]"></div>
+
+          <!-- Step 4 — Security Policies (sub-algorithm) -->
+          <div class="w-full max-w-sm bg-[#0d1f2d] border border-[var(--sec)]/40 rounded-xl p-4">
+            <p class="text-[var(--sec)] text-xs font-bold uppercase tracking-widest mb-2">Step 4 — Security Policies Sub-Algorithm</p>
+            <p class="text-white text-sm font-semibold mb-3">Establish Security Policies</p>
+            <div class="space-y-2">
+              {[
+                { label: "Password Management", ref: "ISO 27001 A.9.4.3", desc: "Strong passwords, periodic rotation, password managers" },
+                { label: "Software Download Control", ref: "NIST PR.IR-1", desc: "Restrict unauthorized installs, block piracy tools" },
+                { label: "Replace Pirated Software", ref: "ISO 27001 A.12.1.2", desc: "License AutoCAD, Windows, Office — or use open-source alternatives" },
+                { label: "Create Cybersecurity Committee", ref: "ISO 27001 Clause 5.1", desc: "Senior management + IT + security representative" },
+                { label: "Cybersecurity Awareness Program", ref: "NIST PR.AT-1", desc: "Mandatory training for all staff" },
+              ].map(p => (
+                <div class="border border-[#ffffff10] rounded-lg p-2.5">
+                  <div class="flex justify-between items-start gap-2">
+                    <p class="text-white text-xs font-medium">{p.label}</p>
+                    <span class="text-[#38bdf8] text-[10px] shrink-0 font-mono">{p.ref}</span>
+                  </div>
+                  <p class="text-[var(--white-icon)] text-xs mt-0.5">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="w-px h-4 bg-[#ffffff30]"></div>
+
+          <!-- Step 5 — Staff Training (sub-algorithm) -->
+          <div class="w-full max-w-sm bg-[#0d1f2d] border border-[var(--sec)]/40 rounded-xl p-4">
+            <p class="text-[var(--sec)] text-xs font-bold uppercase tracking-widest mb-2">Step 5 — Staff Training Sub-Algorithm</p>
+            <p class="text-white text-sm font-semibold mb-3">Train All Employees</p>
+            <div class="grid grid-cols-1 gap-1.5">
+              {[
+                "Create strong, unique passwords",
+                "Recognize phishing emails & social engineering",
+                "Handle sensitive data securely",
+                "Use technology safely (USB, BYOD, public Wi-Fi)",
+                "Understand why software patches matter",
+                "Report incidents — know who to contact",
+              ].map((item, i) => (
+                <div class="flex items-start gap-2 bg-[#ffffff05] rounded-lg px-3 py-2">
+                  <span class="text-[var(--sec)] font-bold text-xs shrink-0 mt-0.5">{i + 1}</span>
+                  <p class="text-[var(--white-icon)] text-xs">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="w-px h-4 bg-[#ffffff30]"></div>
+
+          <!-- Step 6 -->
+          <div class="w-full max-w-sm bg-[#0b0b0b] border border-[#ffffff20] rounded-xl p-3 text-center">
+            <p class="text-[var(--sec)] text-xs font-bold uppercase tracking-widest mb-1">Step 6</p>
+            <p class="text-white text-sm font-semibold">Continuous Monitoring</p>
+            <p class="text-[var(--white-icon)] text-xs mt-1">EDR 24/7 monitoring · Regular NIST CSF re-evaluations every 6 months · Incident response drills</p>
+          </div>
+          <div class="w-px h-4 bg-[#ffffff30]"></div>
+
+          <!-- Decision 2 -->
+          <div class="bg-yellow-900/60 border border-yellow-500/50 rounded-lg px-5 py-2.5 text-center">
+            <p class="text-yellow-300 text-xs font-semibold">NIST score ≥ 4.0?</p>
+          </div>
+          <div class="flex gap-6 mt-0">
+            <div class="flex flex-col items-end pt-4 pr-2">
+              <p class="text-red-300 text-xs font-semibold">NO</p>
+              <p class="text-[var(--white-icon)] text-xs">↑ Review & improve</p>
+            </div>
+            <div class="flex flex-col items-start pt-4 pl-2">
+              <p class="text-green-400 text-xs font-semibold">YES</p>
+              <p class="text-[var(--white-icon)] text-xs">↓ Target achieved</p>
+            </div>
+          </div>
+          <div class="w-px h-4 bg-[#ffffff30]"></div>
+
+          <!-- END -->
+          <div class="bg-green-600 text-white text-xs font-bold px-6 py-2 rounded-full">NIST CSF 4.0/4 — Robust Security Posture</div>
+          <p class="text-[var(--white-icon)] text-xs mt-2">Target: 12 months · Standards: ISO/IEC 27001 + GDPR + NIST CSF 2.0</p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FUTURE RESEARCH DIRECTIONS ───────────────────────────────────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-2">Open Research Questions</h2>
+      <p class="text-[var(--white-icon)] text-sm mb-5">This study raises several questions that I consider worth investigating further — particularly relevant for security research in emerging economies and resource-constrained environments.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[
+          {
+            q: "How representative is the piracy → malware vector in LATAM SMEs at scale?",
+            detail: "A longitudinal study across multiple countries and sectors would determine whether the piracy chain is a regional pattern or specific to Bolivia's licensing enforcement context.",
+            area: "Empirical security measurement",
+          },
+          {
+            q: "What is the minimum viable EDR configuration for SMEs with no dedicated IT staff?",
+            detail: "This study applied enterprise-grade EDR configuration. Future work could optimize detection coverage vs. operational complexity tradeoffs for zero-IT-staff environments.",
+            area: "Usable security",
+          },
+          {
+            q: "Can behavioral EDR data be used to automate NIST CSF scoring?",
+            detail: "Manually evaluating 106 NIST subcategories requires significant effort. EDR telemetry partially overlaps with several DETECT and RESPOND categories — automated scoring could make continuous evaluation viable.",
+            area: "Security automation",
+          },
+          {
+            q: "What is the actual dwell time of cryptominers in unmonitored SMEs?",
+            detail: "Company B replaced hardware without diagnosing the root cause. This suggests cryptominers may persist undetected for months or years — the actual prevalence and dwell time in this population is unknown.",
+            area: "Threat intelligence",
+          },
+        ].map(r => (
+          <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4">
+            <p class="text-xs text-[var(--sec)] font-semibold uppercase tracking-widest mb-2">{r.area}</p>
+            <p class="text-white text-sm font-medium leading-snug mb-2">{r.q}</p>
+            <p class="text-[var(--white-icon)] text-xs leading-relaxed">{r.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── CONCLUSIONS ────────────────────────────────────────────────────── -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-6">Key Conclusions</h2>
+      <div class="space-y-3">
+        {[
+          { text: "EDR successfully integrated into both SMEs, detecting threats like cryptomining that were completely invisible to legacy antivirus — including incidents that had gone undetected for months." },
+          { text: "60.94% of threats were trojans. Root cause: illegal KMSpico-style activators used to bypass Windows and AutoCAD licensing. This is a structural, cultural issue in Bolivian SMEs." },
+          { text: "2 APT-level indicators were found in Company A (MITRE T1071, T1105), signaling active early-stage exploitation attempts that would have gone unnoticed without EDR behavioral analytics." },
+          { text: "Both companies scored 1.5/4 on NIST CSF, with critical gaps in identity management, governance, and incident response. Technology alone is insufficient — governance must improve in parallel." },
+          { text: "ROI of 173.2%–801.6% demonstrates that EDR investment is economically justified even for micro-enterprises, especially given the potential cost of a ransomware attack (~16,000–18,000 Bs)." },
+        ].map(c => (
+          <div class="flex gap-4 bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4">
+            <div class="text-[var(--sec)] mt-0.5 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <p class="text-[var(--white-icon)] text-sm leading-relaxed">{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── BACK LINK ──────────────────────────────────────────────────────── -->
+    <div class="mt-16 pt-8 border-t border-[#ffffff10]">
+      <a href="/" class="inline-flex items-center gap-2 text-[var(--white-icon)] hover:text-white transition-colors text-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4">
+          <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+        Back to portfolio
+      </a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  import Chart from "chart.js/auto";
+
+  Chart.defaults.color = "#f3f3f398";
+  Chart.defaults.borderColor = "#ffffff10";
+  Chart.defaults.font.family = "'Montserrat Variable', sans-serif";
+
+  const cvs = (id: string) => document.getElementById(id) as HTMLCanvasElement;
+
+  // 1. Context bar
+  new Chart(cvs("contextChart"), {
+    type: "bar",
+    data: {
+      labels: ["SMEs hit by cyberattack (%)", "Victims with no support (%)", "LATAM attacks targeting SMEs (%)"],
+      datasets: [{
+        data: [60, 84, 43],
+        backgroundColor: "#38bdf820",
+        borderColor: "#38bdf8",
+        borderWidth: 1.5,
+        borderRadius: 6,
+      }],
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { max: 100, ticks: { callback: (v) => v + "%" }, grid: { color: "#ffffff08" } },
+        x: { grid: { display: false }, ticks: { maxRotation: 0, font: { size: 10 } } },
+      },
+    },
+  });
+
+  // 2. Threat donut — exact numbers from the research
+  new Chart(cvs("threatChart"), {
+    type: "doughnut",
+    data: {
+      labels: ["Trojan (142)", "PUP Software (36)", "Others (23)", "Cryptomining (16)", "Activator (15)", "Backdoor (2)"],
+      datasets: [{
+        data: [142, 36, 23, 16, 15, 2],
+        backgroundColor: ["#3b82f6cc", "#38bdf8cc", "#ec4899cc", "#f97316cc", "#eab308cc", "#8b5cf6cc"],
+        borderColor: "#0b0b0b",
+        borderWidth: 3,
+      }],
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (ctx: any) => ` ${ctx.label}: ${((ctx.raw as number / 234) * 100).toFixed(1)}%` } },
+      },
+      cutout: "62%",
+    },
+  });
+
+  // 3. Cryptomining performance impact
+  new Chart(cvs("cryptoChart"), {
+    type: "bar",
+    data: {
+      labels: ["Normal PC", "Cryptomining PC"],
+      datasets: [
+        {
+          label: "CPU usage (%)",
+          data: [25, 95],
+          backgroundColor: ["#38bdf830", "#ef444440"],
+          borderColor: ["#38bdf8", "#ef4444"],
+          borderWidth: 1.5,
+          borderRadius: 4,
+        },
+        {
+          label: "Extra power (W)",
+          data: [0, 300],
+          backgroundColor: ["#22c55e20", "#f9731640"],
+          borderColor: ["#22c55e", "#f97316"],
+          borderWidth: 1.5,
+          borderRadius: 4,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { boxWidth: 10, font: { size: 10 } } } },
+      scales: {
+        y: { max: 400, grid: { color: "#ffffff08" }, ticks: { font: { size: 10 } } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      },
+    },
+  });
+
+  // 4. Incident timeline (May–July 2024, approximate from figure 40)
+  new Chart(cvs("timelineChart"), {
+    type: "line",
+    data: {
+      labels: ["May 18", "May 19", "May 20", "May 22", "May 23", "May 24", "Jun 5", "Jun 7", "Jun 13", "Jun 14", "Jun 17", "Jun 20", "Jun 25", "Jun 28", "Jul 1"],
+      datasets: [{
+        label: "Malware detections",
+        data: [2, 5, 8, 12, 6, 4, 20, 95, 45, 40, 18, 12, 8, 5, 3],
+        borderColor: "#38bdf8",
+        backgroundColor: "#38bdf815",
+        fill: true,
+        tension: 0.4,
+        pointRadius: 3,
+        borderWidth: 2,
+      }],
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { grid: { color: "#ffffff08" }, ticks: { font: { size: 10 } } },
+        x: { grid: { display: false }, ticks: { maxRotation: 45, font: { size: 9 } } },
+      },
+    },
+  });
+
+  // 5. Detection engines
+  new Chart(cvs("enginesChart"), {
+    type: "bar",
+    data: {
+      labels: ["Gene Analysis Engine", "Sangfor Engine Zero", "Cloud-Based Engine", "File Reputation DB"],
+      datasets: [
+        {
+          label: "Company A",
+          data: [75, 65, 60, 2],
+          backgroundColor: "#3b82f660",
+          borderColor: "#3b82f6",
+          borderWidth: 1.5,
+          borderRadius: 4,
+        },
+        {
+          label: "Company B",
+          data: [12, 8, 7, 0],
+          backgroundColor: "#38bdf840",
+          borderColor: "#38bdf8",
+          borderWidth: 1.5,
+          borderRadius: 4,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { boxWidth: 10, font: { size: 10 } } } },
+      scales: {
+        y: { grid: { color: "#ffffff08" }, ticks: { font: { size: 10 } } },
+        x: { grid: { display: false }, ticks: { maxRotation: 0, font: { size: 9 } } },
+      },
+    },
+  });
+
+  // 6. NIST score
+  new Chart(cvs("nistChart"), {
+    type: "bar",
+    data: {
+      labels: ["Company A (now)", "Company B (now)", "6-month target", "12-month target"],
+      datasets: [{
+        label: "NIST CSF Score",
+        data: [1.5, 1.5, 2.5, 4.0],
+        backgroundColor: ["#ef444460", "#ef444460", "#eab30840", "#38bdf840"],
+        borderColor: ["#ef4444", "#ef4444", "#eab308", "#38bdf8"],
+        borderWidth: 1.5,
+        borderRadius: 6,
+      }],
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { min: 0, max: 4, ticks: { stepSize: 1 }, grid: { color: "#ffffff08" } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      },
+    },
+  });
+
+  // 7. ROI
+  new Chart(cvs("roiChart"), {
+    type: "bar",
+    data: {
+      labels: ["Company A (12 endpoints)", "Company B (4 endpoints)"],
+      datasets: [{
+        label: "ROI (%)",
+        data: [173.2, 801.6],
+        backgroundColor: ["#38bdf830", "#38bdf850"],
+        borderColor: ["#38bdf8", "#38bdf8"],
+        borderWidth: 1.5,
+        borderRadius: 6,
+      }],
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { ticks: { callback: (v: any) => v + "%", font: { size: 10 } }, grid: { color: "#ffffff08" } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      },
+    },
+  });
+
+  // 8. Cost-benefit
+  new Chart(cvs("costBenefitChart"), {
+    type: "bar",
+    data: {
+      labels: ["Company A", "Company B"],
+      datasets: [
+        {
+          label: "EDR annual cost (Bs.)",
+          data: [7056, 2352],
+          backgroundColor: "#ef444430",
+          borderColor: "#ef4444",
+          borderWidth: 1.5,
+          borderRadius: 6,
+        },
+        {
+          label: "Total benefits (Bs.)",
+          data: [19275, 21205.8],
+          backgroundColor: "#38bdf840",
+          borderColor: "#38bdf8",
+          borderWidth: 1.5,
+          borderRadius: 6,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { boxWidth: 10, font: { size: 10 } } } },
+      scales: {
+        y: { ticks: { callback: (v: any) => Number(v).toLocaleString() + " Bs", font: { size: 9 } }, grid: { color: "#ffffff08" } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      },
+    },
+  });
+</script>

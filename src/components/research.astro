@@ -1,0 +1,79 @@
+---
+const items = [
+  {
+    title: "Cyber Threat Analysis Using EDR Technology in Bolivian SMEs",
+    desc: "Deployed Sangfor Endpoint Secure on 2 real Bolivian SMEs. Found 234 malware instances, 2 APT indicators, and trojans at 60.94%, mainly from illegal software activators. NIST CSF score: 1.5/4 → ROI: 173–801%.",
+    href: "/research/edr-pymes",
+    tag: "Thesis",
+    degree: "B.Sc. Network & Telecommunications Engineering",
+    date: "Jul 2024",
+    internal: true,
+  },
+];
+---
+
+<section id="research" class="text-[var(--white)] py-16 border-t border-[#ffffff10]">
+  <div class="max-w-5xl mx-auto">
+    <div class="mb-8">
+      <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Research</h2>
+      <h3 class="text-4xl md:text-5xl font-medium">Investigación</h3>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {items.map((item) => (
+        <article class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5 flex flex-col gap-3 hover:border-[var(--sec)] transition-colors duration-300 group">
+
+          <!-- Header visual -->
+          <div class="aspect-video bg-gradient-to-br from-[#0f1f2e] via-[#0a1520] to-[#0b0b0b] rounded-lg flex items-center justify-center border border-[#ffffff08] relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+              <div class="absolute top-2 left-3 text-[9px] font-mono text-[var(--sec)] leading-relaxed">
+                EDR · NIST · ISO 27001<br/>
+                Trojans 60.94%<br/>
+                ROI: 801.6%<br/>
+                Bolivia 140/194
+              </div>
+            </div>
+            <div class="relative flex flex-col items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-10 h-10 text-[var(--sec)]">
+                <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="text-[10px] text-[var(--white-icon)] font-medium">Cybersecurity Research</span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="flex flex-col flex-1 gap-2">
+            <h3 class="text-base font-semibold leading-snug group-hover:text-[var(--sec)] transition-colors">
+              <a href={item.href}>{item.title}</a>
+            </h3>
+            <p class="text-[var(--white-icon)] text-sm leading-relaxed flex-1">{item.desc}</p>
+          </div>
+
+          <!-- Footer -->
+          <div class="flex flex-col gap-2 text-xs text-[var(--white-icon)] pt-2 border-t border-[#ffffff08]">
+            <div class="flex items-center justify-between gap-2">
+              <span>{item.date}</span>
+              <span class="bg-[var(--sec)] text-black px-2 py-0.5 rounded font-medium">{item.tag}</span>
+            </div>
+            {item.degree && (
+              <span class="text-[var(--white-icon)]/70">{item.degree}</span>
+            )}
+            <div class="flex justify-end">
+              <a
+                href={item.href}
+                aria-label="Read research"
+                class="size-7 flex justify-center items-center border border-[#ffffff20] rounded-lg hover:bg-[var(--white-icon-tr)] hover:text-white transition"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5">
+                  <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
