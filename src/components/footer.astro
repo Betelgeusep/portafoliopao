@@ -6,8 +6,10 @@ const currentYear = new Date().getFullYear();
 
 <footer class="w-full py-12 border-t border-[#ffffff10]">
   <div class="max-w-5xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-10">
-      <div class="flex flex-col lg:items-start items-center space-y-6 gap-9">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+      <!-- Left: social + quote + like -->
+      <div class="flex flex-col lg:items-start items-center gap-7">
         <div class="flex space-x-6 sm:space-x-8">
           {
             [
@@ -27,12 +29,7 @@ const currentYear = new Date().getFullYear();
                 label: "Email",
               },
             ].map((link) => (
-              <a
-                href={link.href}
-                target="_blank"
-                class="flex flex-col items-center group"
-                aria-label={link.label}
-              >
+              <a href={link.href} target="_blank" class="flex flex-col items-center group" aria-label={link.label}>
                 <div class="text-[var(--white-icon)] hover:text-[var(--white)] transition duration-300 ease-in-out">
                   <div set:html={link.icon} />
                 </div>
@@ -40,66 +37,155 @@ const currentYear = new Date().getFullYear();
             ))
           }
         </div>
-        <p class="font-bonheur-royale text-[var(--white)] text-sm italic leading-7 mt-4">
-          per ad per astra
+        <p class="font-bonheur-royale text-[var(--white)] text-3xl italic">
+          Ad astra per aspera
         </p>
         <LikeButton client:load />
       </div>
 
-      <div class="flex flex-col items-center space-y-6">
-        <div class="grid grid-cols-1 gap-3 w-full max-w-xs py-6">
-          {
-            [
-              {
-                desc: "Built with",
-                name: "Astro",
-                icon: "/svg/astro.svg",
-                alt: "Astro Logo",
-              },
-              {
-                desc: "Styled with",
-                name: "TailwindCSS",
-                icon: "/svg/tailwindcss.svg",
-                alt: "TailwindCSS Logo",
-              },
-              {
-                desc: "Deployed on",
-                name: "Vercel",
-                icon: "/svg/vercel.svg",
-                alt: "Vercel Logo",
-              },
-            ].map((tech) => (
-              <div class="flex items-center justify-center lg:justify-normal space-x-3">
-                <span class="text-[var(--white-icon)] text-sm">
-                  {tech.desc}
-                </span>
-                <img
-                  src={tech.icon}
-                  alt={tech.alt}
-                  class="h-5 w-5 object-contain filter brightness-0 invert opacity-50"
-                  loading="lazy"
-                />
-                <span class="text-[var(--white-icon)] text-sm">
-                  {tech.name}
-                </span>
+      <!-- Right: next event — title left, calendar right -->
+      <div class="flex flex-col items-center lg:items-start justify-center h-full">
+        <p class="text-[var(--white-icon)] text-xs uppercase tracking-widest mb-3">Next Event</p>
+
+        <div class="w-full bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4 hover:border-[var(--sec)] transition-colors duration-300">
+          <div class="flex gap-4 items-center">
+
+            <!-- Left: title + location + countdown -->
+            <div class="flex flex-col gap-1.5 flex-1 min-w-0">
+              <span id="cispa-badge" class="self-start text-[10px] font-bold px-2 py-0.5 rounded-full border border-[var(--sec)]/40 text-[var(--sec)] bg-[var(--sec)]/10">
+                Upcoming
+              </span>
+              <h3 class="text-white font-semibold text-sm leading-snug">CISPA Hackathon</h3>
+              <p class="text-[var(--white-icon)] text-xs">Saarbrücken, Germany</p>
+              <div class="flex items-center gap-1.5 text-xs text-[var(--white-icon)] mt-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[var(--sec)] animate-pulse shrink-0"></span>
+                <span id="cispa-countdown-text">Loading…</span>
               </div>
-            ))
-          }
+            </div>
+
+            <!-- Right: compact animated calendar -->
+            <div class="shrink-0 select-none">
+              <p class="cal-month-label text-[10px] font-semibold mb-1.5 uppercase tracking-widest text-center">Jul 2026</p>
+
+              <!-- Day-of-week headers -->
+              <div class="grid grid-cols-7 gap-0.5 mb-1">
+                {["M","T","W","T","F","S","S"].map(d => (
+                  <div class="w-6 h-5 flex items-center justify-center text-[9px] font-medium cal-header">{d}</div>
+                ))}
+              </div>
+
+              <!-- Week 1: _ _ 1 2 3 4 5 -->
+              <div class="grid grid-cols-7 gap-0.5 mb-0.5">
+                <div class="w-6 h-6 cal-empty"></div>
+                <div class="w-6 h-6 cal-empty"></div>
+                <div data-cispa-day="1" class="cal-event w-6 h-6 flex items-center justify-center rounded-md text-[10px] font-bold" style="animation: cal-enter 0.35s ease-out 0.05s both, cal-wave 3.5s ease-in-out 0.0s infinite;">1</div>
+                <div data-cispa-day="2" class="cal-event w-6 h-6 flex items-center justify-center rounded-md text-[10px] font-bold" style="animation: cal-enter 0.35s ease-out 0.10s both, cal-wave 3.5s ease-in-out 0.6s infinite;">2</div>
+                <div data-cispa-day="3" class="cal-event w-6 h-6 flex items-center justify-center rounded-md text-[10px] font-bold" style="animation: cal-enter 0.35s ease-out 0.15s both, cal-wave 3.5s ease-in-out 1.2s infinite;">3</div>
+                <div data-cispa-day="4" class="cal-event w-6 h-6 flex items-center justify-center rounded-md text-[10px] font-bold" style="animation: cal-enter 0.35s ease-out 0.20s both, cal-wave 3.5s ease-in-out 1.8s infinite;">4</div>
+                <div data-cispa-day="5" class="cal-event w-6 h-6 flex items-center justify-center rounded-md text-[10px] font-bold" style="animation: cal-enter 0.35s ease-out 0.25s both, cal-wave 3.5s ease-in-out 2.4s infinite;">5</div>
+              </div>
+
+              <!-- Week 2: 6–12 -->
+              <div class="grid grid-cols-7 gap-0.5">
+                {[6,7,8,9,10,11,12].map((d, i) => (
+                  <div
+                    class="cal-dim w-6 h-6 flex items-center justify-center rounded-md text-[10px]"
+                    style={`animation: cal-enter 0.35s ease-out ${0.30 + i * 0.04}s both`}
+                  >{d}</div>
+                ))}
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
 
-      <div class="flex flex-col items-center lg:items-start space-y-6">
-        <div class="w-full max-w-xs">
-          <iframe
-            style="border-radius:12px; border:0;"
-            src="https://open.spotify.com/embed/playlist/2irOd49FRRLFWYccolQeea?utm_source=generator&theme=0&locale=en_US"
-            class="w-full h-40"
-            allowfullscreen=""
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"></iframe>
-        </div>
-      </div>
     </div>
+
+    <style>
+      /* ── Calendar entry animation ─────────────────────────────── */
+      @keyframes cal-enter {
+        from { opacity: 0; transform: scale(0.4); }
+        to   { opacity: 1; transform: scale(1);   }
+      }
+
+      /* ── Sequential wave glow on event days ──────────────────── */
+      @keyframes cal-wave {
+        0%   { background: #ffffff; color: #0b0b0b; transform: scale(1);    box-shadow: 0 0 0 0px rgba(255,255,255,0.9); }
+        12%  { background: #ffffff; color: #0b0b0b; transform: scale(1.22); box-shadow: 0 0 0 5px rgba(255,255,255,0); }
+        25%  { background: #ffffff; color: #0b0b0b; transform: scale(1);    box-shadow: 0 0 0 0px rgba(255,255,255,0); }
+        100% { background: #ffffff; color: #0b0b0b; transform: scale(1);    box-shadow: 0 0 0 0px rgba(255,255,255,0); }
+      }
+
+      /* Base styles */
+      .cal-month-label { color: rgba(255,255,255,0.35); }
+      .cal-header      { color: rgba(255,255,255,0.25); }
+      .cal-event       { background: #ffffff; color: #0b0b0b; }
+      .cal-dim         { color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); }
+      .cal-empty       { opacity: 0; }
+    </style>
+
+    <script is:inline>
+      (function () {
+        const START = new Date(2026, 6, 1);  // July 1 2026
+        const END   = new Date(2026, 6, 5);  // July 5 2026
+
+        function update() {
+          const now   = new Date();
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+          const countdownEl = document.getElementById("cispa-countdown-text");
+          const badgeEl     = document.getElementById("cispa-badge");
+          const dayEls      = document.querySelectorAll("[data-cispa-day]");
+
+          if (!countdownEl) return;
+
+          if (today < START) {
+            // Before event: countdown in days
+            const msLeft  = START - today;
+            const daysLeft = Math.ceil(msLeft / (1000 * 60 * 60 * 24));
+            countdownEl.textContent = daysLeft === 1
+              ? "Starts tomorrow!"
+              : `${daysLeft} days to go`;
+
+          } else if (today <= END) {
+            // During event: highlight current day
+            const dayNum = today.getDate();
+            badgeEl.textContent = "Live now 🚀";
+            badgeEl.className = "shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full border border-green-400/40 text-green-400 bg-green-400/10";
+
+            dayEls.forEach(el => {
+              const d = parseInt(el.dataset.cispaDay, 10);
+              if (d === dayNum) {
+                el.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 12px #38bdf880";
+                el.style.transform = "scale(1.15)";
+                el.style.transition = "transform 0.3s ease";
+              } else if (d < dayNum) {
+                el.style.opacity = "0.4";
+              }
+            });
+
+            const dayOfEvent = dayNum - START.getDate() + 1;
+            countdownEl.textContent = `Day ${dayOfEvent} of 5 — happening now!`;
+
+          } else {
+            // After event
+            badgeEl.textContent = "Completed ✓";
+            badgeEl.className = "shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#ffffff20] text-[#f3f3f398] bg-[#ffffff08]";
+            dayEls.forEach(el => { el.style.opacity = "0.35"; });
+            countdownEl.textContent = "See you at the next one!";
+
+            // Shrink the pulsing dot
+            const dot = document.querySelector("#cispa-countdown .rounded-full");
+            if (dot) dot.classList.remove("animate-pulse");
+          }
+        }
+
+        // Run immediately and refresh every minute
+        update();
+        setInterval(update, 60_000);
+      })();
+    </script>
 
     <div class="mt-12 pt-8 border-t border-[#ffffff10]">
       <p class="text-center text-sm text-[var(--white-icon)] space-y-2">

@@ -1,61 +1,74 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { doc, onSnapshot, updateDoc, increment } from "firebase/firestore";
 import { db } from "../firebase";
 
-const LikeButton = () => {
-  const [likes, setLikes] = useState(0);
-  const [isLiked, setIsLiked] = useState(false);
-  const [isClient, setIsClient] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
+const KEYFRAMES = `
+  @keyframes comet-fly {
+    0%   { transform: translateX(110px) scaleX(0.4); opacity: 0; }
+    12%  { transform: translateX(70px)  scaleX(1);   opacity: 1; }
+    80%  { transform: translateX(-20px) scaleX(0.8); opacity: 0.3; }
+    100% { transform: translateX(-80px) scaleX(0.3); opacity: 0; }
+  }
+  @keyframes star-pop {
+    0%   { transform: scale(1);    filter: drop-shadow(0 0 0px rgba(255,255,255,0)); }
+    35%  { transform: scale(1.55); filter: drop-shadow(0 0 8px rgba(255,255,255,1)); }
+    65%  { transform: scale(0.92); filter: drop-shadow(0 0 4px rgba(255,255,255,0.6)); }
+    100% { transform: scale(1);    filter: drop-shadow(0 0 6px rgba(255,255,255,0.4)); }
+  }
+  @keyframes trail-fade {
+    0%   { opacity: 0.8; transform: scaleX(1); }
+    100% { opacity: 0;   transform: scaleX(0); }
+  }
+  @keyframes sp0 { 0%{opacity:0;transform:translate(0,0)scale(0)} 50%{opacity:1;transform:translate(-13px,-15px)scale(1)} 100%{opacity:0;transform:translate(-20px,-24px)scale(0)} }
+  @keyframes sp1 { 0%{opacity:0;transform:translate(0,0)scale(0)} 50%{opacity:1;transform:translate(13px,-15px)scale(1)} 100%{opacity:0;transform:translate(20px,-24px)scale(0)} }
+  @keyframes sp2 { 0%{opacity:0;transform:translate(0,0)scale(0)} 50%{opacity:1;transform:translate(-16px,5px)scale(1)}  100%{opacity:0;transform:translate(-25px,9px)scale(0)}  }
+  @keyframes sp3 { 0%{opacity:0;transform:translate(0,0)scale(0)} 50%{opacity:1;transform:translate(16px,5px)scale(1)}  100%{opacity:0;transform:translate(25px,9px)scale(0)}  }
+  @keyframes sp4 { 0%{opacity:0;transform:translate(0,0)scale(0)} 50%{opacity:1;transform:translate(0,-20px)scale(1)}   100%{opacity:0;transform:translate(0,-30px)scale(0)}  }
+  @keyframes sp5 { 0%{opacity:0;transform:translate(0,0)scale(0)} 50%{opacity:1;transform:translate(0,18px)scale(1)}    100%{opacity:0;transform:translate(0,26px)scale(0)}  }
+`;
+
+const SPARKLES = [
+  { anim: "sp0", size: 2.5, color: "#ffffff" },
+  { anim: "sp1", size: 2,   color: "rgba(255,255,255,0.85)" },
+  { anim: "sp2", size: 2,   color: "rgba(255,255,255,0.9)" },
+  { anim: "sp3", size: 2.5, color: "#ffffff" },
+  { anim: "sp4", size: 3,   color: "#ffffff" },
+  { anim: "sp5", size: 2,   color: "rgba(255,255,255,0.7)" },
+];
+
+export default function LikeButton() {
+  const [likes, setLikes]         = useState(0);
+  const [isLiked, setIsLiked]     = useState(false);
+  const [isClient, setIsClient]   = useState(false);
+  const [shooting, setShooting]   = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
+    const stored = localStorage.getItem("websiteIsLiked");
+    if (stored) setIsLiked(stored === "true");
 
-    const storedIsLiked = localStorage.getItem("websiteIsLiked");
-    if (storedIsLiked) {
-      setIsLiked(storedIsLiked === "true");
-    }
-
-    // Listen for realtime updates from Firestore
-    const likeDocRef = doc(db, "likes", "counter");
-    const unsubscribe = onSnapshot(likeDocRef, (docSnap) => {
-      if (docSnap.exists()) {
-        const currentLikes = docSnap.data().likes;
-        // Only update if the server value is different (prevents overwrite during optimistic update)
-        setLikes((prev) => {
-          const newLikes = Math.max(0, currentLikes);
-          return newLikes;
-        });
-      }
+    const ref = doc(db, "likes", "counter");
+    const unsub = onSnapshot(ref, (snap) => {
+      if (snap.exists()) setLikes(Math.max(0, snap.data().likes));
     });
-
-    return () => unsubscribe();
+    return () => unsub();
   }, []);
 
   const handleLike = async () => {
     if (isProcessing || isLiked) return;
-
-    // Optimistic Update
-    const previousLikes = likes;
-    setLikes((prev) => prev + 1);
+    const prev = likes;
+    setLikes((l) => l + 1);
     setIsLiked(true);
-    setIsAnimating(true);
+    setShooting(true);
     localStorage.setItem("websiteIsLiked", "true");
-
-    // Reset animation after it finishes
-    setTimeout(() => setIsAnimating(false), 600);
+    setTimeout(() => setShooting(false), 900);
 
     try {
       setIsProcessing(true);
-      const likeDocRef = doc(db, "likes", "counter");
-      await updateDoc(likeDocRef, {
-        likes: increment(1),
-      });
-    } catch (error) {
-      console.error("Error updating likes:", error);
-      // Rollback on error
-      setLikes(previousLikes);
+      await updateDoc(doc(db, "likes", "counter"), { likes: increment(1) });
+    } catch {
+      setLikes(prev);
       setIsLiked(false);
       localStorage.removeItem("websiteIsLiked");
     } finally {
@@ -65,38 +78,106 @@ const LikeButton = () => {
 
   if (!isClient) return null;
 
-  const borderColorClass = isLiked
-    ? "border-[var(--sec)]"
-    : "border-[var(--white-icon)]";
-
   return (
-    <div className="flex items-center">
+    <>
+      <style>{KEYFRAMES}</style>
+
       <button
         onClick={handleLike}
-        disabled={isProcessing || isLiked}
-        className={`
-          group relative w-40 h-10 flex items-center justify-center p-3
-          rounded-full transition-all duration-300 ease-in-out transform border-2 ${borderColorClass}
-          ${!isLiked ? "hover:scale-105 hover:border-[var(--white)]" : "cursor-default"}
-          ${isAnimating ? "animate-heart-pulse" : ""}
-        `}
+        disabled={isLiked || isProcessing}
+        title={isLiked ? "Already starred!" : "Leave a star"}
+        style={{
+          position: "relative",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 8,
+          padding: "7px 18px 7px 14px",
+          borderRadius: 999,
+          border: `1.5px solid ${isLiked ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.12)"}`,
+          background: isLiked ? "rgba(255,255,255,0.04)" : "transparent",
+          cursor: isLiked ? "default" : "pointer",
+          overflow: "hidden",
+          transition: "border-color 0.4s, background 0.4s",
+          userSelect: "none",
+        }}
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className={`w-6 h-6 transition-all duration-300 ease-in-out 
-            ${isLiked ? "text-[var(--sec)] scale-110" : "text-[var(--white-icon)] group-hover:text-[var(--white)] group-hover:scale-105"}
-          `}
+        {/* ── Comet streak ──────────────────────────────── */}
+        {shooting && (
+          <span
+            aria-hidden
+            style={{
+              position: "absolute",
+              top: "50%",
+              right: 0,
+              width: 72,
+              height: 1.5,
+              marginTop: -0.75,
+              borderRadius: 2,
+              background: "linear-gradient(to left, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 40%, transparent 100%)",
+              animation: "comet-fly 0.75s cubic-bezier(0.25,0,0.5,1) forwards",
+              pointerEvents: "none",
+            }}
+          />
+        )}
+
+        {/* ── Star icon + sparkles ───────────────────────── */}
+        <span style={{ position: "relative", display: "flex", alignItems: "center" }}>
+
+          {/* Sparkle particles */}
+          {shooting && SPARKLES.map((s, i) => (
+            <span
+              key={i}
+              aria-hidden
+              style={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                width: s.size,
+                height: s.size,
+                marginTop: -s.size / 2,
+                marginLeft: -s.size / 2,
+                borderRadius: "50%",
+                background: s.color,
+                animation: `${s.anim} 0.75s ease-out forwards`,
+                pointerEvents: "none",
+              }}
+            />
+          ))}
+
+          {/* The star SVG */}
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            style={{
+              display: "block",
+              fill: isLiked ? "white" : "none",
+              stroke: "white",
+              strokeWidth: isLiked ? 0 : 1.5,
+              strokeLinejoin: "round" as const,
+              opacity: isLiked ? 1 : 0.45,
+              transition: "opacity 0.3s, fill 0.3s",
+              animation: shooting ? "star-pop 0.6s ease-out forwards" : "none",
+            }}
+          >
+            <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+          </svg>
+        </span>
+
+        {/* ── Count ──────────────────────────────────────── */}
+        <span
+          style={{
+            fontSize: 13,
+            fontWeight: 500,
+            lineHeight: 1,
+            color: isLiked ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.4)",
+            transition: "color 0.3s",
+            fontVariantNumeric: "tabular-nums",
+          }}
         >
-          <path d="M16.5 3C19.5376 3 22 5.5 22 9C22 16 14.5 20 12 21.5C9.5 20 2 16 2 9C2 5.5 4.5 3 7.5 3C9.35997 3 11 4 12 5C13 4 14.64 3 16.5 3ZM12.9339 18.6038C13.8155 18.0485 14.61 17.4955 15.3549 16.9029C18.3337 14.533 20 11.9435 20 9C20 6.64076 18.463 5 16.5 5C15.4241 5 14.2593 5.56911 13.4142 6.41421L12 7.82843L10.5858 6.41421C9.74068 5.56911 8.5759 5 7.5 5C5.55906 5 4 6.6565 4 9C4 11.9435 5.66627 14.533 8.64514 16.9029C9.39 17.4955 10.1845 18.0485 11.0661 18.6038C11.3646 18.7919 11.6611 18.9729 12 19.1752C12.3389 18.9729 12.6354 18.7919 12.9339 18.6038Z"></path>
-        </svg>
-        <span className="text-sm pl-3 font-medium text-[var(--white)]">
-          {likes} Likes
+          {likes}
         </span>
       </button>
-    </div>
+    </>
   );
-};
-
-export default LikeButton;
+}

@@ -51,31 +51,48 @@ const app = {
           </div>
 
           <div class="flex flex-col sm:flex-row gap-3 pt-2">
-            <a href={app.playStore} class="px-6 py-3 rounded-lg bg-[#2b8a3e] text-white font-semibold hover:shadow-lg hover:shadow-green-600/30 transition-all duration-300 flex items-center justify-center gap-2">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M3.5 2.5L20 12 3.5 21.5z"/></svg>
-              Play Store
+            <!-- Google Play -->
+            <a
+              href={app.playStore}
+              class="group flex items-center gap-3 px-5 py-3 rounded-xl bg-black border border-white/10 hover:border-white/25 hover:bg-[#111] transition-all duration-300"
+            >
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M3.18 23.76c.32.18.68.24 1.05.18l10.8-10.8-3.03-3.03L3.18 23.76z" fill="#EA4335"/>
+                <path d="M20.82 10.56A2.01 2.01 0 0 0 20 9l-2.97-1.7L13.9 10.4l3.13 3.13 3.79-2.15c.55-.31.88-.88.88-1.5a1.7 1.7 0 0 0-.88-1.32z" fill="#FBBC04"/>
+                <path d="M3.18.24A2.01 2.01 0 0 0 2 2.01v19.98c0 .72.37 1.35.95 1.71l11-11L3.18.24z" fill="#4285F4"/>
+                <path d="M4.23.06 14.05 9.9l-3.03 3.03L4.23.06z" fill="#34A853"/>
+              </svg>
+              <div class="flex flex-col leading-tight">
+                <span class="text-white/50 text-[10px] uppercase tracking-widest">Get it on</span>
+                <span class="text-white text-sm font-semibold">Google Play</span>
+              </div>
             </a>
-            <a href={app.appStore} class="px-6 py-3 rounded-lg bg-black text-white font-semibold border border-white/10 hover:border-white/30 transition-all duration-300 flex items-center justify-center gap-2">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.71L17.29 21.13c-.39.39-1.02.39-1.41 0l-5.29-5.29L5.12 21.13c-.39.39-1.02.39-1.41 0L2.29 19.71c-.39-.39-.39-1.02 0-1.41l5.29-5.29-5.29-5.29c-.39-.39-.39-1.02 0-1.41l1.42-1.42c.39-.39 1.02-.39 1.41 0l5.29 5.29 5.29-5.29c.39-.39 1.02-.39 1.41 0l1.42 1.42c.39.39.39 1.02 0 1.41l-5.29 5.29 5.29 5.29c.39.39.39 1.02 0 1.41z"/></svg>
-              App Store
+
+            <!-- App Store -->
+            <a
+              href={app.appStore}
+              class="group flex items-center gap-3 px-5 py-3 rounded-xl bg-black border border-white/10 hover:border-white/25 hover:bg-[#111] transition-all duration-300"
+            >
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.71A10 10 0 0 1 12 22a10 10 0 0 1-6.71-2.29l-.02-.02a10 10 0 0 1 0-15.38l.02-.02A10 10 0 0 1 12 2a10 10 0 0 1 6.71 2.29l.02.02a10 10 0 0 1 0 15.38l-.02.02z" fill="none"/>
+                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.54 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.925-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" fill="white"/>
+              </svg>
+              <div class="flex flex-col leading-tight">
+                <span class="text-white/50 text-[10px] uppercase tracking-widest">Download on the</span>
+                <span class="text-white text-sm font-semibold">App Store</span>
+              </div>
             </a>
           </div>
         </div>
 
         <!-- Right: screenshot -->
         <div class="flex items-center justify-center">
-          <div class="w-full relative">
-            <div class="absolute inset-0 bg-gradient-to-r from-[var(--sec)]/20 to-blue-500/10 rounded-2xl blur-xl opacity-60"></div>
-            <div class="relative w-full rounded-2xl overflow-hidden bg-gradient-to-b from-slate-800/50 to-black/50 border border-[var(--sec)]/20 shadow-2xl">
-              <div class="aspect-[4/5] bg-gradient-to-br from-[#0a1929] via-[#061018] to-black flex items-center justify-center p-4">
-                <img
-                  src={app.screenshot}
-                  alt="Nawi app screenshot"
-                  class="object-contain w-full h-full rounded-xl"
-                  onerror="this.style.display='none'"
-                />
-              </div>
-            </div>
+          <div class="nawi-img-wrap">
+            <img
+              src="/nawi.png"
+              alt="Nawi app screenshot"
+              class="nawi-img"
+            />
           </div>
         </div>
 
@@ -83,3 +100,30 @@ const app = {
     </div>
   </div>
 </section>
+
+<style>
+  @keyframes nawi-glow {
+    0%   { box-shadow: 0 0 30px 6px rgba(56,189,248,0.25), 0 0 80px 20px rgba(56,189,248,0.08); }
+    33%  { box-shadow: 0 0 40px 12px rgba(99,102,241,0.30), 0 0 90px 30px rgba(99,102,241,0.10); }
+    66%  { box-shadow: 0 0 35px 8px rgba(14,165,233,0.28), 0 0 85px 25px rgba(14,165,233,0.09); }
+    100% { box-shadow: 0 0 30px 6px rgba(56,189,248,0.25), 0 0 80px 20px rgba(56,189,248,0.08); }
+  }
+
+  @keyframes nawi-float {
+    0%,100% { transform: translateY(0px); }
+    50%     { transform: translateY(-8px); }
+  }
+
+  .nawi-img-wrap {
+    display: inline-block;
+    animation: nawi-float 4s ease-in-out infinite;
+  }
+
+  .nawi-img {
+    display: block;
+    max-height: 480px;
+    width: auto;
+    border-radius: 2rem;
+    animation: nawi-glow 5s ease-in-out infinite;
+  }
+</style>
