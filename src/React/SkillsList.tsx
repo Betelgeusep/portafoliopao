@@ -43,9 +43,9 @@ const SkillsList = () => {
       "Cyber resilience & digital trust",
     ],
     "Security Engineering": [
-      "Network security & protocol analysis",
-      "Ethical hacking & CTF challenges",
-      "Vulnerability assessment",
+      "Security operations & threat monitoring",
+      "Incident investigation & response",
+      "Threat hunting, EDR & malware analysis",
     ],
     "Education & Outreach": [
       "Security YouTube content (@pwn3dbypao)",

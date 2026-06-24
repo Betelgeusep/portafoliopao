@@ -6,10 +6,8 @@ const talks = [
     year: "2025",
     type: "Keynote",
     abstract: "Explorando técnicas avanzadas de inteligencia en ciberseguridad y análisis de amenazas.",
-    // Paste your Speakerdeck embed id here.
-    // From speakerdeck.com: share → embed → look for data-id="XXXX"
-    speakerdeck: "",
-    pdfFallback: "/talks/el-arte-ciberinteligencia.pdf",
+    embedUrl: "https://drive.google.com/file/d/1mez7MR8qq121Tloytjv7J_gE0KYYT_ZV/preview",
+    driveUrl: "https://drive.google.com/file/d/1mez7MR8qq121Tloytjv7J_gE0KYYT_ZV/view",
   },
   {
     title: "¿Tu equipo ya fue hackeado y no lo sabes?",
@@ -17,8 +15,8 @@ const talks = [
     year: "2024",
     type: "Workshop",
     abstract: "Indicadores de compromiso y técnicas de detección de brechas silenciosas en tu organización.",
-    speakerdeck: "",
-    pdfFallback: "/talks/equipo-hackeado-no-lo-sabes.pdf",
+    embedUrl: "https://drive.google.com/file/d/1NDzoEvCIarUcr1usELy26zyDCE9KhU9_/preview",
+    driveUrl: "https://drive.google.com/file/d/1NDzoEvCIarUcr1usELy26zyDCE9KhU9_/view",
   },
 ];
 ---
@@ -35,42 +33,16 @@ const talks = [
       {talks.map((t) => (
         <article class="snap-start min-w-[340px] md:min-w-[520px] bg-[#0b0b0b] border border-[#ffffff10] rounded-xl flex-shrink-0 flex flex-col overflow-hidden hover:border-[var(--sec)] transition-colors duration-300">
 
-          {t.speakerdeck ? (
-            /* ── Speakerdeck embed ─────────────────────────────────── */
-            <div class="relative w-full" style="padding-top: 56.25%;">
-              <iframe
-                src={`https://speakerdeck.com/player/${t.speakerdeck}`}
-                title={t.title}
-                allowfullscreen
-                scrolling="no"
-                allow="autoplay; fullscreen"
-                style="border:0; position:absolute; inset:0; width:100%; height:100%;"
-                loading="lazy"
-              />
-            </div>
-          ) : (
-            /* ── Placeholder until Speakerdeck id is added ─────────── */
-            <a
-              href={t.pdfFallback}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group relative flex items-center justify-center bg-gradient-to-br from-[#061c28] to-[#0b0b0b] border-b border-[#ffffff08]"
-              style="aspect-ratio: 16/9;"
-            >
-              <div class="text-center px-8">
-                <div class="w-10 h-10 mx-auto mb-3 rounded-lg bg-[var(--sec)]/10 border border-[var(--sec)]/20 flex items-center justify-center text-[var(--sec)]">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
-                    <path d="M8 4a1 1 0 00-1 1v14a1 1 0 001 1h8a1 1 0 001-1V9l-5-5H8zm5 0v4h4"/>
-                    <path d="M8 4h5l4 5v10a1 1 0 01-1 1H8a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" fill="none"/>
-                  </svg>
-                </div>
-                <p class="text-white text-sm font-semibold mb-1">{t.title}</p>
-                <p class="text-[var(--white-icon)] text-xs group-hover:text-[var(--sec)] transition-colors">
-                  Open PDF ↗
-                </p>
-              </div>
-            </a>
-          )}
+          <!-- Google Drive embed -->
+          <div class="relative w-full bg-[#060e14]" style="padding-top: 56.25%;">
+            <iframe
+              src={t.embedUrl}
+              title={t.title}
+              allow="autoplay"
+              style="border:0; position:absolute; inset:0; width:100%; height:100%;"
+              loading="lazy"
+            />
+          </div>
 
           <!-- Footer -->
           <div class="px-5 py-4 flex flex-col gap-1.5">
@@ -81,7 +53,7 @@ const talks = [
             <p class="text-[var(--white-icon)] text-xs">{t.event} · {t.year}</p>
             <p class="text-[var(--white-icon)] text-xs leading-relaxed line-clamp-2">{t.abstract}</p>
             <a
-              href={t.pdfFallback}
+              href={t.driveUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="mt-1 inline-flex items-center gap-1.5 text-xs text-[var(--white-icon)] hover:text-white transition-colors w-fit"
@@ -89,7 +61,7 @@ const talks = [
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5">
                 <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"/>
               </svg>
-              Download slides
+              Open in Drive
             </a>
           </div>
 
