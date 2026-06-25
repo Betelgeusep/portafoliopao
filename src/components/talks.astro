@@ -26,12 +26,12 @@ const talks = [
     <div class="mb-8">
       <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Talks</h2>
       <h3 class="text-4xl md:text-5xl font-medium">Presentations</h3>
-      <p class="text-[var(--white-icon)] text-sm mt-3">Selected talks and workshops.</p>
+      <p class="text-[var(--white-icon)] text-sm mt-3">Sharing research findings with practitioners and the academic community.</p>
     </div>
 
-    <div class="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {talks.map((t) => (
-        <article class="snap-start min-w-[340px] md:min-w-[520px] bg-[#0b0b0b] border border-[#ffffff10] rounded-xl flex-shrink-0 flex flex-col overflow-hidden hover:border-[var(--sec)] transition-colors duration-300">
+        <article class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl flex flex-col overflow-hidden hover:border-[#ffffff25] transition-colors duration-300">
 
           <!-- Google Drive embed -->
           <div class="relative w-full bg-[#060e14]" style="padding-top: 56.25%;">
@@ -39,7 +39,7 @@ const talks = [
               src={t.embedUrl}
               title={t.title}
               allow="autoplay"
-              style="border:0; position:absolute; inset:0; width:100%; height:100%;"
+              style="border:0; outline:none; position:absolute; inset:0; width:100%; height:100%;"
               loading="lazy"
             />
           </div>
