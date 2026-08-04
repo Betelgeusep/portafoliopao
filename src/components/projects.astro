@@ -6,10 +6,10 @@ interface Video {
 }
 
 const videos: Video[] = [
+  { id: "2qJ39LLCoeE", title: "Viajé a Alemania para la final del CISPA AI & Security Hackathon Championship🇩🇪", date: "Jul 2026" },
   { id: "zkF-HwIZSCA", title: "My experience at the CISPA summer school: AI, security and the unexpected turning point", date: "Apr 2026" },
   { id: "Gvo2c6R5Pb4", title: "CISCO CYBER GAMES, Start a career in cybersecurity", date: "Apr 2024" },
   { id: "CNfCDC2LPcA", title: "Everything about the new CISCO CCST certification | Quick guide + experience", date: "Jan 2024" },
-  { id: "GKlcmNPBJ8I", title: "ALL CCNA STUDY MATERIAL COMPLETELY FREE | Part 2", date: "Dec 2023" },
 ];
 ---
 
@@ -30,10 +30,10 @@ const videos: Video[] = [
       </span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
       {
         videos.map((v) => (
-          <div class="group">
+          <div class="group" data-video-id={v.id}>
             <a
               href={`https://www.youtube.com/watch?v=${v.id}`}
               target="_blank"
@@ -84,3 +84,59 @@ const videos: Video[] = [
     </a>
   </div>
 </section>
+
+<script>
+  function renderVideoCard(v: { id: string; title: string; date: string }) {
+    const div = document.createElement("div");
+    div.className = "group";
+    div.dataset.videoId = v.id;
+    div.innerHTML = `
+      <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="block">
+        <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 mb-4">
+          <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy" class="w-full h-48 md:h-56 object-cover group-hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="flex items-center px-3">
+          <div class="flex-grow">
+            <h4 class="text-lg font-semibold leading-snug">${v.title}</h4>
+            <span class="py-1 text-sm text-[var(--white-icon)]">${v.date}</span>
+          </div>
+          <div class="flex gap-2 ml-auto shrink-0">
+            <a target="_blank" href="https://www.youtube.com/watch?v=${v.id}" aria-label="Watch" class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-7">
+                <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </a>
+    `;
+    return div;
+  }
+
+  (async () => {
+    const grid = document.getElementById("videos-grid");
+    if (!grid) return;
+
+    try {
+      const res = await fetch("/api/videos");
+      if (!res.ok) return;
+      const { videos } = await res.json();
+      if (!Array.isArray(videos) || videos.length === 0) return;
+
+      const currentIds = Array.from(grid.children).map(
+        (el) => (el as HTMLElement).dataset.videoId
+      );
+      const isSame =
+        videos.length === currentIds.length &&
+        videos.every((v: { id: string }, i: number) => v.id === currentIds[i]);
+      if (isSame) return;
+
+      grid.innerHTML = "";
+      videos.forEach((v: { id: string; title: string; date: string }) => {
+        grid.appendChild(renderVideoCard(v));
+      });
+    } catch {
+      // Keep the statically rendered fallback videos on failure.
+    }
+  })();
+</script>
