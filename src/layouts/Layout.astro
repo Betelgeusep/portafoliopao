@@ -50,6 +50,11 @@ const { title, heroImage } = Astro.props;
     </script>
   </head>
   <body class="bg-[--background] sm:px-28 lg:px-20 px-4">
+    <div class="bg-glow" aria-hidden="true">
+      <div class="bg-glow-blob bg-glow-blob--1"></div>
+      <div class="bg-glow-blob bg-glow-blob--2"></div>
+    </div>
+
     {heroImage ? (
       <header class="w-full mb-6">
         <img src={heroImage} alt={title} class="w-full h-auto object-cover rounded-md" />
@@ -122,5 +127,54 @@ const { title, heroImage } = Astro.props;
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--line) var(--container);
+  }
+
+  /* ── Ambient background glow ─────────────────────────── */
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .bg-glow-blob {
+    position: absolute;
+    width: min(60vw, 700px);
+    height: min(60vw, 700px);
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.28;
+    will-change: transform;
+  }
+
+  .bg-glow-blob--1 {
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(circle, var(--sec) 0%, transparent 70%);
+    animation: bg-glow-drift-1 26s ease-in-out infinite;
+  }
+
+  .bg-glow-blob--2 {
+    bottom: -15%;
+    right: -10%;
+    background: radial-gradient(circle, #818cf8 0%, transparent 70%);
+    animation: bg-glow-drift-2 32s ease-in-out infinite;
+  }
+
+  @keyframes bg-glow-drift-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(12vw, 10vh) scale(1.15); }
+  }
+
+  @keyframes bg-glow-drift-2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(-10vw, -8vh) scale(1.1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg-glow-blob {
+      animation: none;
+    }
   }
 </style>
