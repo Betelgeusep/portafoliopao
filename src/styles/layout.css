@@ -1,0 +1,62 @@
+/* ────────────────────────────────────────────────────────────
+   Vertical scale — page rhythm
+   ────────────────────────────────────────────────────────────
+   One shared unit for full-page blocks. `svh` on phones keeps a
+   section from hiding under browser chrome; `dvh` from tablets up
+   tracks the live viewport. Both fall back to `vh`.
+
+   Use on the hero and on every page's first section so the next
+   block (or the footer) starts at the fold, never half-visible.
+   ──────────────────────────────────────────────────────────── */
+
+.section-fold {
+  min-height: 100vh;
+}
+
+@supports (min-height: 100svh) {
+  .section-fold {
+    min-height: 100svh;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-fold {
+    min-height: 100vh;
+  }
+}
+
+@supports (min-height: 100dvh) {
+  @media (min-width: 768px) {
+    .section-fold {
+      min-height: 100dvh;
+    }
+  }
+}
+
+/* ────────────────────────────────────────────────────────────
+   Icon buttons — shared square glyph links (footer, video cards)
+   ──────────────────────────────────────────────────────────── */
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.icon-btn:hover {
+  color: #ffffff;
+  background: rgba(58, 176, 255, 0.12);
+  border-color: rgba(58, 176, 255, 0.45);
+  box-shadow: 0 0 24px -8px rgba(58, 176, 255, 0.6);
+}

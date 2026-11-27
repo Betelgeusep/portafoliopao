@@ -1,0 +1,226 @@
+/* ────────────────────────────────────────────────────────────
+   First-load cinematic entrance — "Signal Constellation"
+
+   Three states, decided by an inline script in <head> before the
+   first paint:
+
+     html.intro-run   → the full choreography (once per session)
+     html.intro-skip  → everything visible, a 140 ms fade (reloads
+                        and later navigations)
+     (no class)       → everything visible, no animation at all
+                        (JS disabled / storage unavailable)
+
+   Only the presence of a class activates the hidden start states, so
+   content can never be trapped invisible if JS fails.
+
+   Everything below animates transform / opacity (plus one tiny
+   filtered SVG star); no layout properties are touched, so CLS is 0.
+   ──────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ── 1 · Sky: black → living sky ─────────────────────────
+     The whole fixed background (glows + static starfield + canvas)
+     fades up from solid black over ~0.8 s — the sky settles while
+     the name is still arriving, not after it. */
+  html.intro-run .bg-space {
+    opacity: 0;
+    animation: intro-sky-in 800ms cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+
+  /* The living sky mounts late (client:idle). Whenever it lands, it
+     "ignites" over the static fallback instead of popping in. */
+  html.intro-run .sky-canvas {
+    opacity: 0;
+    animation: intro-canvas-in 600ms ease-out both;
+  }
+
+  /* ── 2 · Nav pill: drop + fade from above ────────────── */
+  html.intro-run .intro-nav {
+    opacity: 0;
+    animation: intro-nav-in 320ms cubic-bezier(0.22, 0.9, 0.24, 1) 160ms both;
+  }
+
+  /* ── 3 · Eyebrow ─────────────────────────────────────── */
+  html.intro-run .intro-eyebrow {
+    opacity: 0;
+    animation: intro-rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1) 220ms both;
+  }
+
+  /* ── 4 · Name: character-by-character reveal ───────────
+     13 glyphs × 20 ms, beginning at 0.26 s. The last glyph lands
+     around 0.68 s; the north star pops in as the wordmark closes. */
+  html.intro-run .hero-char {
+    opacity: 0;
+    transform: translateY(0.5em);
+    animation: intro-char-in 320ms cubic-bezier(0.2, 0.78, 0.2, 1) both;
+    animation-delay: calc(260ms + var(--i, 0) * 20ms);
+  }
+
+  html.intro-run .hero-star {
+    opacity: 0;
+    animation:
+      intro-star-pop 380ms cubic-bezier(0.2, 0.9, 0.25, 1.12) 760ms both,
+      hero-star-twinkle 6s ease-in-out 1200ms infinite alternate;
+  }
+
+  /* ── 5–6 · Question → context → CTAs → scroll ─────────
+     A short 80 ms cascade that starts as the name resolves. */
+  html.intro-run .intro-question,
+  html.intro-run .intro-context,
+  html.intro-run .intro-ctas,
+  html.intro-run .intro-scroll {
+    opacity: 0;
+    animation: intro-rise 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  html.intro-run .intro-question {
+    animation-delay: 620ms;
+  }
+  html.intro-run .intro-context {
+    animation-delay: 700ms;
+  }
+  html.intro-run .intro-ctas {
+    animation-delay: 780ms;
+  }
+  html.intro-run .intro-scroll {
+    animation-delay: 860ms;
+  }
+
+  /* The primary CTA settles with a barely-there scale, using the
+     independent `scale` property so the button's hover transform is
+     never blocked by a filled animation. */
+  html.intro-run .intro-cta-primary {
+    animation: intro-cta-settle 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 780ms
+      both;
+  }
+
+  /* ── Re-entry / reload: direct, maximum 140 ms ────────── */
+  html.intro-skip .intro-eyebrow,
+  html.intro-skip .intro-name,
+  html.intro-skip .intro-question,
+  html.intro-skip .intro-context,
+  html.intro-skip .intro-ctas,
+  html.intro-skip .intro-scroll {
+    animation: intro-quick-in 140ms ease-out both;
+  }
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+@keyframes intro-sky-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-canvas-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-nav-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-char-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-star-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-30deg);
+    filter: drop-shadow(0 0 0 rgba(58, 176, 255, 0));
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.18) rotate(2deg);
+    filter: drop-shadow(0 0 0.55em rgba(58, 176, 255, 0.9));
+  }
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92) rotate(0deg);
+    filter: drop-shadow(0 0 0.3em rgba(58, 176, 255, 0.65));
+  }
+}
+
+@keyframes intro-cta-settle {
+  from {
+    scale: 0.94;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes intro-quick-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: never animate, never hide. The intro classes may
+   still be present (matchMedia can change mid-session), so force the
+   final state explicitly. */
+@media (prefers-reduced-motion: reduce) {
+  html.intro-run .bg-space,
+  html.intro-run .sky-canvas,
+  html.intro-run .intro-eyebrow,
+  html.intro-run .intro-question,
+  html.intro-run .intro-context,
+  html.intro-run .intro-ctas,
+  html.intro-run .intro-scroll,
+  html.intro-run .hero-char,
+  html.intro-run .hero-star,
+  html.intro-skip .intro-eyebrow,
+  html.intro-skip .intro-name,
+  html.intro-skip .intro-question,
+  html.intro-skip .intro-context,
+  html.intro-skip .intro-ctas,
+  html.intro-skip .intro-scroll {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  /* The nav is centred with translateX(-50%); keep that centring
+     while dropping the entrance animation. */
+  html.intro-run .intro-nav {
+    opacity: 1;
+    transform: translateX(-50%);
+    animation: none;
+  }
+}

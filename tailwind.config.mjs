@@ -3,6 +3,35 @@ export default {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
     extend: {
+      colors: {
+        space: {
+          950: "#02040a",
+          900: "#070c1c",
+          800: "#0d1530",
+        },
+        nova: {
+          DEFAULT: "#3ab0ff",
+          soft: "#9bd7ff",
+        },
+        ink: {
+          DEFAULT: "#e8eefa",
+          muted: "#9db0d3",
+          dim: "#6a7ca3",
+        },
+        pulsar: "#00cf8a",
+        flare: "#ff6b6b",
+        ember: "#ffb347",
+      },
+      fontFamily: {
+        sans: ["Geist Variable", "-apple-system", "system-ui", "sans-serif"],
+        mono: [
+          "Geist Mono Variable",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
+        ],
+      },
       keyframes: {
         scaleAnim: {
           '0%': { transform: 'scale(1)' },

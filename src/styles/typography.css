@@ -1,0 +1,128 @@
+/* ────────────────────────────────────────────────────────────
+   Typographic identity — "Atlas" system, quiet edition
+   ────────────────────────────────────────────────────────────
+   Display : Instrument Serif (OFL-1.1), used as a signature on the
+             hero name only — one editorial gesture, never a headline
+             system. Section titles are Geist, solid and quiet.
+   Body    : Geist Variable (unchanged)
+   Data/UI : Geist Mono Variable (unchanged)
+   ──────────────────────────────────────────────────────────── */
+
+:root {
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype",
+    "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-body: "Geist Variable", "Geist Fallback", -apple-system, system-ui,
+    sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  /* Optical settings for a single-weight display serif on a dark sky.
+     Instrument Serif only ships 400, so never synthesise a bolder cut:
+     size and tight leading provide the hierarchy instead. */
+  --display-weight: 400;
+  --display-tracking: -0.016em;
+  --display-leading: 1.01;
+}
+
+/* ── Display headings (reserved for future editorial blocks) ── */
+body .display-1,
+body .display-2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-style: normal;
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  padding-bottom: 0.06em;
+}
+
+/* Editorial display utilities (available for future sections). */
+.display-1 {
+  font-size: clamp(2.75rem, 7.2vw, 5.5rem);
+}
+
+.display-2 {
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+}
+
+/* ── Hero wordmark ───────────────────────────────────────────
+   "Paola Medrano": upright first name, italic surname, closed by a
+   small four-point north star — a quiet signature, no imagery.
+   Contained enough that the name shares the fold with the research
+   question instead of filling it. */
+body .hero-name {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(2.6rem, 7.5vw, 6.25rem);
+  letter-spacing: -0.018em;
+  line-height: 0.96;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  white-space: nowrap;
+  text-align: center;
+  color: #f4f8ff;
+  text-shadow: 0 0 42px rgba(58, 176, 255, 0.1);
+  /* room for the italic overhang and the clipped glow */
+  padding-bottom: 0.08em;
+}
+
+/* Short viewports: keep the whole hero inside 100dvh. */
+@media (max-height: 800px) {
+  body .hero-name {
+    font-size: clamp(2.35rem, 7vw, 4.75rem);
+  }
+}
+
+/* The global `*` font-family rule would otherwise reset each char span
+   to Geist, so the display face is re-asserted on the spans. */
+body .hero-name .hero-char {
+  font-family: inherit;
+  font-weight: inherit;
+  font-feature-settings: inherit;
+  font-variant-ligatures: inherit;
+}
+
+/* Optical left-margin correction for the initial "P". */
+body .hero-name .hero-char:first-child {
+  margin-left: -0.018em;
+}
+
+/* Surname in italic — the editorial "signature" gesture. */
+body .hero-name .hero-char--surname {
+  font-style: italic;
+  letter-spacing: 0.004em;
+}
+
+.hero-star {
+  display: inline-block;
+  width: 0.24em;
+  height: 0.24em;
+  margin-left: 0.12em;
+  vertical-align: 0.58em;
+  color: var(--nova-soft);
+  filter: drop-shadow(0 0 0.18em rgba(58, 176, 255, 0.35));
+  animation: hero-star-twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes hero-star-twinkle {
+  from {
+    opacity: 0.6;
+    transform: scale(0.95) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-star {
+    animation: none;
+  }
+}
