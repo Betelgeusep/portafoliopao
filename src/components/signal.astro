@@ -1,0 +1,29 @@
+---
+import LetterGlitch from "../React/LetterGlitch.tsx";
+import LogoWall from "../components/logoWall.astro";
+import SkillsList from "../React/SkillsList.tsx";
+---
+
+<!-- ── Domains + skills — a breathing band between pages ──── -->
+<section id="signal" aria-label="Domains and skills" class="relative py-20 md:py-24">
+  <div class="max-w-6xl mx-auto">
+    <LogoWall />
+
+    <!-- ── Skills panel over LetterGlitch ───────────────── -->
+    <div class="glass relative overflow-hidden mt-10">
+      <div class="absolute inset-0 opacity-50">
+        <LetterGlitch
+          client:load
+          glitchColors={["#0c2d4d", "#3ab0ff", "#9bd7ff"]}
+          glitchSpeed={33}
+          centerVignette={false}
+          outerVignette={true}
+          smooth={true}
+        />
+      </div>
+      <div class="relative z-10 p-6 md:p-8">
+        <SkillsList client:load />
+      </div>
+    </div>
+  </div>
+</section>

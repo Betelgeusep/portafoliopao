@@ -1,0 +1,135 @@
+---
+import SignalGraph from "../React/SignalGraph.tsx";
+---
+
+<!-- ── Constellation map · the star chart of the whole body of work ── -->
+<section
+  id="constellation"
+  class="section-fold flex flex-col justify-center pt-28 md:pt-36 pb-24 md:pb-28"
+  aria-label="Constellation map"
+>
+  <div class="max-w-4xl mx-auto w-full">
+    <div class="mb-10 text-center">
+      <p class="eyebrow mb-3">The map</p>
+      <h2 class="page-title">One sky, every signal</h2>
+      <p class="text-ink-muted text-sm mt-4 max-w-2xl mx-auto leading-relaxed">
+        Every node is a project, paper, talk or field. Hover to read, click to travel.
+      </p>
+    </div>
+
+    <!-- ── Instrument panel ──────────────────────────────── -->
+    <div class="glass p-5 sm:p-6">
+      <div class="relative">
+        <span class="hud-corner hud-tl"></span>
+        <span class="hud-corner hud-tr"></span>
+        <span class="hud-corner hud-bl"></span>
+        <span class="hud-corner hud-br"></span>
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 pt-1 pb-2">
+          <span class="hud-label">Constellation map · observatory 01</span>
+          <span class="hud-label">12 objects · H-R classes</span>
+        </div>
+        <SignalGraph client:load />
+        <div class="flex flex-wrap gap-2 px-4 pt-3">
+          <span class="legend-chip" style="--legend-color:#ff5a3c">★ M · red supergiant · you are here</span>
+          <span class="legend-chip" style="--legend-color:#9bb0ff">O · blue</span>
+          <span class="legend-chip" style="--legend-color:#a8cfff">B/A · blue giants</span>
+          <span class="legend-chip" style="--legend-color:#eef2ff">A/F · white</span>
+          <span class="legend-chip" style="--legend-color:#ffd27d">G · sun-like</span>
+          <span class="legend-chip" style="--legend-color:#ffb347">K · orange</span>
+          <span class="legend-chip" style="--legend-color:#ff6b6b">M dwarf</span>
+          <span class="legend-chip" style="--legend-color:#5a6b8c">sized by mass · colored by class</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Context strip ─────────────────────────────────── -->
+    <div class="mt-6 flex flex-wrap justify-center gap-2">
+      <span class="chip text-[11px]">4.37K subscribers</span>
+      <span class="chip text-[11px]">234 threats detected · production</span>
+      <span class="chip text-[11px]">2 research theses</span>
+      <span class="chip chip-flare text-[11px]">★ CISPA Grand Finalist 2026</span>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* ── HUD corners & labels ────────────────────────────── */
+  .hud-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: rgba(155, 215, 255, 0.45);
+    border-style: solid;
+    border-width: 0;
+  }
+  .hud-tl { top: -6px; left: -6px; border-top-width: 1px; border-left-width: 1px; }
+  .hud-tr { top: -6px; right: -6px; border-top-width: 1px; border-right-width: 1px; }
+  .hud-bl { bottom: -6px; left: -6px; border-bottom-width: 1px; border-left-width: 1px; }
+  .hud-br { bottom: -6px; right: -6px; border-bottom-width: 1px; border-right-width: 1px; }
+  .hud-label {
+    font-family: "Geist Mono Variable", ui-monospace, monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-dim);
+  }
+
+  /* ── Legend chips ────────────────────────────────────── */
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.28rem 0.7rem 0.28rem 0.55rem;
+    font-size: 0.75rem;
+    font-family: "Geist Mono Variable", ui-monospace, monospace;
+    color: var(--ink-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: all 0.2s;
+  }
+  .legend-chip::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--legend-color);
+    box-shadow: 0 0 6px var(--legend-color);
+  }
+
+  /* ── Signal graph animations ─────────────────────────── */
+  .sg-float {
+    animation-name: sg-float;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  @keyframes sg-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1.1px); }
+  }
+  .sg-pulse {
+    animation: sg-pulse 2.6s ease-in-out infinite;
+    transform-origin: center;
+  }
+  @keyframes sg-pulse {
+    0%, 100% { opacity: 0.25; transform: scale(0.92); }
+    50% { opacity: 0.6; transform: scale(1.08); }
+  }
+  .sg-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sg-twinkle 3s ease-in-out infinite;
+  }
+  @keyframes sg-twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.72; transform: scale(0.86); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sg-float,
+    .sg-pulse,
+    .sg-twinkle {
+      animation: none;
+    }
+  }
+</style>

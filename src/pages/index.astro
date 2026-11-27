@@ -2,23 +2,21 @@
 import Layout from "@/layouts/Layout.astro";
 import Nav from "@/components/nav.astro";
 import Home from "@/components/home.astro";
-import Youtube from "@/components/projects.astro";
-import Research from "@/components/research.astro";
-import Cispa from "@/components/cispa.astro";
-import Talks from "@/components/talks.astro";
-import Nawi from "@/components/nawi.astro";
-import Contact from "@/components/contact.astro";
+import Constellation from "@/components/constellation.astro";
+import Explore from "@/components/explore.astro";
+import Signal from "@/components/signal.astro";
 import Footer from "@/components/footer.astro";
 ---
 
-<Layout title="Paola Medrano">
+<Layout
+  title="Paola Medrano | Cybersecurity Engineer · aspiring Human-Centered Security researcher"
+  description="Paola Medrano — Cybersecurity Engineer with experience in Security Operations and applied AI for threat detection and decision support. Aspiring human-centered security researcher; M.Sc. thesis in progress at the Universidad de Alcalá. Based in Madrid."
+>
   <Nav />
   <Home />
-  <Research />
-  <Cispa />
-  <Talks />
-  <Nawi />
-  <Youtube/>
-  <Contact />
+  <Constellation />
+  <Explore />
+  <Signal />
+
   <Footer />
 </Layout>

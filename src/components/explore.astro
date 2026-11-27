@@ -1,0 +1,167 @@
+---
+/* ── Explore — the home-resumen constellation ─────────────
+   A grid of glass cards, one per subpage, like a star chart
+   of the whole portfolio. Each card: mono eyebrow (category),
+   title, one-line description, arrow → */
+
+const cards = [
+  {
+    href: "/research",
+    eyebrow: "Research",
+    title: "Research",
+    desc: "Two theses — EDR threat intelligence in Bolivian SMEs and multimodal scam detection with explainable AI.",
+    color: "#3ab0ff",
+  },
+  {
+    href: "/projects",
+    eyebrow: "Projects",
+    title: "Things I build",
+    desc: "NAWI — a live iOS app that turns messages and links into explained scam verdicts. More coming.",
+    color: "#00cf8a",
+  },
+  {
+    href: "/talks",
+    eyebrow: "Speaking",
+    title: "Talks",
+    desc: "Keynotes and workshops in Spanish on cyber intelligence and silent breaches.",
+    color: "#ffb347",
+  },
+  {
+    href: "/about",
+    eyebrow: "About",
+    title: "The person behind the signal",
+    desc: "The story behind the work — trajectory, honors and the PhD on the horizon.",
+    color: "#ff6b6b",
+  },
+  {
+    href: "/talks",
+    eyebrow: "YouTube · @pwn3dbypao",
+    title: "Media",
+    desc: "Keynotes, workshops and the channel in one place — explainers, career guides and research in progress (4.37K subs).",
+    color: "#9bd7ff",
+  },
+  {
+    href: "/notes",
+    eyebrow: "Journal",
+    title: "Thinking in the open",
+    desc: "Research notes — open questions, field notes from the thesis and lessons from CISPA.",
+    color: "#9bd7ff",
+  },
+  {
+    href: "/pale-blue-dot",
+    eyebrow: "Narrative · After Sagan",
+    title: "Pale Blue Dot",
+    desc: "From the overview to one alert nobody understands — why scale makes security deeply human.",
+    color: "#9bd7ff",
+  },
+  {
+    href: "/contact",
+    eyebrow: "Get in touch",
+    title: "Contact",
+    desc: "Research collaborations, PhD opportunities and speaking invitations.",
+    color: "#3ab0ff",
+  },
+];
+---
+
+<section
+  id="explore"
+  class="section-fold flex flex-col justify-center pt-24 md:pt-28 pb-20 md:pb-24"
+  aria-label="Explore the portfolio"
+>
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-10 text-center">
+      <p class="eyebrow mb-3">Explore</p>
+      <h2 class="page-title">Constellation of work</h2>
+      <p class="text-ink-muted text-sm mt-4 max-w-2xl mx-auto leading-relaxed">
+        Eight signals, one sky — pick a star to travel there.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {
+        cards.map((card, i) => (
+          <a
+            href={card.href}
+            class="explore-card glass glass-hover group relative flex flex-col gap-2 p-5 md:p-6 animate-rise"
+            style={`animation-delay:${i * 90}ms;`}
+          >
+            <p class="explore-eyebrow">
+              {card.eyebrow}
+            </p>
+            <h3 class="explore-title">{card.title}</h3>
+            <p class="explore-desc">{card.desc}</p>
+
+            <span class="explore-arrow mt-auto pt-3" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4">
+                <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
+              </svg>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .explore-eyebrow {
+    font-family: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .explore-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    transition: color 0.25s;
+  }
+  .explore-desc {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  .explore-arrow {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink-dim);
+    transition:
+      color 0.25s,
+      transform 0.25s;
+  }
+  .explore-card:hover .explore-title {
+    color: var(--nova-soft);
+  }
+  .explore-card:hover .explore-arrow {
+    color: var(--nova);
+    transform: translateX(4px);
+  }
+  .explore-card::after {
+    content: "";
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    width: 0.32rem;
+    height: 0.32rem;
+    border-radius: 50%;
+    background: var(--nova);
+    opacity: 0.45;
+    transition: opacity 0.25s;
+  }
+  .explore-card:hover::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .explore-arrow {
+      transition: none;
+    }
+    .explore-card:hover .explore-arrow {
+      transform: none;
+    }
+  }
+</style>
