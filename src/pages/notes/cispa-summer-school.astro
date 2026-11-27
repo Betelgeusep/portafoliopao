@@ -1,0 +1,111 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+
+const prev = {
+  href: "/notes/explainability-first",
+  title: "Explainability is a requirement, not an add-on",
+};
+---
+
+<Layout
+  title="What the CISPA Summer School changed | Notes | Paola Medrano"
+  description="Research note — presenting my scam-detection research poster at the CISPA–UCT Summer School in AI, Security and Privacy (Cape Town), and what the feedback changed in how I think."
+  sky="quiet"
+>
+  <Nav />
+  <article class="pt-28 md:pt-36 pb-24 md:pb-28">
+    <div class="max-w-2xl mx-auto px-4">
+
+      <a href="/notes" class="inline-flex items-center gap-2 text-xs text-ink-muted hover:text-white transition-colors mb-10">
+        <span aria-hidden="true">←</span> All notes
+      </a>
+
+      <p class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-dim mb-3">
+        2026 · Research note
+      </p>
+      <h1 class="page-title page-title--sm leading-tight">
+        What the CISPA Summer School changed
+      </h1>
+
+      <div class="mt-8 space-y-5 text-ink-muted leading-relaxed">
+        <p>
+          In February I traveled to Cape Town for the Summer School in AI,
+          Security and Privacy, run by CISPA — the Helmholtz Center for
+          Information Security — together with the University of Cape Town. I
+          went with my poster on multimodal scam detection and explainable
+          cybersecurity, and I came back with something more useful than
+          travel: a small set of reactions that have been quietly rearranging
+          how I think about my research.
+        </p>
+
+        <h2 class="text-ink text-lg font-semibold pt-4">What presenting a poster teaches you</h2>
+        <p>
+          A poster session is a strange and wonderful format. You get perhaps
+          ninety seconds to make someone care, and then — if you're lucky —
+          they start asking questions that are harder than any talk. I
+          presented my work to researchers from institutions very different
+          from the one my thesis lives in, and the pattern I noticed is that
+          almost nobody led with the model. The questions came early and they
+          came from the ground: where does the corpus come from, who labeled
+          it, how do you know your Spanish scams aren't just Bolivian scams or
+          Spanish scams, what happens when the adversary changes.
+        </p>
+        <p>
+          I had answers for some of them. For others, my answer was an honest
+          "that's an open part of the thesis" — and I noticed that those were
+          the conversations that lasted longest. People don't disengage when
+          you admit a gap; they lean in when the gap is interesting.
+        </p>
+
+        <h2 class="text-ink text-lg font-semibold pt-4">Three things that changed in my thinking</h2>
+        <p>
+          First, evaluation is the argument. I arrived thinking of my OOD
+          results as a vulnerability in my work to be minimized. I left
+          thinking of them as the most honest part of it — the thing that
+          makes the rest believable. Outside my own bubble, the difference
+          between in-distribution and out-of-distribution performance is not a
+          footnote; it's the conversation.
+        </p>
+        <p>
+          Second, the community around AI security and privacy is smaller and
+          warmer than I had imagined from the outside. Conversations that
+          started at a poster board continued over lunch and kept going after
+          the school ended. For someone building toward a PhD from a
+          non-traditional starting point, seeing that the field runs on
+          genuine curiosity rather than gates was not a small thing for me
+          personally.
+        </p>
+        <p>
+          Third, my thesis question is bigger than my thesis. The feedback
+          that stuck most was about the explainability side: the observation
+          that whether an explanation helps a person decide is an empirical
+          question — one that detection metrics can never answer on their own.
+          That pushed me to treat user-facing evaluation as a future research
+          thread rather than a nicety, and it's now part of how I frame the
+          whole research program, not just the master's work.
+        </p>
+
+        <h2 class="text-ink text-lg font-semibold pt-4">What I'd tell my pre-Cape-Town self</h2>
+        <p>
+          Stop polishing the number, start sharpening the question. The
+          researchers whose work I admire are not the ones with no gaps in
+          their results — they're the ones who know exactly which gaps matter,
+          and say so first. That's the standard I brought home, and this
+          journal exists partly so I hold myself to it in the open.
+        </p>
+      </div>
+
+      <div class="mt-14 pt-6 border-t border-white/[0.06] flex items-center justify-between gap-4">
+        <a href={prev.href} class="text-xs text-nova hover:text-white transition-colors text-left min-w-0">
+          <span class="text-ink-muted block truncate">← {prev.title}</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-dim">Previous note</span>
+        </a>
+        <a href="/notes" class="text-xs text-ink-muted hover:text-white transition-colors text-right shrink-0">Back to all notes →</a>
+      </div>
+
+    </div>
+  </article>
+  <Footer />
+</Layout>

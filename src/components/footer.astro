@@ -1,198 +1,74 @@
 ---
 const currentYear = new Date().getFullYear();
+
+const socials = [
+  {
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/paolamedrano",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"/></svg>',
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/Betelgeusep",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"/></svg>',
+  },
+  {
+    label: "Google Scholar",
+    href: "https://scholar.google.com/citations?view_op=search_authors&mauthors=Paola+Medrano",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3ZM5 13.18V17l7 3.82L19 17v-3.82l-7 3.82-7-3.82Z"/></svg>',
+  },
+  {
+    label: "ORCID",
+    href: "https://orcid.org/0009-0003-0344-5128",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 1.8a8.2 8.2 0 1 1 0 16.4 8.2 8.2 0 0 1 0-16.4Z"/><circle cx="8.5" cy="7.7" r="1.05"/><rect x="8" y="9.8" width="1" height="7.2" rx="0.3"/><path d="M11.2 5.6h2.4a3.2 3.2 0 1 1 0 6.4h-2.4V5.6Zm1 1v4.4h1.4a2.2 2.2 0 1 0 0-4.4h-1.4Z"/></svg>',
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@pwn3dbypao",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.543 6.498C22 8.28 22 12 22 12s0 3.72-.457 5.502c-.254.985-.997 1.76-1.938 2.022C17.896 20 12 20 12 20s-5.893 0-7.605-.476c-.945-.266-1.687-1.04-1.938-2.022C2 15.72 2 12 2 12s0-3.72.457-5.502c.254-.985.997-1.76 1.938-2.022C6.107 4 12 4 12 4s5.896 0 7.605.476c.945.266 1.687 1.04 1.938 2.022zM10 15.5l6-3.5-6-3.5v7z"/></svg>',
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@pwn3dbypao",
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.1v12.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V8.3a6.1 6.1 0 1 0 5.1 6V8.2a6.6 6.6 0 0 0 4 1.3V6.3a3.6 3.6 0 0 1-3-1.5A3.7 3.7 0 0 1 16.6 2Z"/></svg>',
+  },
+];
 ---
 
-<footer class="w-full py-12 border-t border-[#ffffff10]">
-  <div class="max-w-5xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<footer class="w-full py-16">
+  <div class="max-w-2xl mx-auto flex flex-col items-center gap-6 text-center">
 
-      <!-- Left: social + quote + like -->
-      <div class="flex flex-col lg:items-start items-center gap-7">
-        <div class="flex space-x-6 sm:space-x-8">
-          {
-            [
-              {
-                href: "https://github.com/Betelgeusep",
-                icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8"><path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"></path></svg>',
-                label: "GitHub",
-              },
-              {
-                href: "https://linkedin.com/in/paolamedrano",
-                icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-8"><path d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"></path></svg>',
-                label: "LinkedIn",
-              },
-              {
-                href: "https://mail.google.com/mail/?view=cm&fs=1&to=pmedrano566@gmail.com&su=Hey%20Paola!",
-                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="2.1em" height="2.1em" viewBox="0 0 24 24"><path fill="currentColor" d="m18.73 5.41l-1.28 1L12 10.46L6.55 6.37l-1.28-1A2 2 0 0 0 2 7.05v11.59A1.36 1.36 0 0 0 3.36 20h3.19v-7.72L12 16.37l5.45-4.09V20h3.19A1.36 1.36 0 0 0 22 18.64V7.05a2 2 0 0 0-3.27-1.64"/></svg>',
-                label: "Email",
-              },
-            ].map((link) => (
-              <a href={link.href} target="_blank" class="flex flex-col items-center group" aria-label={link.label}>
-                <div class="text-[var(--white-icon)] hover:text-[var(--white)] transition duration-300 ease-in-out">
-                  <div set:html={link.icon} />
-                </div>
-              </a>
-            ))
-          }
-        </div>
-        <p class="font-bonheur-royale text-[var(--white)] text-3xl italic">
-          Ad astra per aspera
-        </p>
-      </div>
+    <!-- Email pill -->
+    <a
+      href="mailto:pmedrano566@gmail.com"
+      class="glass glass-hover inline-flex items-center gap-3 px-5 py-3 rounded-full text-sm text-ink-muted hover:text-white transition-colors"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 text-nova shrink-0">
+        <path d="m18.73 5.41l-1.28 1L12 10.46L6.55 6.37l-1.28-1A2 2 0 0 0 2 7.05v11.59A1.36 1.36 0 0 0 3.36 20h3.19v-7.72L12 16.37l5.45-4.09V20h3.19A1.36 1.36 0 0 0 22 18.64V7.05a2 2 0 0 0-3.27-1.64"/>
+      </svg>
+      pmedrano566@gmail.com
+    </a>
 
-      <!-- Right: next event, title left, calendar right -->
-      <div class="flex flex-col items-center lg:items-start justify-center h-full">
-        <p class="text-[var(--white-icon)] text-xs uppercase tracking-widest mb-3">Next Event</p>
-
-        <div class="w-full bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4 hover:border-[#ffffff20] transition-colors duration-300">
-          <div class="flex gap-4 items-center">
-
-            <!-- Left: title + location + countdown -->
-            <div class="flex flex-col gap-1.5 flex-1 min-w-0">
-              <span id="cispa-badge" class="self-start text-[10px] font-bold px-2 py-0.5 rounded-full border border-[var(--sec)]/40 text-[var(--sec)] bg-[var(--sec)]/10">
-                Upcoming
-              </span>
-              <h3 class="text-white font-semibold text-sm leading-snug">CISPA Hackathon</h3>
-              <p class="text-[var(--white-icon)] text-xs">Saarbrücken, Germany</p>
-              <div class="flex items-center gap-1.5 text-xs text-[var(--white-icon)] mt-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-[var(--sec)] animate-pulse shrink-0"></span>
-                <span id="cispa-countdown-text">Loading…</span>
-              </div>
-            </div>
-
-            <!-- Right: compact animated calendar -->
-            <div class="shrink-0 select-none">
-              <p class="cal-month-label text-[10px] font-semibold mb-1.5 uppercase tracking-widest text-center">Jul 2026</p>
-
-              <!-- Day-of-week headers -->
-              <div class="grid grid-cols-7 gap-0.5 mb-1">
-                {["M","T","W","T","F","S","S"].map(d => (
-                  <div class="w-6 h-5 flex items-center justify-center text-[9px] font-medium cal-header">{d}</div>
-                ))}
-              </div>
-
-              <!-- Week 1: _ _ 1 2 3 4 5 -->
-              <div class="grid grid-cols-7 gap-0.5 mb-0.5">
-                <div class="w-6 h-6 cal-empty"></div>
-                <div class="w-6 h-6 cal-empty"></div>
-                <div data-cispa-day="1" class="cal-event w-6 h-6 flex items-center justify-center rounded-md text-[10px] font-bold" style="animation: cal-enter 0.35s ease-out 0.05s both, cal-wave 3.5s ease-in-out 0.0s infinite;">1</div>
-                <div data-cispa-day="2" class="cal-event w-6 h-6 flex items-center justify-center rounded-md text-[10px] font-bold" style="animation: cal-enter 0.35s ease-out 0.10s both, cal-wave 3.5s ease-in-out 0.6s infinite;">2</div>
-                <div data-cispa-day="3" class="cal-event w-6 h-6 flex items-center justify-center rounded-md text-[10px] font-bold" style="animation: cal-enter 0.35s ease-out 0.15s both, cal-wave 3.5s ease-in-out 1.2s infinite;">3</div>
-                <div data-cispa-day="4" class="cal-event w-6 h-6 flex items-center justify-center rounded-md text-[10px] font-bold" style="animation: cal-enter 0.35s ease-out 0.20s both, cal-wave 3.5s ease-in-out 1.8s infinite;">4</div>
-                <div data-cispa-day="5" class="cal-event w-6 h-6 flex items-center justify-center rounded-md text-[10px] font-bold" style="animation: cal-enter 0.35s ease-out 0.25s both, cal-wave 3.5s ease-in-out 2.4s infinite;">5</div>
-              </div>
-
-              <!-- Week 2: 6–12 -->
-              <div class="grid grid-cols-7 gap-0.5">
-                {[6,7,8,9,10,11,12].map((d, i) => (
-                  <div
-                    class="cal-dim w-6 h-6 flex items-center justify-center rounded-md text-[10px]"
-                    style={`animation: cal-enter 0.35s ease-out ${0.30 + i * 0.04}s both`}
-                  >{d}</div>
-                ))}
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <style>
-      /* ── Calendar entry animation ─────────────────────────────── */
-      @keyframes cal-enter {
-        from { opacity: 0; transform: scale(0.4); }
-        to   { opacity: 1; transform: scale(1);   }
-      }
-
-      /* ── Sequential wave glow on event days ──────────────────── */
-      @keyframes cal-wave {
-        0%   { background: #ffffff; color: #0b0b0b; transform: scale(1);    box-shadow: 0 0 0 0px rgba(255,255,255,0.9); }
-        12%  { background: #ffffff; color: #0b0b0b; transform: scale(1.22); box-shadow: 0 0 0 5px rgba(255,255,255,0); }
-        25%  { background: #ffffff; color: #0b0b0b; transform: scale(1);    box-shadow: 0 0 0 0px rgba(255,255,255,0); }
-        100% { background: #ffffff; color: #0b0b0b; transform: scale(1);    box-shadow: 0 0 0 0px rgba(255,255,255,0); }
-      }
-
-      /* Base styles */
-      .cal-month-label { color: rgba(255,255,255,0.35); }
-      .cal-header      { color: rgba(255,255,255,0.25); }
-      .cal-event       { background: #ffffff; color: #0b0b0b; }
-      .cal-dim         { color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); }
-      .cal-empty       { opacity: 0; }
-    </style>
-
-    <script is:inline>
-      (function () {
-        const START = new Date(2026, 6, 1);  // July 1 2026
-        const END   = new Date(2026, 6, 5);  // July 5 2026
-
-        function update() {
-          const now   = new Date();
-          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-          const countdownEl = document.getElementById("cispa-countdown-text");
-          const badgeEl     = document.getElementById("cispa-badge");
-          const dayEls      = document.querySelectorAll("[data-cispa-day]");
-
-          if (!countdownEl) return;
-
-          if (today < START) {
-            // Before event: countdown in days
-            const msLeft  = START - today;
-            const daysLeft = Math.ceil(msLeft / (1000 * 60 * 60 * 24));
-            countdownEl.textContent = daysLeft === 1
-              ? "Starts tomorrow!"
-              : `${daysLeft} days to go`;
-
-          } else if (today <= END) {
-            // During event: highlight current day
-            const dayNum = today.getDate();
-            badgeEl.textContent = "Live now 🚀";
-            badgeEl.className = "shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full border border-green-400/40 text-green-400 bg-green-400/10";
-
-            dayEls.forEach(el => {
-              const d = parseInt(el.dataset.cispaDay, 10);
-              if (d === dayNum) {
-                el.style.boxShadow = "0 0 0 2px #38bdf8, 0 0 12px #38bdf880";
-                el.style.transform = "scale(1.15)";
-                el.style.transition = "transform 0.3s ease";
-              } else if (d < dayNum) {
-                el.style.opacity = "0.4";
-              }
-            });
-
-            const dayOfEvent = dayNum - START.getDate() + 1;
-            countdownEl.textContent = `Day ${dayOfEvent} of 5, happening now!`;
-
-          } else {
-            // After event
-            badgeEl.textContent = "Completed ✓";
-            badgeEl.className = "shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#ffffff20] text-[#f3f3f398] bg-[#ffffff08]";
-            dayEls.forEach(el => { el.style.opacity = "0.35"; });
-            countdownEl.textContent = "See you at the next one!";
-
-            // Shrink the pulsing dot
-            const dot = document.querySelector("#cispa-countdown .rounded-full");
-            if (dot) dot.classList.remove("animate-pulse");
-          }
-        }
-
-        // Run immediately and refresh every minute
-        update();
-        setInterval(update, 60_000);
-      })();
-    </script>
-
-    <div class="mt-12 pt-8 border-t border-[#ffffff10]">
-      <p class="text-center text-sm text-[var(--white-icon)] space-y-2">
-        <!-- If you are using this template, by MIT License you can't remove the copyright notice -->
-        <span class="block sm:inline"
-          >Copyright © {currentYear} <a href="https://github.com/Betelgeusep"
-            >Paola Medrano</a
-          >. All rights reserved.</span
+    <!-- Social row -->
+    <div class="flex items-center justify-center gap-2">
+      {socials.map((s) => (
+        <a
+          href={s.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={s.label}
+          title={s.label}
+          class="icon-btn !w-11 !h-11 !rounded-xl"
         >
-      </p>
+          <span class="w-5 h-5 inline-flex [&>svg]:w-full [&>svg]:h-full" set:html={s.icon} />
+        </a>
+      ))}
     </div>
+
+    <!-- Copyright -->
+    <p class="text-xs text-ink-dim">
+      © {currentYear} Paola Medrano. All rights reserved.
+    </p>
+
   </div>
 </footer>

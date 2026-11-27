@@ -5,7 +5,7 @@ const talks = [
     event: "Conferencia de Seguridad",
     year: "2025",
     type: "Keynote",
-    abstract: "Explorando técnicas avanzadas de inteligencia en ciberseguridad y análisis de amenazas.",
+    abstract: "Un recorrido por las técnicas de inteligencia de amenazas: cómo transformar señales técnicas dispersas en conocimiento accionable para la toma de decisiones en ciberseguridad.",
     embedUrl: "https://drive.google.com/file/d/1mez7MR8qq121Tloytjv7J_gE0KYYT_ZV/preview",
     driveUrl: "https://drive.google.com/file/d/1mez7MR8qq121Tloytjv7J_gE0KYYT_ZV/view",
   },
@@ -14,27 +14,27 @@ const talks = [
     event: "Taller de Conciencia en Seguridad",
     year: "2024",
     type: "Workshop",
-    abstract: "Indicadores de compromiso y técnicas de detección de brechas silenciosas en tu organización.",
+    abstract: "Indicadores de compromiso (IOCs) y técnicas de detección para identificar brechas de seguridad que permanecen silenciosas dentro de una organización.",
     embedUrl: "https://drive.google.com/file/d/1NDzoEvCIarUcr1usELy26zyDCE9KhU9_/preview",
     driveUrl: "https://drive.google.com/file/d/1NDzoEvCIarUcr1usELy26zyDCE9KhU9_/view",
   },
 ];
 ---
 
-<section id="talks" class="py-16 text-[var(--white)] border-t border-[#ffffff10]">
+<section id="talks" class="section-fold pt-28 md:pt-36 pb-24 md:pb-28">
   <div class="max-w-5xl mx-auto">
-    <div class="mb-8">
-      <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Talks</h2>
-      <h3 class="text-4xl md:text-5xl font-medium">Presentations</h3>
-      <p class="text-[var(--white-icon)] text-sm mt-3">Sharing research findings with practitioners and the academic community.</p>
+    <div class="mb-10">
+      <p class="eyebrow mb-3">Talks</p>
+      <h2 class="page-title">Presentations</h2>
+      <p class="text-ink-muted text-sm mt-4 max-w-2xl leading-relaxed">Conference and community talks in Spanish, translating security research and practice for students, practitioners, and the general public.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {talks.map((t) => (
-        <article class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl flex flex-col overflow-hidden hover:border-[#ffffff25] transition-colors duration-300">
+        <article class="glass glass-hover flex flex-col overflow-hidden">
 
           <!-- Google Drive embed -->
-          <div class="relative w-full bg-[#060e14]" style="padding-top: 56.25%;">
+          <div class="relative w-full bg-space-950/70" style="padding-top: 56.25%;">
             <iframe
               src={t.embedUrl}
               title={t.title}
@@ -48,15 +48,15 @@ const talks = [
           <div class="px-5 py-4 flex flex-col gap-1.5">
             <div class="flex items-start justify-between gap-3">
               <h3 class="text-sm font-semibold leading-snug">{t.title}</h3>
-              <span class="text-[var(--sec)] text-[10px] border border-[var(--sec)]/30 px-2 py-0.5 rounded shrink-0">{t.type}</span>
+              <span class="text-nova text-[10px] font-mono uppercase tracking-wider border border-nova/30 px-2 py-0.5 rounded shrink-0">{t.type}</span>
             </div>
-            <p class="text-[var(--white-icon)] text-xs">{t.event} · {t.year}</p>
-            <p class="text-[var(--white-icon)] text-xs leading-relaxed line-clamp-2">{t.abstract}</p>
+            <p class="text-ink-muted text-xs">{t.event} · {t.year}</p>
+            <p class="text-ink-muted text-xs leading-relaxed line-clamp-2">{t.abstract}</p>
             <a
               href={t.driveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-1 inline-flex items-center gap-1.5 text-xs text-[var(--white-icon)] hover:text-white transition-colors w-fit"
+              class="mt-1 inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-white transition-colors w-fit"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5">
                 <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"/>

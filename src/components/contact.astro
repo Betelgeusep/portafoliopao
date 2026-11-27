@@ -1,21 +1,21 @@
-<section id="contact" class="w-full py-12 border-t border-[#ffffff10]">
+<section id="contact" class="section-fold w-full pt-28 md:pt-36 pb-24 md:pb-28">
   <div class="max-w-5xl mx-auto">
-    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Get in touch</h2>
-    <h3 class="text-4xl md:text-5xl font-medium text-[var(--white)] mb-6">
+    <p class="eyebrow mb-3">Get in touch</p>
+    <h2 class="page-title mb-10">
       Contact
-    </h3>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div class="text-[var(--white-icon)]">
-        <p class="mb-5 leading-relaxed text-justify">
-          Open to research collaborations, academic partnerships, speaking invitations, and feedback on ongoing work.
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      <div class="text-ink-muted">
+        <p class="mb-5 leading-relaxed">
+          Open to research collaborations, PhD opportunities, academic partnerships, speaking invitations, and conversations about human-centered security and explainable AI.
         </p>
-        <div class="flex items-center gap-2">
-          <span>Location:</span>
-          <span class="text-[var(--white)]">Madrid, Spain</span>
+        <div class="flex items-center gap-2 text-sm">
+          <span class="text-ink-dim font-mono uppercase tracking-widest text-xs">Location</span>
+          <span class="text-white">Madrid, Spain</span>
         </div>
       </div>
 
-      <div>
+      <div class="glass p-6">
         <form
           id="contact-form"
           action="https://formspree.io/f/pmedrano566"
@@ -27,32 +27,35 @@
             name="from_name"
             placeholder="Name"
             required
-            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:border-[#ffffff30] transition-colors"
+            class="px-4 py-2.5 bg-white/[0.04] text-white border border-[var(--line)] rounded-lg focus:outline-none focus:border-nova/60 placeholder-ink-dim transition-colors"
           />
           <input
             type="email"
             name="reply_to"
             placeholder="Email"
             required
-            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:border-[#ffffff30] transition-colors"
+            class="px-4 py-2.5 bg-white/[0.04] text-white border border-[var(--line)] rounded-lg focus:outline-none focus:border-nova/60 placeholder-ink-dim transition-colors"
           />
           <textarea
             name="message"
             placeholder="Message"
             rows="6"
             required
-            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:border-[#ffffff30] transition-colors resize-none"
+            class="px-4 py-2.5 bg-white/[0.04] text-white border border-[var(--line)] rounded-lg focus:outline-none focus:border-nova/60 placeholder-ink-dim transition-colors resize-none"
           ></textarea>
           <button
             type="submit"
-            class="px-4 py-2 bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg opacity-60 transition-opacity border border-[var(--white-icon-tr)] hover:opacity-100 hover:bg-[var(--white-icon-tr)]"
+            class="btn btn-primary w-fit"
           >
-            Submit
+            Send message
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
           </button>
         </form>
         <div
           id="form-message"
-          class="hidden justify-center items-center mt-4 text-[var(--white)] text-lg"
+          class="hidden justify-center items-center mt-4 text-white text-lg"
         >
           ✅ Thank you for your message!
         </div>

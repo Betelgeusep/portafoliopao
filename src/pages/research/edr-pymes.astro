@@ -4,9 +4,9 @@ import Nav from "@/components/nav.astro";
 import Footer from "@/components/footer.astro";
 ---
 
-<Layout title="EDR in Bolivian SMEs | Research">
+<Layout title="EDR in Bolivian SMEs | Research" sky="quiet">
   <!-- Research page nav: breadcrumb back to portfolio -->
-  <nav class="fixed top-0 left-0 right-0 z-[100] border-b border-[#ffffff08] bg-[var(--background)]/80 backdrop-blur-xl">
+  <nav class="fixed top-0 left-0 right-0 z-[100] border-b border-[var(--line)] bg-space-950/80 backdrop-blur-xl">
     <div class="max-w-2xl mx-auto px-4 h-12 flex items-center justify-between">
       <a href="/" class="flex items-center gap-2 text-[var(--white-icon)] hover:text-white transition-colors text-xs">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5 shrink-0">
@@ -22,18 +22,18 @@ import Footer from "@/components/footer.astro";
     </div>
   </nav>
 
-  <main class="max-w-2xl mx-auto pt-28 pb-20 px-4 text-[var(--white)]">
+  <main class="max-w-2xl mx-auto pt-28 md:pt-36 pb-24 md:pb-28 px-4 text-[var(--white)]">
 
     <!-- HEADER -->
     <header class="mb-16">
-      <div class="flex flex-wrap gap-2 mb-6">
-        <span class="text-[10px] px-2.5 py-1 rounded-full bg-[var(--sec)] text-black font-bold uppercase tracking-widest">Thesis · UPDS · 2024</span>
-        <span class="text-[10px] px-2.5 py-1 rounded-full border border-[#ffffff15] text-[var(--white-icon)] uppercase tracking-widest">Threat Intelligence</span>
-        <span class="text-[10px] px-2.5 py-1 rounded-full border border-[#ffffff15] text-[var(--white-icon)] uppercase tracking-widest">EDR</span>
-        <span class="text-[10px] px-2.5 py-1 rounded-full border border-[#ffffff15] text-[var(--white-icon)] uppercase tracking-widest">NIST CSF 2.0</span>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 mb-6 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-dim">
+        <span>Thesis · UPDS · 2024</span>
+        <span>Threat Intelligence</span>
+        <span>EDR</span>
+        <span>NIST CSF 2.0</span>
       </div>
 
-      <h1 class="text-2xl md:text-3xl font-bold leading-snug mb-4">
+      <h1 class="page-title page-title--sm mb-4">
         Cyber Threat Analysis Using EDR Technology to Strengthen Information Security in Cochabamba SMEs
       </h1>
 
@@ -100,7 +100,7 @@ import Footer from "@/components/footer.astro";
         Most available security guidance assumes infrastructure, budget, and institutional knowledge that simply does not exist in this population. International frameworks such as NIST CSF and ISO 27001 provide useful structure, but applying them requires adapting their evaluation methodology to organizations that have no baseline from which to measure progress.
       </p>
 
-      <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+      <div class="glass p-5">
         <p class="text-[10px] text-[var(--white-icon)] uppercase tracking-widest mb-4">Cyber risk exposure in Bolivia (%)</p>
         <canvas id="contextChart" class="max-h-40"></canvas>
       </div>
@@ -118,14 +118,14 @@ import Footer from "@/components/footer.astro";
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4">
+        <div class="glass p-4">
           <div class="flex items-start justify-between gap-2 mb-3">
             <p class="text-white text-xs font-semibold">Company A: Geotechnical Engineering</p>
             <span class="text-[9px] border border-[#ffffff15] text-[var(--white-icon)] px-2 py-0.5 rounded shrink-0">12 endpoints</span>
           </div>
           <p class="text-[var(--white-icon)] text-xs leading-relaxed">Windows 7 to 11, most unpatched. Professional software (AutoCAD, ArcGIS, Civil 3D) largely unlicensed, activated with KMSpico-type tools. Had received a lawsuit for delivering client services using pirated AutoCAD at the time of the study.</p>
         </div>
-        <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-4">
+        <div class="glass p-4">
           <div class="flex items-start justify-between gap-2 mb-3">
             <p class="text-white text-xs font-semibold">Company B: Telecommunications</p>
             <span class="text-[9px] border border-[#ffffff15] text-[var(--white-icon)] px-2 py-0.5 rounded shrink-0">4 endpoints</span>
@@ -143,7 +143,7 @@ import Footer from "@/components/footer.astro";
         The two-month monitoring window produced <strong class="text-white">234 malware detections</strong>, two APT-level behavioral indicators, and 632 suspicious PowerShell alerts across 16 endpoints. Trojans represent 60.94% of all detections, almost entirely traceable to illegal software activators bundled with unlicensed copies of Windows, AutoCAD, and Office. This finding reframes the threat model for this environment: the dominant attack surface is not email phishing or external exploitation, but the software supply chain for pirated tools.
       </p>
 
-      <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5 mb-5">
+      <div class="glass p-5 mb-5">
         <p class="text-[10px] text-[var(--white-icon)] uppercase tracking-widest mb-4">Malware distribution: 234 detections across both companies</p>
         <div class="flex flex-col sm:flex-row items-center gap-5">
           <div class="w-[140px] shrink-0">
@@ -152,7 +152,7 @@ import Footer from "@/components/footer.astro";
           <ul class="flex-1 w-full space-y-1.5">
             {[
               { color: "#3b82f6", label: "Trojan",           pct: "60.94%", n: 142 },
-              { color: "#38bdf8", label: "PUP Software",     pct: "15.45%", n: 36  },
+              { color: "#3ab0ff", label: "PUP Software",     pct: "15.45%", n: 36  },
               { color: "#ec4899", label: "Adware/hacktools", pct: "9.87%",  n: 23  },
               { color: "#f97316", label: "Cryptomining",     pct: "6.87%",  n: 16  },
               { color: "#eab308", label: "Activator",        pct: "6.44%",  n: 15  },
@@ -170,12 +170,12 @@ import Footer from "@/components/footer.astro";
       </div>
 
       <!-- APT SOC-style -->
-      <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5 mb-5">
+      <div class="glass p-5 mb-5">
         <p class="text-[10px] text-red-400 uppercase tracking-widest font-bold mb-5">APT-level behavioral indicators, Company A · SOC investigation</p>
 
         <div class="space-y-5">
           <!-- T1071 -->
-          <div class="border border-[#ffffff08] rounded-lg overflow-hidden">
+          <div class="border border-[var(--line)] rounded-lg overflow-hidden">
             <!-- Alert header -->
             <div class="bg-red-950/40 border-b border-red-900/40 px-4 py-2 flex flex-wrap items-center gap-3">
               <span class="font-mono text-red-400 text-[10px] font-bold">ALERT · HIGH</span>
@@ -217,7 +217,7 @@ import Footer from "@/components/footer.astro";
           </div>
 
           <!-- T1105 -->
-          <div class="border border-[#ffffff08] rounded-lg overflow-hidden">
+          <div class="border border-[var(--line)] rounded-lg overflow-hidden">
             <div class="bg-yellow-950/30 border-b border-yellow-900/30 px-4 py-2 flex flex-wrap items-center gap-3">
               <span class="font-mono text-yellow-400 text-[10px] font-bold">ALERT · MEDIUM</span>
               <span class="font-mono text-[var(--white-icon)] text-[10px]">Endpoint: Gosler · June 2024 · 12 events</span>
@@ -258,7 +258,7 @@ import Footer from "@/components/footer.astro";
       </div>
 
       <!-- Cryptomining -->
-      <div class="bg-[#0d0d00] border border-orange-900/40 rounded-xl p-5">
+      <div class="glass p-5">
         <p class="text-[10px] text-orange-400 uppercase tracking-widest font-bold mb-3">Case: undetected cryptomining, Company B</p>
         <p class="text-[var(--white-icon)] text-sm leading-relaxed">
           Company B observed severe and progressive server performance degradation over several months. With no security monitoring in place, the IT team concluded the hardware was physically failing and replaced the entire unit. The cryptominer was not identified, migrated silently to the new machine, and continued operating. EDR deployment revealed the actual cause: <strong class="text-orange-300">the server had been actively mining cryptocurrency for an external attacker for an unknown period, consuming CPU resources and electricity without triggering any alert from the existing protection layer.</strong>
@@ -274,7 +274,7 @@ import Footer from "@/components/footer.astro";
         Both companies scored <strong class="text-white">1.5 out of 4</strong> on the NIST CSF 2.0 evaluation, placing them at the second-lowest maturity tier. This score indicates that cybersecurity risk management is not yet integrated into organizational practice. Neither company had a written security policy, an incident response plan, or a designated security committee. Critical gaps concentrated in identity management, governance oversight, and security awareness, all areas where technology deployment alone provides no improvement.
       </p>
 
-      <div class="bg-[#0b0b0b] border border-[#ffffff10] rounded-xl p-5">
+      <div class="glass p-5">
         <p class="text-[10px] text-[var(--white-icon)] uppercase tracking-widest mb-4">NIST CSF 2.0 score: current state and improvement targets</p>
         <canvas id="nistChart" class="max-h-44"></canvas>
       </div>
@@ -348,7 +348,7 @@ import Footer from "@/components/footer.astro";
             },
           ].map(s => (
             <div class="relative">
-              <span class={`absolute -left-[1.35rem] top-1 w-2 h-2 rounded-full border-2 border-[#101010] ${s.dot}`}></span>
+              <span class={`absolute -left-[1.35rem] top-1 w-2 h-2 rounded-full border-2 border-[#02040a] ${s.dot}`}></span>
               <div>
                 <div class="flex items-baseline gap-2 mb-1">
                   <span class={`font-mono text-[10px] font-bold ${s.color}`}>{s.step}</span>
@@ -449,9 +449,9 @@ import Footer from "@/components/footer.astro";
 <script>
   import Chart from "chart.js/auto";
 
-  Chart.defaults.color = "#f3f3f398";
-  Chart.defaults.borderColor = "#ffffff10";
-  Chart.defaults.font.family = "'Montserrat Variable', sans-serif";
+  Chart.defaults.color = "#9db0d3";
+  Chart.defaults.borderColor = "rgba(255, 255, 255, 0.08)";
+  Chart.defaults.font.family = "'Geist Variable', sans-serif";
 
   const cvs = (id: string) => document.getElementById(id) as HTMLCanvasElement;
 
@@ -461,8 +461,8 @@ import Footer from "@/components/footer.astro";
       labels: ["SMEs hit by cyberattack", "Victims with no support", "LATAM attacks on SMEs"],
       datasets: [{
         data: [60, 84, 43],
-        backgroundColor: "#38bdf818",
-        borderColor: "#38bdf8",
+        backgroundColor: "#3ab0ff18",
+        borderColor: "#3ab0ff",
         borderWidth: 1.5,
         borderRadius: 6,
       }],
@@ -483,8 +483,8 @@ import Footer from "@/components/footer.astro";
       labels: ["Trojan", "PUP Software", "Others", "Cryptomining", "Activator", "Backdoor"],
       datasets: [{
         data: [142, 36, 23, 16, 15, 2],
-        backgroundColor: ["#3b82f6bb", "#38bdf8bb", "#ec4899bb", "#f97316bb", "#eab308bb", "#8b5cf6bb"],
-        borderColor: "#0b0b0b",
+        backgroundColor: ["#3b82f6bb", "#3ab0ffbb", "#ec4899bb", "#f97316bb", "#eab308bb", "#8b5cf6bb"],
+        borderColor: "#02040a",
         borderWidth: 3,
       }],
     },
@@ -504,8 +504,8 @@ import Footer from "@/components/footer.astro";
       labels: ["Co. A (current)", "Co. B (current)", "6-month target", "12-month target"],
       datasets: [{
         data: [1.5, 1.5, 2.5, 4.0],
-        backgroundColor: ["#ef444450", "#ef444450", "#eab30830", "#38bdf830"],
-        borderColor: ["#ef4444", "#ef4444", "#eab308", "#38bdf8"],
+        backgroundColor: ["#ef444450", "#ef444450", "#eab30830", "#3ab0ff30"],
+        borderColor: ["#ef4444", "#ef4444", "#eab308", "#3ab0ff"],
         borderWidth: 1.5,
         borderRadius: 6,
       }],

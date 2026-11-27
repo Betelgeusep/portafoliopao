@@ -1,0 +1,392 @@
+---
+/* ── Pale Blue Dot — a narrative in five frames ───────────
+   Inspired by Carl Sagan's "Pale Blue Dot" (1994).
+   Scale descends: the overview → our address → one city →
+   the signals from one dot → why any of it matters.
+   Animation: IntersectionObserver reveals (once) + a small
+   scroll-driven zoom on the dot itself. Pure CSS/JS, no libs. */
+---
+
+<section id="pale-blue-dot" class="relative overflow-hidden" aria-label="Pale Blue Dot — a narrative">
+  <div class="max-w-6xl mx-auto px-2">
+
+    <!-- ── Frame 1 · The overview ───────────────────────── -->
+    <div class="pbd-frame pbd-frame--tall flex flex-col items-center justify-center text-center" data-pbd-frame>
+      <p class="eyebrow mb-10">Pale Blue Dot · A narrative</p>
+
+      <div id="pbd-dot-stage" class="pbd-stage mb-12" aria-hidden="true">
+        <span class="pbd-breathe">
+          <span class="pbd-dot"></span>
+        </span>
+      </div>
+
+      <blockquote class="max-w-xl mx-auto">
+        <p class="text-lg sm:text-xl text-ink leading-relaxed">
+          “Look again at that dot. That's here. That's home. That's us.”
+        </p>
+        <footer class="mt-4 text-[11px] font-mono uppercase tracking-[0.22em] text-ink-dim">
+          Carl Sagan · Pale Blue Dot · 1994
+        </footer>
+      </blockquote>
+
+      <p class="pbd-fade-late text-ink-muted text-sm mt-8 max-w-md leading-relaxed">
+        Before it was a research question, it was a feeling:
+        everything that has ever mattered to anyone happened on
+        something too small to see.
+      </p>
+    </div>
+
+    <!-- ── Frame 2 · Our address ────────────────────────── -->
+    <div class="pbd-frame pbd-frame--tall flex flex-col items-center justify-center text-center" data-pbd-frame>
+      <p class="eyebrow mb-4">Frame 02</p>
+      <h2 class="page-title">Our address</h2>
+
+      <div class="mt-12 flex flex-col items-center">
+        <div class="pbd-zoom-step" style="--pbd-w:18rem">
+          <span class="pbd-zoom-dot pbd-zoom-dot--big"></span>
+          <p class="pbd-zoom-label">Milky Way</p>
+          <p class="pbd-zoom-sub">~100,000 light-years across</p>
+        </div>
+        <span class="pbd-zoom-link" aria-hidden="true"></span>
+        <div class="pbd-zoom-step" style="--pbd-w:12rem">
+          <span class="pbd-zoom-dot pbd-zoom-dot--mid"></span>
+          <p class="pbd-zoom-label">Solar System</p>
+          <p class="pbd-zoom-sub">one star among ~200 billion</p>
+        </div>
+        <span class="pbd-zoom-link" aria-hidden="true"></span>
+        <div class="pbd-zoom-step" style="--pbd-w:8rem">
+          <span class="pbd-zoom-dot pbd-zoom-dot--small"></span>
+          <p class="pbd-zoom-label">Earth</p>
+          <p class="pbd-zoom-sub">a pale blue pixel</p>
+        </div>
+      </div>
+
+      <p class="text-ink-muted text-sm sm:text-base mt-10 max-w-md leading-relaxed">
+        Every human who ever lived — every war, every discovery, every
+        idea — on one grain of dust.
+      </p>
+    </div>
+
+    <!-- ── Frame 3 · One dot, one city ──────────────────── -->
+    <div class="pbd-frame pbd-frame--tall flex flex-col items-center justify-center text-center" data-pbd-frame>
+      <p class="eyebrow mb-4">Frame 03</p>
+      <h2 class="page-title">One dot, one city</h2>
+
+      <p class="text-ink-muted text-sm sm:text-base mt-6 max-w-lg leading-relaxed">
+        Zoom in far enough and the dot stops being astronomy.
+        It becomes streets, offices, people.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-4 mt-12 w-full max-w-2xl">
+        <div class="glass p-5 text-left">
+          <p class="eyebrow mb-2 text-left" style="font-size:0.62rem">Now · where I study</p>
+          <h3 class="text-white text-base font-semibold">Madrid, Spain</h3>
+          <p class="text-ink-muted text-sm mt-1.5 leading-relaxed">
+            M.Sc. Cybersecurity, Universidad de Alcalá — thesis on
+            multimodal scam detection with explainable AI.
+          </p>
+        </div>
+        <div class="glass p-5 text-left">
+          <p class="eyebrow mb-2 text-left" style="font-size:0.62rem">Roots · where the research began</p>
+          <h3 class="text-white text-base font-semibold">Cochabamba, Bolivia</h3>
+          <p class="text-ink-muted text-sm mt-1.5 leading-relaxed">
+            B.Sc. thesis on EDR for small businesses — under the
+            Southern Cross of the southern sky.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-ink-muted text-sm sm:text-base mt-10 max-w-lg leading-relaxed">
+        The problems I study happen here, at human scale:
+        <span class="text-ink">an SME without a security budget, an alert
+        nobody understands, a decision made under uncertainty.</span>
+      </p>
+    </div>
+
+    <!-- ── Frame 4 · The signal from my dot ─────────────── -->
+    <div class="pbd-frame pbd-frame--tall flex flex-col items-center justify-center text-center" data-pbd-frame>
+      <p class="eyebrow mb-4">Frame 04</p>
+      <h2 class="page-title">The signal from my dot</h2>
+
+      <p class="text-ink-muted text-sm sm:text-base mt-6 max-w-lg leading-relaxed">
+        If a dot can emit light, this is what mine transmits right now.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-4 mt-12 w-full max-w-3xl text-left">
+        <div class="glass p-5" style="--pbd-star:var(--nova)">
+          <p class="pbd-signal-eyebrow"><span class="pbd-signal-star"></span>B.Sc. Thesis · Cochabamba</p>
+          <p class="text-ink text-sm leading-relaxed">
+            EDR threat intelligence for Bolivian SMEs — 234 malware
+            samples, and the gap between detecting and understanding.
+          </p>
+        </div>
+        <div class="glass p-5" style="--pbd-star:var(--nova)">
+          <p class="pbd-signal-eyebrow"><span class="pbd-signal-star"></span>M.Sc. Thesis · Madrid</p>
+          <p class="text-ink text-sm leading-relaxed">
+            Multimodal scam detection with explainable AI — fraud that
+            targets people, not infrastructure.
+          </p>
+        </div>
+        <div class="glass p-5" style="--pbd-star:var(--pulsar)">
+          <p class="pbd-signal-eyebrow"><span class="pbd-signal-star"></span>Prototype · In progress</p>
+          <p class="text-ink text-sm leading-relaxed">
+            NAWI — turning technical alerts into guidance a person can
+            actually read, trust and act on.
+          </p>
+        </div>
+        <div class="glass p-5" style="--pbd-star:var(--flare)">
+          <p class="pbd-signal-eyebrow"><span class="pbd-signal-star"></span>Recognition · Saarbrücken 2026</p>
+          <p class="text-ink text-sm leading-relaxed">
+            CISPA Grand Finalist — a first step on the long road
+            toward a PhD in Human-Centered Security.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-ink-dim text-xs font-mono uppercase tracking-[0.2em] mt-8">
+        234 threats detected in production · aspiring researcher
+      </p>
+    </div>
+
+    <!-- ── Frame 5 · Why it matters ─────────────────────── -->
+    <div class="pbd-frame pbd-frame--tall flex flex-col items-center justify-center text-center" data-pbd-frame>
+      <p class="eyebrow mb-4">Frame 05</p>
+      <h2 class="page-title">Why it matters</h2>
+
+      <div class="text-ink-muted text-sm sm:text-base mt-8 max-w-xl leading-relaxed space-y-4">
+        <p>The universe is vast and, as far as we know, indifferent.</p>
+        <p>
+          Security is the opposite. It only matters because
+          <span class="text-ink">people do</span> — the analyst facing alert
+          1,000 of the day, the owner of a small business, the person one
+          scam away from a bad month.
+        </p>
+        <p>
+          Helping people make better decisions under uncertainty is my
+          way of mattering at this scale.
+        </p>
+      </div>
+
+      <div class="ornament ornament--stars my-10" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"></path>
+        </svg>
+      </div>
+
+      <blockquote class="max-w-xl mx-auto">
+        <p class="text-lg sm:text-xl text-nova-soft leading-relaxed">
+          “How can intelligent cybersecurity systems help people make
+          better security decisions under uncertainty?”
+        </p>
+        <footer class="mt-4 text-[11px] font-mono uppercase tracking-[0.22em] text-ink-dim">
+          My research question
+        </footer>
+      </blockquote>
+
+      <a href="/research" class="btn btn-primary mt-10">
+        See the research
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // ── Reveal frames once, on enter ─────────────────────────
+  const section = document.getElementById("pale-blue-dot");
+  const frames = section
+    ? (Array.from(section.querySelectorAll<HTMLElement>("[data-pbd-frame]")))
+    : [];
+
+  // Mark JS presence so frames start hidden only when we can reveal them
+  if (section && frames.length) section.classList.add("pbd-js");
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          (entry.target as HTMLElement).classList.add("pbd-visible");
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.18, rootMargin: "0px 0px -10% 0px" }
+  );
+  frames.forEach((f) => io.observe(f));
+
+  // ── Scroll-driven zoom toward the dot (frame 1) ──────────
+  const stage = document.getElementById("pbd-dot-stage");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (stage && !reduced) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = stage.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      // 0 while the frame is below the fold → 1 as it reaches the top
+      const p = Math.min(1, Math.max(0, 1 - r.top / vh));
+      stage.style.setProperty("--pbd-zoom", (1 + p * 1.8).toFixed(3));
+      stage.style.setProperty("--pbd-glow", (0.55 + p * 0.45).toFixed(3));
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+  }
+</script>
+
+<style>
+  /* ── Frames: one narrative page each (dvh + vh fallback) ── */
+  .pbd-frame--tall {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 5rem 1rem;
+  }
+  @media (min-width: 768px) {
+    .pbd-frame--tall {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 6rem 1rem;
+    }
+  }
+  .pbd-js .pbd-frame {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    transition:
+      opacity 0.9s ease,
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pbd-js .pbd-frame.pbd-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Late fade for the small note under the quote (frame 1) */
+  .pbd-js .pbd-fade-late {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1s ease 0.55s, transform 1s ease 0.55s;
+  }
+  .pbd-js .pbd-frame.pbd-visible .pbd-fade-late {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── Frame 1 · the pale blue dot ───────────────────────── */
+  .pbd-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* room for the glow to breathe without clipping */
+    width: 6rem;
+    height: 6rem;
+  }
+  .pbd-breathe {
+    display: block;
+    animation: pbd-breathe 4.2s ease-in-out infinite;
+  }
+  .pbd-dot {
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #9bd7ff;
+    box-shadow:
+      0 0 5px rgba(58, 176, 255, 0.95),
+      0 0 16px rgba(58, 176, 255, calc(0.6 * var(--pbd-glow, 0.7))),
+      0 0 42px rgba(58, 176, 255, calc(0.35 * var(--pbd-glow, 0.7)));
+    transform: scale(var(--pbd-zoom, 1));
+    transition: box-shadow 0.15s linear;
+    will-change: transform;
+  }
+  @keyframes pbd-breathe {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+  }
+
+  /* ── Frame 2 · zoom ladder ─────────────────────────────── */
+  .pbd-zoom-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: var(--pbd-w, 12rem);
+    padding: 1rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .pbd-zoom-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 0.6rem;
+  }
+  .pbd-zoom-sub {
+    font-family: "Geist Mono Variable", ui-monospace, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-top: 0.3rem;
+    text-align: center;
+  }
+  .pbd-zoom-dot {
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, var(--nova) 45%, transparent 75%);
+    box-shadow: 0 0 10px rgba(58, 176, 255, 0.6);
+  }
+  .pbd-zoom-dot--big   { width: 1.1rem; height: 1.1rem; }
+  .pbd-zoom-dot--mid   { width: 0.7rem; height: 0.7rem; }
+  .pbd-zoom-dot--small { width: 0.4rem; height: 0.4rem; }
+  .pbd-zoom-link {
+    width: 1px;
+    height: 1.6rem;
+    background: linear-gradient(180deg, rgba(58, 176, 255, 0.55), rgba(58, 176, 255, 0.12));
+  }
+
+  /* ── Frame 4 · signal cards ────────────────────────────── */
+  .pbd-signal-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: "Geist Mono Variable", ui-monospace, monospace;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.7rem;
+  }
+  .pbd-signal-star {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--pbd-star, var(--nova));
+    box-shadow: 0 0 7px var(--pbd-star, var(--nova));
+    flex-shrink: 0;
+  }
+
+  /* ── Reduced motion: everything readable, nothing moving ── */
+  @media (prefers-reduced-motion: reduce) {
+    .pbd-js .pbd-frame,
+    .pbd-js .pbd-fade-late {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .pbd-breathe {
+      animation: none;
+    }
+    .pbd-dot {
+      transform: none;
+    }
+  }
+</style>

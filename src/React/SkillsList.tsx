@@ -31,7 +31,7 @@ const skills: Record<string, string[]> = {
     "Pattern recognition across complex cyber systems",
   ],
   "Research & Dissemination": [
-    "Published M.Sc. thesis in applied detection",
+    "M.Sc. thesis in applied detection — in progress",
     "Conference talks and security workshops",
     "YouTube security education @pwn3dbypao",
   ],

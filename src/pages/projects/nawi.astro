@@ -1,0 +1,25 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Nawi from "@/components/nawi.astro";
+import Footer from "@/components/footer.astro";
+---
+
+<Layout
+  title="NAWI — Your Digital Eye | Projects"
+  description="NAWI is a live iOS app that turns messages, links, phone numbers, screenshots and QR codes into explained scam verdicts — built with support from the ITU Generation Connect Young Leadership Programme in partnership with Huawei."
+>
+  <Nav />
+
+  <div class="max-w-5xl mx-auto pt-28 md:pt-36">
+    <a
+      href="/projects"
+      class="inline-flex items-center gap-2 text-xs text-ink-muted hover:text-white transition-colors"
+    >
+      <span aria-hidden="true">←</span> All projects
+    </a>
+  </div>
+
+  <Nawi />
+  <Footer />
+</Layout>

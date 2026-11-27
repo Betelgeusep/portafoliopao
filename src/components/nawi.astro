@@ -1,71 +1,147 @@
 ---
 const app = {
-  name: "Nawi",
-  tagline: "Intelligent decision-support for cybersecurity",
-  desc: "Nawi transforms technical cybersecurity evidence into understandable guidance. Rather than simply flagging threats, it helps people recognize risks, interpret alerts, and respond with confidence.",
-  testingEmail: "pmedrano566@gmail.com",
-  screenshot: "/nawi.png",
+  name: "NAWI — Your Digital Eye",
+  tagline: "Escanea antes de confiar.",
+  desc: "NAWI turns messages, links, phone numbers, screenshots and QR codes into a clear verdict — scam, suspicious or legitimate — and explains why, so people can act before they reply.",
+  site: "https://nawitech.com",
+  appStore: "https://apps.apple.com/us/app/nawi-your-digital-eye/id6797077389",
+  email: "pmedrano566@gmail.com",
+  screenshot: "/nawi.webp",
 };
+
+const highlights = [
+  "Verdicts with a reason: scam, suspicious or legitimate — and why",
+  "A community risk map built from reports, not surveillance",
+  "Anonymous profile, approximate location, data you can delete",
+];
+
+const capabilities = [
+  {
+    n: "01",
+    label: "Verify",
+    title: "Check anything before you trust it",
+    desc: "Paste a message, link, phone number or screenshot — or scan a QR code — and get scam, suspicious or legitimate, with a confidence score, the signals behind it and a recommendation.",
+  },
+  {
+    n: "02",
+    label: "Community map",
+    title: "See the risk around you",
+    desc: "A live map of reported scams by zone, rated low, medium or high risk — using approximate location only.",
+  },
+  {
+    n: "03",
+    label: "Report",
+    title: "Protect the next person",
+    desc: "Report a scam in a few taps so the community map and the people nearby see it coming.",
+  },
+  {
+    n: "04",
+    label: "Learn",
+    title: "Train your own detector",
+    desc: "Quizzes by category and three levels — Detector, Guardian, Expert — with shield badges as you progress.",
+  },
+  {
+    n: "05",
+    label: "Ask NAWI",
+    title: "Keep the conversation going",
+    desc: "Chat with NAWI's AI, organise threads in folders and continue talking about the threat you just detected.",
+  },
+];
+
+const privacy = [
+  {
+    title: "Anonymous profile",
+    desc: "You appear as NAWI #482 — no real name required.",
+  },
+  {
+    title: "Approximate location",
+    desc: "The community map uses your zone, not your address.",
+  },
+  {
+    title: "Never sold",
+    desc: "Your data is not sold to third parties.",
+  },
+  {
+    title: "Deletable",
+    desc: "You can delete your data and your reports.",
+  },
+];
+
+const mailtoAndroid = `mailto:${app.email}?subject=${encodeURIComponent("NAWI — Android early access")}&body=${encodeURIComponent("Hola Paola,\n\nMe gustaría probar NAWI en Android cuando esté disponible.\n\nMi correo de Google (Play Store) es: \n")}`;
 ---
 
-<section id="nawi" class="py-16 text-[var(--white)] border-t border-[#ffffff10]">
+<section id="nawi" class="pt-8 md:pt-10 pb-24 md:pb-28">
   <div class="max-w-5xl mx-auto">
-    <div class="mb-8">
-      <div class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="inline-block px-3 py-1 bg-[var(--sec)]/20 text-[var(--sec)] text-xs font-semibold rounded-full">RESEARCH PROTOTYPE</span>
-        <span class="inline-block px-3 py-1 bg-amber-400/15 text-amber-300 text-xs font-semibold rounded-full border border-amber-400/30">TESTING PHASE</span>
+    <div class="mb-10">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span class="chip text-[11px] uppercase tracking-widest">Project 01</span>
+        <span class="chip chip-pulsar text-[11px] uppercase tracking-widest">Live on iOS</span>
       </div>
-      <h2 class="text-4xl md:text-5xl font-bold">{app.name}</h2>
+      <p class="eyebrow mb-3" style="color: var(--pulsar)">Featured project</p>
+      <h2 class="page-title">{app.name}</h2>
     </div>
 
-    <div class="bg-gradient-to-br from-[#061018] via-[#0a1419] to-[#071323] p-5 md:p-10 rounded-2xl shadow-2xl border border-[rgba(14,165,233,0.1)]">
+    <div class="glass p-5 md:p-10">
       <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
 
         <!-- Left content -->
         <div class="space-y-6">
           <div>
-            <h3 class="text-2xl md:text-3xl font-semibold text-[var(--white)]">{app.tagline}</h3>
-            <div class="w-12 h-1 bg-[var(--sec)] rounded-full mt-3"></div>
+            <h3 class="text-2xl md:text-3xl font-semibold text-white">{app.tagline}</h3>
+            <p class="text-ink-dim text-sm mt-1">Scan before you trust.</p>
+            <div class="w-12 h-1 bg-nova rounded-full mt-3"></div>
           </div>
 
-          <p class="text-[var(--white-icon)] leading-relaxed text-justify">{app.desc}</p>
+          <p class="text-ink-muted leading-relaxed">{app.desc}</p>
 
           <div class="space-y-3">
-            {[
-              "Transforms technical signals into human-readable guidance",
-              "Explains why something is risky, not just that it is",
-              "Designed for people who need to decide, not just detect",
-            ].map((f) => (
+            {highlights.map((f) => (
               <div class="flex items-start gap-3">
-                <svg class="w-5 h-5 mt-0.5 text-[var(--sec)] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <svg class="w-5 h-5 mt-0.5 text-pulsar flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span class="text-[var(--white-icon)] text-sm">{f}</span>
+                <span class="text-ink-muted text-sm">{f}</span>
               </div>
             ))}
           </div>
 
           <div class="flex flex-wrap gap-2">
-            {["Decision Support", "Explainable AI", "NLP", "Privacy-first"].map((tag) => (
-              <span class="px-3 py-1 bg-[var(--sec)]/10 border border-[var(--sec)]/30 text-[var(--sec)] text-xs font-semibold rounded-full">{tag}</span>
+            {["Decision support", "Explainable AI", "Privacy-first", "iOS"].map((tag) => (
+              <span class="chip text-xs font-semibold">{tag}</span>
             ))}
           </div>
 
-          <div class="pt-2 space-y-2">
-            <a
-              href={`mailto:${app.testingEmail}?subject=${encodeURIComponent("Nawi - Quiero probar la app (Android)")}&body=${encodeURIComponent("Hola Paola,\n\nMe gustaría unirme a la fase de testing de Nawi en Android.\n\nMi correo de Google (Play Store) es: \n")}`}
-              class="group flex items-center gap-3 px-5 py-3 rounded-xl bg-black border border-white/10 hover:border-white/25 hover:bg-[#111] transition-all duration-300 w-fit"
-            >
-              <svg class="w-6 h-6 shrink-0 text-[var(--sec)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-              <div class="flex flex-col leading-tight">
-                <span class="text-white/50 text-[10px] uppercase tracking-widest">Testing phase · Android</span>
-                <span class="text-white text-sm font-semibold">Mándame tu correo para probarla</span>
-              </div>
-            </a>
-            <p class="text-[var(--white-icon)] text-xs">
-              Nawi todavía no está publicada. Escríbeme con tu correo de Google y te añado como tester en Android.
+          <div class="pt-2 space-y-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href={app.appStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.958 4.42z"/>
+                </svg>
+                Download on the App Store
+              </a>
+              <a
+                href={app.site}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                Visit nawitech.com <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="text-ink-dim text-xs flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-pulsar shadow-[0_0_8px_var(--pulsar)]"></span>
+              Live on iOS · Android coming soon.
+            </p>
+            <p class="text-ink-dim text-xs">
+              Want to test the Android build when it opens?{" "}
+              <a href={mailtoAndroid} class="text-nova-soft hover:text-white underline decoration-white/20 underline-offset-2 transition-colors">
+                Write to me
+              </a>.
             </p>
           </div>
         </div>
@@ -74,8 +150,8 @@ const app = {
         <div class="flex items-center justify-center">
           <div class="nawi-img-wrap">
             <img
-              src="/nawi.png"
-              alt="Nawi app screenshot"
+              src={app.screenshot}
+              alt="NAWI app screenshot — community risk map"
               class="nawi-img"
             />
           </div>
@@ -83,15 +159,164 @@ const app = {
 
       </div>
     </div>
+
+    <!-- ── Origin + backing ─────────────────────────────── -->
+    <div class="mt-16 grid lg:grid-cols-2 gap-6">
+
+      <div class="glass p-6 md:p-8">
+        <p class="eyebrow mb-3">Origin</p>
+        <h3 class="text-xl md:text-2xl font-semibold text-white mb-4">Born from a fellowship in Geneva</h3>
+        <p class="text-ink-muted text-sm leading-relaxed mb-4">
+          NAWI began with a question I carried into the ITU Generation Connect
+          Young Leadership Programme in Geneva: what would security look like if
+          it were designed for the person receiving the scam message, not the
+          analyst reading the log?
+        </p>
+        <p class="text-ink-muted text-sm leading-relaxed mb-5">
+          I was selected among more than 7,000 applicants worldwide to work at
+          the intersection of technology and human development. That question
+          became a live product — and an ongoing research platform for how AI
+          can support human decisions under uncertainty.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip text-[11px]">ITU–Huawei Fellowship</span>
+          <span class="chip text-[11px]">Geneva · 2025</span>
+          <span class="chip chip-pulsar text-[11px]">Selected among 7,000+ applicants</span>
+        </div>
+      </div>
+
+      <div class="glass p-6 md:p-8">
+        <p class="eyebrow mb-3" style="color: var(--ember)">Backing</p>
+        <h3 class="text-xl md:text-2xl font-semibold text-white mb-4">ITU × Huawei</h3>
+        <p class="text-ink-muted text-sm leading-relaxed mb-4">
+          NAWI is built with the support of the ITU Generation Connect Young
+          Leadership Programme, in partnership with Huawei.
+        </p>
+        <p class="text-ink-muted text-sm leading-relaxed mb-5">
+          The premise is simple: cybersecurity is a right, not a privilege —
+          especially for the people most often targeted and least served by
+          enterprise security tools.
+        </p>
+        <div class="flex flex-wrap gap-2 mb-5">
+          <span class="chip text-[11px]">Generation Connect</span>
+          <span class="chip text-[11px]">Huawei</span>
+          <span class="chip text-[11px]">Geneva</span>
+        </div>
+        <a
+          href="https://www.itu.int/generationconnect/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-sm text-nova-soft hover:text-white transition-colors"
+        >
+          About the programme <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- ── What it does ─────────────────────────────────── -->
+    <div class="mt-6 glass p-6 md:p-8">
+      <p class="eyebrow mb-3" style="color: var(--pulsar)">What it does</p>
+      <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">Understand the message, before you reply</h3>
+      <p class="text-ink-muted text-sm leading-relaxed mb-6 max-w-2xl">
+        Five jobs, one interface — built for the moment a suspicious message
+        arrives and a decision has to be made.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        {capabilities.map((c, i) => (
+          <div class={`rounded-xl border border-[var(--line)] bg-white/[0.02] p-4 ${i === 4 ? "sm:col-span-2" : ""}`}>
+            <p class="text-[10px] font-mono uppercase tracking-[0.22em] text-nova mb-1.5">
+              {c.n} · {c.label}
+            </p>
+            <h4 class="text-sm font-semibold text-white">{c.title}</h4>
+            <p class="text-ink-muted text-xs leading-relaxed mt-1">{c.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Open box / explainability -->
+      <div class="mt-6 pt-6 border-t border-[var(--line)]">
+        <p class="eyebrow mb-3" style="color: var(--pulsar)">Open box, not black box</p>
+        <h4 class="text-lg md:text-xl font-semibold text-white mb-3">Every verdict shows its work</h4>
+        <p class="text-ink-muted text-sm leading-relaxed max-w-3xl">
+          Most security tools hand down a label. NAWI explains which signal
+          weighed, where the data came from and what to do next — the
+          difference between a warning and a decision someone can actually
+          make. Verdicts draw on Google Safe Browsing, a base of more than
+          100,000 trusted domains refreshed daily, and reports from the
+          community.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4 mb-4">
+          {["Google Safe Browsing", "100,000+ trusted domains · refreshed daily", "Community reports"].map((s) => (
+            <span class="chip text-[11px]">{s}</span>
+          ))}
+        </div>
+        <a href="/notes/explainability-first" class="inline-flex items-center gap-1.5 text-sm text-nova-soft hover:text-white transition-colors">
+          Read the research note on explainability <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ── Privacy ──────────────────────────────────────── -->
+    <div class="mt-6 glass p-6 md:p-8">
+      <p class="eyebrow mb-3" style="color: var(--pulsar)">Privacy</p>
+      <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">Anonymous by default</h3>
+      <p class="text-ink-muted text-sm leading-relaxed mb-6 max-w-2xl">
+        Checking a message should never require handing over who you are.
+      </p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {privacy.map((p) => (
+          <div>
+            <h4 class="text-sm font-semibold text-white">{p.title}</h4>
+            <p class="text-ink-muted text-xs leading-relaxed mt-1">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ── Roadmap ──────────────────────────────────────── -->
+    <div class="mt-6 glass p-6 md:p-8">
+      <p class="eyebrow mb-3" style="color: var(--ember)">Roadmap</p>
+      <div class="timeline max-w-3xl mt-6">
+        <div class="timeline-item pb-8 last:pb-0">
+          <span class="text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-0.5 rounded border text-pulsar border-pulsar/30">Now</span>
+          <h3 class="mt-2.5 text-base font-semibold text-ink">Live on iOS</h3>
+          <p class="text-ink-muted text-sm mt-1">
+            NAWI is on the App Store today: explained verdicts, the community
+            risk map, reports, quizzes and the AI chat are in people's hands.
+          </p>
+        </div>
+        <div class="timeline-item pb-8 last:pb-0">
+          <span class="text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-0.5 rounded border text-nova border-nova/30">Next</span>
+          <h3 class="mt-2.5 text-base font-semibold text-ink">Android · Google Play</h3>
+          <p class="text-ink-muted text-sm mt-1">
+            The Android build is coming to Google Play next — the same
+            verdicts, the same explanations, the same privacy model.
+          </p>
+        </div>
+        <div class="timeline-item pb-8 last:pb-0">
+          <span class="text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-0.5 rounded border text-pulsar border-pulsar/30">Research horizon</span>
+          <h3 class="mt-2.5 text-base font-semibold text-ink">Do explanations change decisions?</h3>
+          <p class="text-ink-muted text-sm mt-1">
+            The open question the platform exists to pursue: does
+            understandable guidance actually improve what people do with a
+            suspicious message? The app is both the product and the
+            instrument for measuring that.
+          </p>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <style>
   @keyframes nawi-glow {
-    0%   { box-shadow: 0 0 30px 6px rgba(56,189,248,0.25), 0 0 80px 20px rgba(56,189,248,0.08); }
-    33%  { box-shadow: 0 0 40px 12px rgba(99,102,241,0.30), 0 0 90px 30px rgba(99,102,241,0.10); }
-    66%  { box-shadow: 0 0 35px 8px rgba(14,165,233,0.28), 0 0 85px 25px rgba(14,165,233,0.09); }
-    100% { box-shadow: 0 0 30px 6px rgba(56,189,248,0.25), 0 0 80px 20px rgba(56,189,248,0.08); }
+    0%   { box-shadow: 0 0 30px 6px rgba(58,176,255,0.22), 0 0 80px 20px rgba(58,176,255,0.07); }
+    33%  { box-shadow: 0 0 40px 12px rgba(155,215,255,0.26), 0 0 90px 30px rgba(155,215,255,0.09); }
+    66%  { box-shadow: 0 0 35px 8px rgba(58,176,255,0.25), 0 0 85px 25px rgba(58,176,255,0.08); }
+    100% { box-shadow: 0 0 30px 6px rgba(58,176,255,0.22), 0 0 80px 20px rgba(58,176,255,0.07); }
   }
 
   @keyframes nawi-float {

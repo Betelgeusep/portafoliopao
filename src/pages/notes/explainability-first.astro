@@ -1,0 +1,134 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+
+const prev = {
+  href: "/notes/open-questions-edr-smes",
+  title: "Four open questions my first dataset left me",
+};
+const next = {
+  href: "/notes/cispa-summer-school",
+  title: "What the CISPA Summer School changed",
+};
+---
+
+<Layout
+  title="Explainability is a requirement, not an add-on | Notes | Paola Medrano"
+  description="Research note — design notes from the M.Sc. thesis on multimodal scam detection in Spanish: why conversational explainability is a design requirement, and what 72% out-of-distribution accuracy taught me."
+  sky="quiet"
+>
+  <Nav />
+  <article class="pt-28 md:pt-36 pb-24 md:pb-28">
+    <div class="max-w-2xl mx-auto px-4">
+
+      <a href="/notes" class="inline-flex items-center gap-2 text-xs text-ink-muted hover:text-white transition-colors mb-10">
+        <span aria-hidden="true">←</span> All notes
+      </a>
+
+      <p class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-dim mb-3">
+        2026 · Thesis method notes
+      </p>
+      <h1 class="page-title page-title--sm leading-tight">
+        Explainability is a requirement, not an add-on
+      </h1>
+
+      <div class="mt-8 space-y-5 text-ink-muted leading-relaxed">
+        <p>
+          The working title of my master's thesis is long on purpose:
+          <span class="text-ink">Multimodal Detection of Digital Scams in
+          Spanish with Citizen-Oriented Conversational Explainability</span>.
+          Every word in it is a design decision. This note is about the last
+          three words — the part that decided the shape of the whole system,
+          and that I keep having to defend, so I'm writing the defense down.
+        </p>
+
+        <p>
+          The standard way to add explainability to a detector is to train the
+          detector, then bolt on an explainer that translates its output. I
+          didn't want that, because I think it gets the problem backwards. A
+          scam reaches a person as a message: a text, a link, a voice note, a
+          QR code. That person has to make a decision in minutes, with no
+          analyst, no ticket, no SLA. The detection score is not the product in
+          that moment — the understanding is. If the system's output doesn't
+          fit into a person's decision, the detection might as well not have
+          happened. So in my design, the explanation is not a translation
+          layer bolted on at the end; it is the requirement the rest of the
+          pipeline was built to satisfy.
+        </p>
+
+        <h2 class="text-ink text-lg font-semibold pt-4">What the pipeline looks like, and why</h2>
+        <p>
+          The corpus is 14,750 messages in Spanish. On top of it, three
+          decisions follow directly from treating explainability as a
+          requirement.
+        </p>
+        <p>
+          First, the message classifier is deliberately lightweight — TF-IDF
+          based, interpretable, with strong in-distribution numbers (93.4%
+          accuracy, 0.98 AUC-ROC). I could probably chase two points of
+          accuracy with a heavier model, and I'd lose the ability to trace
+          <em>why</em> a message scored the way it did. For a system whose
+          output must be explained to a citizen, a traceable feature space is
+          worth more than a margin on a leaderboard.
+        </p>
+        <p>
+          Second, the URL analysis module is rule-based (17 features) and
+          designed to work on partial inputs. That constraint sounds technical
+          but it's an explainability constraint: real scam URLs arrive
+          truncated, forwarded, mangled. A module that only works on complete
+          inputs would silently fail in exactly the situations where the user
+          most needs an answer — and "no result" is the worst explanation a
+          decision-support system can give.
+        </p>
+        <p>
+          Third, the conversational layer turns detection output into
+          citizen-readable risk explanations — in Spanish, because the scams
+          I'm studying hunt Spanish speakers, and most of the security
+          conversation they can find is in English. Explanation in the user's
+          language is part of the method, not a localization detail.
+        </p>
+
+        <h2 class="text-ink text-lg font-semibold pt-4">The 72% that keeps me honest</h2>
+        <p>
+          The number I think about most is not 93.4%. It's the 72% the system
+          scores on external out-of-distribution validation. The drop from
+          in-distribution to OOD performance is where the real research lives:
+          it tells me the corpus is not the world, that Spanish-language scam
+          campaigns drift the way live adversaries do, and that the evaluation
+          methodology — not just the model — is a first-class object of this
+          thesis.
+        </p>
+        <p>
+          It also sharpens the explainability argument. The less certain the
+          detection, the more the explanation matters: when a system is unsure,
+          the honest thing to give a person is calibrated uncertainty in
+          language they can weigh — not a confident label. High accuracy and
+          good explanation are not competing goals; the second is what makes
+          the first usable when it degrades.
+        </p>
+
+        <p class="pt-4">
+          The thesis is in progress, and none of this is published yet — this
+          is a field note, not a result. But the design commitment is already
+          fixed: if the pipeline can't explain its output to the person who
+          needs to act on it, the accuracy numbers don't count. That's the
+          standard I set for this work, and it's the one I intend to keep.
+        </p>
+      </div>
+
+      <div class="mt-14 pt-6 border-t border-white/[0.06] flex items-center justify-between gap-4">
+        <a href={prev.href} class="text-xs text-nova hover:text-white transition-colors text-left min-w-0">
+          <span class="text-ink-muted block truncate">← {prev.title}</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-dim">Previous note</span>
+        </a>
+        <a href={next.href} class="text-xs text-nova hover:text-white transition-colors text-right min-w-0">
+          <span class="text-ink-muted block truncate">Next note → {next.title}</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-dim">Next</span>
+        </a>
+      </div>
+
+    </div>
+  </article>
+  <Footer />
+</Layout>

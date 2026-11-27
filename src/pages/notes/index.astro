@@ -1,0 +1,65 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+
+const posts = [
+  {
+    href: "/notes/open-questions-edr-smes",
+    title: "Four open questions my first dataset left me",
+    date: "Nov 2026",
+    line: "What the first EDR threat dataset from Bolivian SMEs left unresolved — piracy chains, auto-scoring NIST CSF, minimum viable configs and cryptominer dwell time.",
+  },
+  {
+    href: "/notes/explainability-first",
+    title: "Explainability is a requirement, not an add-on",
+    date: "2026",
+    line: "Design notes from the M.Sc. thesis: a 14,750-message corpus, 72% out-of-distribution accuracy, and why the explanation layer shaped the whole pipeline.",
+  },
+  {
+    href: "/notes/cispa-summer-school",
+    title: "What the CISPA Summer School changed",
+    date: "2026",
+    line: "Presenting the scam-detection poster in Cape Town — the feedback I received, and what it rearranged in how I think about this research.",
+  },
+];
+---
+
+<Layout
+  title="Notes | Paola Medrano — Research Journal"
+  description="Thinking in the open — research notes on threat intelligence, explainable AI and human-centered security, written before they become thesis chapters."
+  sky="quiet"
+>
+  <Nav />
+  <section class="section-fold pt-28 md:pt-36 pb-24 md:pb-28">
+    <div class="max-w-2xl mx-auto px-4">
+      <p class="eyebrow mb-3">Research notes</p>
+      <h1 class="page-title">Thinking in the open</h1>
+      <p class="text-ink-muted text-sm mt-4 leading-relaxed mb-14">
+        Not papers, not finished arguments — where the thinking happens before
+        it becomes a thesis chapter, a preprint or a talk. Written in the open,
+        with the uncertainties left in.
+      </p>
+
+      <div>
+        {
+          posts.map((p) => (
+            <a href={p.href} class="group block py-7 border-b border-white/[0.06] first:pt-0 last:border-b-0">
+              <p class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-dim mb-2">
+                {p.date}
+              </p>
+              <h2 class="text-lg font-semibold text-white group-hover:text-nova-soft transition-colors duration-300">
+                {p.title}
+              </h2>
+              <p class="text-ink-muted text-sm mt-1.5 leading-relaxed">{p.line}</p>
+              <span class="inline-block mt-3 text-xs text-nova group-hover:text-white transition-colors">
+                Read →
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <Footer />
+</Layout>

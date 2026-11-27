@@ -1,0 +1,117 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+
+const metaChips = ["iOS", "Decision support", "ITU-backed"];
+---
+
+<Layout
+  title="Projects | Paola Medrano — Things I Build"
+  description="Systems built to test research ideas in the wild. The first is NAWI — Your Digital Eye, a live iOS app that turns messages, links and screenshots into explained scam verdicts."
+  sky="quiet"
+>
+  <Nav />
+
+  <section id="projects" class="section-fold pt-28 md:pt-36 pb-24 md:pb-28">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-10">
+        <p class="eyebrow mb-3">Projects</p>
+        <h1 class="page-title">Things I build</h1>
+        <p class="text-ink-muted text-sm mt-4 max-w-2xl leading-relaxed">
+          Research gets real when it ships. These are systems built to test ideas in the wild.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-6">
+
+        <!-- ── Project 01 · NAWI ─────────────────────────── -->
+        <article class="glass glass-hover relative overflow-hidden animate-rise">
+          <div class="grid md:grid-cols-[0.85fr_1.15fr]">
+            <a
+              href="/projects/nawi"
+              class="group relative block min-h-[220px] md:min-h-full overflow-hidden bg-space-900/60"
+              aria-label="View the NAWI project"
+            >
+              <img
+                src="/nawi-card.webp"
+                alt="NAWI app — community scam risk map and one-tap scan"
+                loading="lazy"
+                class="absolute inset-0 h-full w-full object-cover object-top opacity-90 transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-space-950/80 via-space-950/10 to-transparent md:bg-gradient-to-r md:from-transparent md:to-space-900/50"></div>
+            </a>
+
+            <div class="relative p-6 md:p-8 flex flex-col">
+              <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="chip chip-pulsar text-[10px] uppercase tracking-widest">
+                  <span class="w-1.5 h-1.5 rounded-full bg-pulsar shadow-[0_0_8px_var(--pulsar)]"></span>
+                  Decision support · Live
+                </span>
+                <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-dim">Project 01</span>
+              </div>
+
+              <h2 class="text-xl md:text-2xl font-bold text-white leading-tight">
+                <a href="/projects/nawi" class="hover:text-nova-soft transition-colors">
+                  NAWI — Your Digital Eye
+                </a>
+              </h2>
+
+              <p class="text-ink-muted text-sm leading-relaxed mt-3">
+                Turns messages, links and screenshots into scam verdicts with explanations
+                people can act on.
+              </p>
+
+              <div class="flex flex-wrap gap-x-4 gap-y-1 mt-5 text-[11px] font-mono uppercase tracking-[0.16em] text-ink-dim">
+                {metaChips.map((tag) => (
+                  <span>{tag}</span>
+                ))}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 mt-auto pt-6">
+                <a href="/projects/nawi" class="btn btn-primary">
+                  View project <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  href="https://nawitech.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sm text-ink-muted hover:text-white transition-colors"
+                >
+                  nawitech.com <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Next project (honest placeholder) ─────────── -->
+        <div
+          class="relative rounded-[1.25rem] border border-dashed border-white/10 bg-white/[0.015] p-6 md:p-8 animate-rise"
+          style="animation-delay:140ms"
+        >
+          <p class="text-[10px] font-mono uppercase tracking-[0.22em] text-ink-dim mb-2">Next</p>
+          <p class="text-ink text-sm md:text-base">
+            More coming — the next build is in the lab.
+          </p>
+          <p class="text-ink-dim text-xs mt-2">
+            New projects will appear here as they leave the lab.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="mt-14 md:mt-16 text-center">
+        <a
+          href="/research"
+          class="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-white transition-colors"
+        >
+          Everything starts from one research question
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

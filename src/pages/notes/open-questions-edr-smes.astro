@@ -1,0 +1,132 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+
+const next = {
+  href: "/notes/explainability-first",
+  title: "Explainability is a requirement, not an add-on",
+};
+---
+
+<Layout
+  title="Four open questions my first dataset left me | Notes | Paola Medrano"
+  description="Research note — what the first EDR threat dataset from Bolivian SMEs left unresolved: piracy as an infection vector, automated NIST CSF scoring, minimum viable EDR and cryptominer dwell time."
+  sky="quiet"
+>
+  <Nav />
+  <article class="pt-28 md:pt-36 pb-24 md:pb-28">
+    <div class="max-w-2xl mx-auto px-4">
+
+      <a href="/notes" class="inline-flex items-center gap-2 text-xs text-ink-muted hover:text-white transition-colors mb-10">
+        <span aria-hidden="true">←</span> All notes
+      </a>
+
+      <p class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-dim mb-3">
+        Nov 2026 · Research note
+      </p>
+      <h1 class="page-title page-title--sm leading-tight">
+        Four open questions my first dataset left me
+      </h1>
+
+      <div class="mt-8 space-y-5 text-ink-muted leading-relaxed">
+        <p>
+          My B.Sc. thesis is the thing I point to when someone asks what kind of
+          researcher I want to be. Two months of live EDR telemetry from real
+          Bolivian SMEs, 234 malware detections, a cryptominer that quietly
+          outlived a server replacement. It is also the thing that most
+          honestly shows me the limits of my own work — because a first dataset
+          doesn't answer questions. It creates them. These are the four I
+          still carry around.
+        </p>
+
+        <h2 class="text-ink text-lg font-semibold pt-4">Is piracy-to-malware a Bolivia pattern, or a LATAM pattern?</h2>
+        <p>
+          The clearest finding was uncomfortable: the dominant infection vector
+          wasn't email phishing or a clever exploit — it was illegal software
+          activators. KMSpico-type tools used to bypass licensing for Windows,
+          AutoCAD, Office. They accounted for most of the trojans and the
+          cryptomining detections, which means the attack surface was, in a
+          sense, purchased voluntarily by the victims.
+        </p>
+        <p>
+          But I only have one country, two companies, sixteen endpoints. Is
+          this a Bolivia-specific pattern shaped by licensing enforcement and
+          purchasing power, or does it repeat across Latin America wherever the
+          same economic conditions hold? I genuinely don't know. A longitudinal
+          study across multiple countries and sectors is needed, and it's the
+          kind of work I hope someone — maybe me — does properly. Until then,
+          the honest answer is: the pattern exists here, the generalization is
+          unproven.
+        </p>
+
+        <h2 class="text-ink text-lg font-semibold pt-4">Can EDR telemetry auto-score a NIST CSF evaluation?</h2>
+        <p>
+          Evaluating all 106 NIST CSF 2.0 subcategories by hand took weeks of
+          interviews, port scanning and observation — and it leaned heavily on
+          what two CEOs told me, with all the subjectivity that implies. Yet
+          much of what the Detect and Respond functions ask is sitting inside
+          EDR telemetry, already being recorded. Mapping telemetry to subcategories
+          automatically could make continuous baseline measurement viable for
+          organizations that will never afford a consultant.
+        </p>
+        <p>
+          I sketched parts of this mapping during the thesis and it's partial —
+          telemetry speaks to technical functions, not to governance or
+          awareness. But the overlap is large enough that I keep thinking the
+          automated half of the scorecard is buildable.
+        </p>
+
+        <h2 class="text-ink text-lg font-semibold pt-4">What is the minimum viable EDR configuration?</h2>
+        <p>
+          I applied an enterprise-grade configuration to micro-SMEs, and it
+          worked — the behavioral engines caught things two antivirus products
+          missed. But it worked because someone (me) was there to run the
+          observation week, tune the modules and interpret the alerts. Neither
+          company had dedicated IT staff. What happens when that person leaves?
+        </p>
+        <p>
+          There is a tradeoff between detection coverage and operational
+          complexity that my deployment never had to pay for, and no one has
+          characterized it for this population. The minimum viable
+          configuration — what can be enabled once, left alone, and still
+          catch the attacks that matter — is an open engineering question with
+          real human stakes.
+        </p>
+
+        <h2 class="text-ink text-lg font-semibold pt-4">How long do cryptominers actually persist?</h2>
+        <p>
+          Company B replaced an entire server believing the hardware was
+          failing. The real cause was cryptomining malware that had been
+          running — for how long? Nobody knows. It migrated silently to the
+          new machine and kept operating. Dwell time is one of the most
+          security-relevant numbers in an environment like this, and in
+          unmonitored SMEs it is structurally invisible: the organizations with
+          the longest dwell times are precisely the ones with no telemetry to
+          measure it.
+        </p>
+        <p>
+          That circularity is the deepest of the four problems. Estimating the
+          distribution requires data from the population least able to produce
+          it.
+        </p>
+
+        <p class="pt-4">
+          I keep these questions where I can see them. A thesis that generated
+          four questions I can't yet answer is, to me, the best evidence that
+          it was worth doing — and the clearest signal of what the next years
+          of research should attack.
+        </p>
+      </div>
+
+      <div class="mt-14 pt-6 border-t border-white/[0.06] flex items-center justify-between gap-4">
+        <a href="/notes" class="text-xs text-ink-muted hover:text-white transition-colors shrink-0">← All notes</a>
+        <a href={next.href} class="text-xs text-nova hover:text-white transition-colors text-right">
+          Next note → <span class="text-ink-muted">{next.title}</span>
+        </a>
+      </div>
+
+    </div>
+  </article>
+  <Footer />
+</Layout>
