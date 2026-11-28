@@ -1,5 +1,6 @@
 ---
-const name = "Paola Medrano";
+import Wordmark from "@/components/Wordmark.astro";
+import Socials from "@/components/socials.astro";
 ---
 
 <!-- ── Hero · one full page, vertically centred ──────────── -->
@@ -8,57 +9,42 @@ const name = "Paola Medrano";
   class="section-fold relative flex flex-col justify-center pt-24 pb-16 sm:pt-24 md:pt-28 md:pb-20"
 >
   <div class="w-full max-w-5xl mx-auto text-center">
-    <p class="eyebrow hero-eyebrow whitespace-nowrap intro-eyebrow">
+    <p class="eyebrow hero-eyebrow intro-eyebrow whitespace-nowrap pb-5 md:pb-8">
       Aspiring researcher · Madrid
     </p>
 
-    <h1 class="hero-name intro-name mt-5 md:mt-7" aria-label="Paola Medrano">
-      {name.split("").map((ch, i) => (
-        <span
-          class={`hero-char${i >= name.indexOf(" ") + 1 ? " hero-char--surname" : ""}`}
-          style={`--i:${i}`}
-        >{ch === " " ? "\u00A0" : ch}</span>
-      ))}
-      <svg class="hero-star" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M12 0c.5 6.8 5.2 11.5 12 12-6.8.5-11.5 5.2-12 12-.5-6.8-5.2-11.5-12-12C6.8 11.5 11.5 6.8 12 0Z"
-          fill="currentColor"
-        />
-      </svg>
+    <h1 class="hero-name intro-name mt-8 md:mt-10">
+      <Wordmark class="hero-wordmark" />
     </h1>
 
     <p
-      class="hero-tagline intro-question mx-auto mt-7 md:mt-8 max-w-2xl text-lg md:text-xl text-ink leading-relaxed"
+      class="hero-tagline intro-question mx-auto mt-7 md:mt-8 max-w-2xl text-[0.95rem] md:text-base text-ink-muted leading-relaxed"
     >
-      “How can intelligent cybersecurity systems help people make
-      <span class="text-nova-soft">better security decisions under uncertainty?</span>”
+      Telecommunication Engineer and M.Sc. candidate in Cybersecurity at the
+      Universidad de Alcalá. Three years in defensive security, with a growing
+      focus on <span class="text-ink">XAI and LLMs</span>.
     </p>
 
     <p
-      class="intro-context mx-auto mt-4 md:mt-5 max-w-xl text-sm md:text-base text-ink-muted leading-relaxed"
+      class="intro-context mx-auto mt-4 md:mt-5 max-w-3xl text-xl md:text-2xl text-ink leading-snug"
     >
-      Cybersecurity Engineer working toward a PhD in
-      <span class="text-ink">human-centered security</span>.
+      I study how intelligent security systems can help people
+      <span class="text-nova-soft">decide under uncertainty</span>.
     </p>
 
-    <div class="intro-ctas mt-8 md:mt-9 flex flex-wrap items-center justify-center gap-3 md:gap-4">
-      <a href="/research" class="btn btn-primary hero-cta intro-cta-primary">
-        Explore my research
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </a>
-      <a href="/cv.pdf" download="Paola_Medrano_CV.pdf" class="btn btn-ghost hero-cta">Download CV</a>
+    <div class="intro-context mt-7 md:mt-8">
+      <Socials />
     </div>
 
-    <div class="intro-scroll mt-10 md:mt-12">
+    <div class="intro-ctas mt-8 md:mt-9 flex flex-wrap items-center justify-center gap-3 md:gap-4">
       <a
-        href="#constellation"
-        aria-label="Scroll to the constellation map"
-        class="hero-scroll inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.24em] text-ink-dim hover:text-nova-soft transition-colors"
+        href="#signal"
+        aria-label="Explore — scroll to my North Star"
+        class="hero-scroll inline-flex items-center gap-2.5 text-white transition-colors hover:text-nova-soft"
+        style="font-size: clamp(1rem, 1.6vw, 1.25rem); letter-spacing: 0.02em;"
       >
-        Scroll
-        <span aria-hidden="true">↓</span>
+        Explore
+        <span aria-hidden="true" class="translate-y-px">↓</span>
       </a>
     </div>
   </div>
@@ -87,15 +73,15 @@ const name = "Paola Medrano";
     padding: 0.9rem 1.5rem;
     font-size: 0.95rem;
     border-radius: 0.8rem;
+    box-shadow: 0 6px 18px -16px rgba(58, 176, 255, 0.45);
   }
   @media (min-width: 768px) {
     .btn.hero-cta {
       padding: 0.95rem 1.6rem;
     }
   }
-
-  /* ── Hero name: transform-safe glyph boxes ───────────── */
-  .hero-char {
-    display: inline-block;
+  .btn.hero-cta:hover {
+    transform: none;
+    box-shadow: 0 6px 18px -16px rgba(58, 176, 255, 0.5);
   }
 </style>

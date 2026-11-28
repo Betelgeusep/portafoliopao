@@ -23,9 +23,9 @@ export default {
         ember: "#ffb347",
       },
       fontFamily: {
-        sans: ["Geist Variable", "-apple-system", "system-ui", "sans-serif"],
+        sans: ["Inter Variable", "-apple-system", "system-ui", "sans-serif"],
         mono: [
-          "Geist Mono Variable",
+          "JetBrains Mono Variable",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",

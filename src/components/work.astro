@@ -1,0 +1,100 @@
+---
+/* ── Featured work — Recent-work grid, Iñaki register ─────
+   Centered header, three media cards (NAWI + two theses),
+   and a compact stats row. */
+
+const cards = [
+  {
+    meta: "Project · live on iOS",
+    title: "NAWI — Your Digital Eye",
+    desc: "A shipped scam-defense app that turns messages, links and screenshots into explained verdicts people can act on.",
+    href: "/projects/nawi",
+    media: "image",
+  },
+  {
+    meta: "Thesis · in progress",
+    title: "Multimodal scam detection in Spanish",
+    desc: "Detecting phishing and smishing with a conversational explainability layer that grounds every verdict in evidence.",
+    href: "/research",
+    media: "cover",
+    cover: "M.Sc.",
+    coverYear: "2026",
+  },
+];
+
+const stats = [
+  { value: "1", label: "Project" },
+  { value: "2", label: "Theses" },
+  { value: "2", label: "Talks" },
+  { value: "3", label: "Notes" },
+];
+---
+
+<section id="work" aria-label="Featured work" class="scroll-mt-24 py-16 md:py-20">
+  <div class="mx-auto max-w-6xl">
+    <header class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow">Featured work</p>
+      <h2 class="page-title mt-3">Recent work</h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-muted">
+        What I've built and studied — one product in people's hands, one thesis
+        in the field, one in progress.
+      </p>
+    </header>
+
+    <div class="mt-10 grid items-start gap-5 md:grid-cols-2">
+      {
+        cards.map((card) => (
+          <a
+            href={card.href}
+            class="group flex flex-col rounded-xl bg-[#0b1322] p-5 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.95)] transition-colors hover:bg-[#0e1728]"
+          >
+            <div class="mb-4 flex items-center justify-between gap-3">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-nova-soft">
+                {card.meta}
+              </p>
+              <span
+                aria-hidden="true"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-sm text-ink-dim transition-all group-hover:border-white/25 group-hover:text-white"
+              >
+                →
+              </span>
+            </div>
+
+            {card.media === "image" && (
+              <div class="mb-5 flex h-44 items-center justify-center overflow-hidden rounded-lg bg-[#080f1c]">
+                <img
+                  src="/nawi-card.webp"
+                  alt="NAWI app"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+            )}
+
+            <h3 class="text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-nova-soft">
+              {card.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              {card.desc}
+            </p>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-5 grid grid-cols-2 gap-5 md:grid-cols-4">
+      {
+        stats.map((stat) => (
+          <div class="rounded-xl bg-[#0b1322] px-5 py-6 text-center shadow-[0_18px_50px_-24px_rgba(0,0,0,0.95)]">
+            <p class="text-4xl font-bold leading-none text-ink">{stat.value}</p>
+            <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-dim">
+              {stat.label}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

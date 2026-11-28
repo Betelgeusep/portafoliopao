@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="pm-orbit-title">
+  <title id="pm-orbit-title">Paola Medrano — orbit mark</title>
+  <defs>
+    <linearGradient id="pm-orbit-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#9bd7ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M 37.72 17.10 A 15.96 15.96 0 0 0 22.85 45.07 A 15.96 15.96 0 0 0 44.05 21.53" fill="none" stroke="url(#pm-orbit-grad)" stroke-width="10.08" stroke-linecap="butt"/>
+  <circle cx="45.49" cy="12.73" r="1.92" fill="url(#pm-orbit-grad)"/>
+</svg>

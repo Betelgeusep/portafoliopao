@@ -46,24 +46,25 @@
     animation: intro-rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1) 220ms both;
   }
 
-  /* ── 4 · Name: character-by-character reveal ───────────
-     13 glyphs × 20 ms, beginning at 0.26 s. The last glyph lands
-     around 0.68 s; the north star pops in as the wordmark closes. */
-  html.intro-run .hero-char {
+  /* ── 4 · Wordmark: letter-group reveal ──────────────────
+     12 letter groups × 18 ms, beginning at 0.26 s. The last group
+     lands around 0.88 s; the satellite pops in as the orbit closes. */
+  html.intro-run .hero-wordmark .wm-letter {
     opacity: 0;
-    transform: translateY(0.5em);
-    animation: intro-char-in 320ms cubic-bezier(0.2, 0.78, 0.2, 1) both;
-    animation-delay: calc(260ms + var(--i, 0) * 20ms);
+    transform: translateY(160px);
+    animation: intro-letter-in 420ms cubic-bezier(0.2, 0.78, 0.2, 1) both;
+    animation-delay: calc(260ms + var(--i, 0) * 18ms);
   }
 
-  html.intro-run .hero-star {
+  html.intro-run .hero-wordmark .wm-satellite {
     opacity: 0;
-    animation:
-      intro-star-pop 380ms cubic-bezier(0.2, 0.9, 0.25, 1.12) 760ms both,
-      hero-star-twinkle 6s ease-in-out 1200ms infinite alternate;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.15);
+    animation: intro-sat-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) 780ms both;
   }
 
-  /* ── 5–6 · Question → context → CTAs → scroll ─────────
+/* ── 5–6 · Question → context → CTAs → scroll ─────────
      A short 80 ms cascade that starts as the name resolves. */
   html.intro-run .intro-question,
   html.intro-run .intro-context,
@@ -145,10 +146,10 @@
   }
 }
 
-@keyframes intro-char-in {
+@keyframes intro-letter-in {
   from {
     opacity: 0;
-    transform: translateY(0.5em);
+    transform: translateY(160px);
   }
   to {
     opacity: 1;
@@ -156,21 +157,14 @@
   }
 }
 
-@keyframes intro-star-pop {
-  0% {
+@keyframes intro-sat-in {
+  from {
     opacity: 0;
-    transform: scale(0.6) rotate(-30deg);
-    filter: drop-shadow(0 0 0 rgba(58, 176, 255, 0));
+    transform: scale(0.15);
   }
-  55% {
+  to {
     opacity: 1;
-    transform: scale(1.18) rotate(2deg);
-    filter: drop-shadow(0 0 0.55em rgba(58, 176, 255, 0.9));
-  }
-  100% {
-    opacity: 0.55;
-    transform: scale(0.92) rotate(0deg);
-    filter: drop-shadow(0 0 0.3em rgba(58, 176, 255, 0.65));
+    transform: scale(1);
   }
 }
 
@@ -203,8 +197,8 @@
   html.intro-run .intro-context,
   html.intro-run .intro-ctas,
   html.intro-run .intro-scroll,
-  html.intro-run .hero-char,
-  html.intro-run .hero-star,
+  html.intro-run .hero-wordmark .wm-letter,
+  html.intro-run .hero-wordmark .wm-satellite,
   html.intro-skip .intro-eyebrow,
   html.intro-skip .intro-name,
   html.intro-skip .intro-question,
