@@ -1,265 +1,338 @@
 ---
-/* ── About — the person behind the signal ─────────────
-   Story (prose) → trajectory (timeline, folded from
-   trajectory.astro) → honors & awards → CTA to /contact */
+/* ── About — a quiet, linear CV ────────────────────────────
+   Header → Experience → Education → Teaching & Service →
+   Fellowships & Awards → Research Interests → Research focus
+   → Contact. Hairlines and mono dates, no cards. */
 
-const milestones = [
+import AboutEntry from "@/components/about-entry.astro";
+
+const experience = [
   {
-    year: "2019 — 2024",
-    title: "B.Sc. Network & Telecommunications Engineering",
-    org: "Universidad Privada Domingo Savio (UPDS)",
-    place: "Cochabamba, Bolivia",
-    tag: "Foundations",
-    text: "Thesis on cyber threat analysis using EDR technology in Bolivian SMEs — two months of live telemetry, a NIST CSF 2.0 evaluation, and the first empirical look at a threat landscape the published literature had never covered.",
+    title: "DevOps Intern",
+    org: "Advens",
+    date: "Sep 2026 – Present",
+    text: "DevOps internship at Advens, a European cybersecurity consultancy — infrastructure and automation alongside security operations.",
   },
   {
-    year: "In production",
-    title: "234 threats detected",
-    org: "Security Operations",
-    place: "SIEM · EDR · incident triage",
-    tag: "Field work",
-    text: "Live alert triage in enterprise environments: investigating incidents, automating repetitive analysis, and learning how security decisions actually get made under pressure — not in a lab.",
-  },
-  {
-    year: "2025 — 2026",
-    title: "M.Sc. Cybersecurity",
-    org: "Universidad de Alcalá",
-    place: "Madrid, Spain",
-    tag: "Specialization",
-    text: "Fundación Carolina scholar. Thesis in progress: multimodal detection of digital scams in Spanish with citizen-oriented conversational explainability.",
-  },
-  {
-    year: "2026",
-    title: "CISPA Hackathon · Grand Final",
-    org: "CISPA Helmholtz Center for Information Security",
-    place: "Saarbrücken, Germany",
-    tag: "Recognition",
-    text: "Grand Finalist of the European Cybersecurity & AI Hackathon Championship, after qualifying through the Barcelona regional round.",
-  },
-  {
-    next: true,
-    year: "Next",
-    title: "PhD in Human-Centered Security",
-    org: "The direction every step points to",
-    place: "",
-    tag: "North star",
-    text: "Research on systems that help people make better security decisions under uncertainty — explainable, trustworthy, and designed around the human on the other side of the alert.",
+    title: "Cybersecurity & Asset Management Consultant",
+    org: "Tigo Bolivia (via Rocaz Solutions)",
+    date: "May – Aug 2025",
+    place: "Santa Cruz, Bolivia",
+    text: "Operated Rapid7 InsightIDR in a telecom environment — investigating SIEM alerts and suspicious connections, closing asset-visibility gaps, and automating Active Directory log validation across three forests.",
   },
 ];
 
-const honors = [
+const education = [
   {
-    year: "2025",
-    title: "ITU–Huawei Generation Connect Fellow",
-    line: "Selected among 7,000+ applicants worldwide · Geneva",
+    title: "M.Sc. in Cybersecurity",
+    org: "Universidad de Alcalá",
+    date: "2025 – 2026",
+    place: "Madrid, Spain",
+    text: "Thesis: multimodal detection of digital scams in Spanish with citizen-oriented conversational explainability. Fundación Carolina scholar.",
   },
   {
-    year: "2025 — 2026",
-    title: "Fundación Carolina Scholar",
-    line: "Fully funded postgraduate scholarship for the M.Sc. in Spain",
+    title: "B.Sc. in Network & Telecommunications Engineering",
+    org: "Universidad Privada Domingo Savio (UPDS)",
+    date: "2019 – 2024",
+    place: "Cochabamba, Bolivia",
+    text: "GPA 9.0/10. Thesis: cyber threat analysis using EDR technology in Bolivian SMEs — a two-month live deployment and a NIST CSF 2.0 assessment across two companies.",
   },
   {
-    year: "Feb 2026",
-    title: "CISPA Summer School",
-    line: "AI, Security & Privacy (Cape Town) — presented my scam-detection research poster in the scientific sessions",
+    title: "CISPA Summer School in AI, Security & Privacy",
+    org: "CISPA & University of Cape Town",
+    date: "2026",
+    place: "Cape Town, South Africa",
+    text: "Selected participant — presented a research poster on multimodal scam detection.",
+  },
+];
+
+const teaching = [
+  {
+    title: "Cibercooperante (volunteer)",
+    org: "INCIBE — Instituto Nacional de Ciberseguridad",
+    date: "Oct 2025 – Present",
+    place: "Madrid, Spain",
+    text: "Talks and workshops on privacy, digital fraud, and safer device use for schools, associations, and the public.",
   },
   {
-    year: "2025",
-    title: "Linux Foundation LiFT Scholar",
-    line: "Open-source scholarship supporting students in the Linux ecosystem",
+    title: "Instructor",
+    org: "Cisco Networking Academy / PRO-MUJER",
+    date: "May 2023 – May 2025",
+    place: "Remote, Latin America",
+    text: "Taught Python, IoT, and cybersecurity fundamentals to 800+ students across Latin America, and mentored women entering technology.",
   },
   {
-    year: "2023",
-    title: "Huawei Seeds for the Future",
-    line: "Top 3 participant, Bolivia",
+    title: "Instructor",
+    org: "TecNet Technology & Networking",
+    date: "Apr – Jun 2024",
+    place: "Cochabamba, Bolivia",
+    text: "Taught CCNA 1 and CCNA 2 to 90+ students — the networking foundations that security work depends on.",
   },
   {
-    year: "2022",
-    title: "Fundación Botín",
-    line: "Leadership program, Spain",
+    title: "IBM Z Ambassador Captain",
+    org: "IBM",
+    date: "Feb 2022 – May 2025",
+    place: "Remote",
+    text: "Led the IBM Z student ambassador community, running campus sessions on mainframes, enterprise computing, and security.",
   },
+];
+
+const awards = [
   {
+    name: "CISPA European Cybersecurity & AI Hackathon",
+    detail: "Grand Finalist",
+    issuer: "CISPA",
     year: "2026",
-    title: "INCIBE Cybercooperator",
-    line: "National cybersecurity awareness and digital resilience outreach",
+  },
+  {
+    name: "ITU–Huawei Generation Connect Fellow",
+    detail: "Selected among 7,000+ applicants",
+    issuer: "ITU & Huawei",
+    year: "2025",
+  },
+  {
+    name: "Fundación Carolina Scholar",
+    detail: "Fully funded postgraduate scholarship",
+    issuer: "Fundación Carolina",
+    year: "2025 – 2026",
+  },
+  {
+    name: "Linux Foundation LiFT Scholar",
+    issuer: "Linux Foundation",
+    year: "2025",
+  },
+  {
+    name: "Huawei Seeds for the Future",
+    detail: "Top 3, Bolivia",
+    issuer: "Huawei",
+    year: "2023",
+  },
+  {
+    name: "Fundación Botín Leadership Program",
+    detail: "Selected participant",
+    issuer: "Fundación Botín",
+    year: "2022",
+  },
+  {
+    name: "Cisco Certified Support Technician (CCST)",
+    detail: "Networking & Cybersecurity",
+    issuer: "Cisco",
+    year: "2024 – 2025",
+  },
+];
+
+const researchInterests = [
+  "Human-Centered Security",
+  "AI-assisted Cyber Defense",
+  "Threat Intelligence",
+  "Decision Support Systems",
+  "Explainable AI",
+  "Security Operations",
+  "Cyber Resilience",
+];
+
+const pillars = [
+  {
+    t: "Detection Under Attack",
+    d: "How multimodal fraud detectors degrade under evasion and prompt injection.",
+  },
+  {
+    t: "Defenses That Explain Themselves",
+    d: "Explanation layers grounded in verifiable evidence — faithful under pressure.",
+  },
+  {
+    t: "Security for the Rest of Us",
+    d: "Turning detections into decisions non-expert users can act on — through NAWI.",
   },
 ];
 ---
 
-<section id="about" class="section-fold pt-28 md:pt-36 pb-24 md:pb-28">
-  <div class="max-w-5xl mx-auto">
+<section id="about" class="pt-28 md:pt-36 pb-24 md:pb-28">
+  <div class="mx-auto max-w-3xl">
 
     <!-- ── Header ─────────────────────────────────────── -->
-    <div class="mb-14">
-      <p class="eyebrow mb-3">About</p>
-      <h1 class="page-title">The person behind the signal</h1>
-      <p class="text-ink-muted text-sm mt-4 max-w-2xl leading-relaxed">
-        Cybersecurity engineer, aspiring human-centered security researcher, and
-        the author of every signal on this site. This is the story of how the
-        question found me — and why it refuses to let go.
-      </p>
-    </div>
+    <header class="grid gap-8 md:grid-cols-[230px_1fr] md:gap-10 md:items-start">
+      <figure class="mx-auto w-[160px] sm:w-[200px] md:mx-0 md:w-full">
+        <img
+          src="/images/about/paola-at-about.webp"
+          alt="Paola Medrano sitting on a wooden footbridge over a mountain stream"
+          width="900"
+          height="1125"
+          loading="eager"
+          class="aspect-[4/5] w-full rounded-xl object-cover ring-1 ring-white/10"
+        />
+      </figure>
 
-    <!-- ── Story ──────────────────────────────────────── -->
-    <div class="max-w-2xl space-y-5 text-ink-muted leading-relaxed">
-      <p>
-        I started in Cochabamba, Bolivia — a country ranked
-        <span class="text-ink">140th out of 194</span> in the Global Cybersecurity
-        Index, where small and medium enterprises generate about
-        <span class="text-ink">44% of the national GDP</span> and, when I went
-        looking, almost nothing existed in the published literature about the
-        threats they actually face. That absence became my B.Sc. thesis: I
-        deployed EDR technology in real Bolivian SMEs, evaluated their security
-        posture against the NIST Cybersecurity Framework, and produced what I
-        believe is the first primary threat intelligence dataset from that
-        context — 234 malware detections, a cryptominer that survived a full
-        server replacement, and a clear lesson: you can't defend what nobody
-        has bothered to measure.
-      </p>
-      <p>
-        Security operations came next. In production, I triaged SIEM and EDR
-        alerts week after week and automated whatever repeated itself, from log
-        analysis to incident response playbooks. That's where I learned what
-        detection looks like when it's your pager, not your dataset. Then a
-        Fundación Carolina scholarship took me to Madrid, where I'm completing
-        an M.Sc. in Cybersecurity at the Universidad de Alcalá — researching
-        how to detect digital scams in Spanish and explain the risk in language
-        a citizen, not an analyst, can act on.
-      </p>
-      <p>
-        The moment that reframed everything was small. Detection had improved;
-        people were still frozen. An alert that says
-        <span class="text-ink">"malicious activity detected"</span> tells an
-        analyst what happened — it doesn't tell a person what it means, whether
-        to worry, or what to do next. Cybersecurity has made enormous progress
-        in detecting threats; what remains difficult is helping people
-        understand them. That is the gap I want to spend my career on: building
-        systems that help humans understand, trust, and respond to cyber
-        threats. A PhD in Human-Centered Security is the direction every step
-        below points to.
-      </p>
-    </div>
-
-    <!-- ── Trajectory ─────────────────────────────────── -->
-    <div id="trajectory" class="mt-24">
-      <div class="mb-10">
-        <p class="eyebrow mb-3">Trajectory</p>
-        <h2 class="page-title">The path so far</h2>
-        <p class="text-ink-muted text-sm mt-4 max-w-2xl leading-relaxed">
-          Each step a signal — from networks in Cochabamba to security operations
-          in production and research in Europe, all pointing to the same star.
+      <div>
+        <p class="eyebrow mb-3">About</p>
+        <h1 class="page-title">Paola Medrano</h1>
+        <p class="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-dim sm:text-[11px] sm:tracking-[0.18em]">
+          Cybersecurity engineer · aspiring researcher
         </p>
-      </div>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Adversarial robustness and explainability of AI-based fraud-detection
+          systems; human-centered security for non-expert users.
+        </p>
 
-      <div class="timeline max-w-3xl">
+        <div class="mt-6 space-y-5 text-[0.95rem] leading-relaxed text-ink-muted">
+          <p>
+            I'm a cybersecurity engineer from Cochabamba, Bolivia, now based in
+            Madrid. I came into security through networks, then spent time in
+            security operations — triaging alerts, investigating incidents, and
+            automating what repeated. The longer I worked there, the clearer the
+            gap became: detection can tell you something happened, but it rarely
+            helps the person on the other side understand what it means or what
+            to do next.
+          </p>
+          <p>
+            That question carried me from EDR research in Bolivian SMEs to an
+            M.Sc. in Cybersecurity at the Universidad de Alcalá, where my thesis
+            explores multimodal scam detection in Spanish with conversational
+            explanations. Today my work sits between security operations and
+            human-centered research, and a PhD in human-centered security is the
+            direction I'm working toward.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Experience ─────────────────────────────────── -->
+    <section id="experience" class="scroll-mt-24 mt-12 border-t border-white/[0.06] pt-10">
+      <h2 class="page-title page-title--sm mb-6">Experience</h2>
+
+      <div class="space-y-7">
         {
-          milestones.map((m) => (
-            <div
-              class:list={["timeline-item pb-10 last:pb-0", m.next && "timeline-item--next"]}
+          experience.map((item) => (
+            <AboutEntry
+              title={item.title}
+              org={item.org}
+              date={item.date}
+              place={item.place}
             >
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span class:list={["text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-0.5 rounded border shrink-0", m.next ? "text-pulsar border-pulsar/30" : "text-nova border-nova/30"]}>
-                  {m.year}
-                </span>
-                <span class="text-ink-dim text-[10px] font-mono uppercase tracking-[0.18em]">
-                  {m.tag}
-                </span>
-              </div>
-              <h3
-                class:list={[
-                  "mt-2.5 text-base font-semibold leading-snug",
-                  m.next ? "text-white" : "text-ink",
-                ]}
-              >
-                {m.title}
-                {m.next && (
-                  <span class="text-pulsar" aria-hidden="true"> ✦</span>
-                )}
-              </h3>
-              <p class="text-ink-muted text-sm mt-1">
-                {m.org}
-                {m.place && <span class="text-ink-dim"> · {m.place}</span>}
-              </p>
-              <p class="text-ink-muted text-sm mt-2 max-w-2xl leading-relaxed">
-                {m.text}
-              </p>
-            </div>
+              {item.text}
+            </AboutEntry>
           ))
         }
       </div>
-    </div>
+    </section>
 
-    <!-- ── Honors & Awards ────────────────────────────── -->
-    <div class="mt-24">
-      <div class="mb-10">
-        <p class="eyebrow mb-3">Honors &amp; Awards</p>
-        <h2 class="page-title">Selective recognition</h2>
-        <p class="text-ink-muted text-sm mt-4 max-w-2xl leading-relaxed">
-          Not a wall of certificates — just the moments that opened doors:
-          competitive fellowships, scholarships and one poster session that
-          changed how I think.
-        </p>
-      </div>
+    <!-- ── Education ──────────────────────────────────── -->
+    <section id="education" class="scroll-mt-24 mt-10 border-t border-white/[0.06] pt-10">
+      <h2 class="page-title page-title--sm mb-6">Education</h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="space-y-7">
         {
-          honors.map((h) => (
-            <div class="glass p-5 flex flex-col gap-1.5">
-              <p class="text-[10px] font-mono uppercase tracking-[0.18em] text-nova">
-                {h.year}
+          education.map((item) => (
+            <AboutEntry
+              title={item.title}
+              org={item.org}
+              date={item.date}
+              place={item.place}
+            >
+              {item.text}
+            </AboutEntry>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ── Teaching & Service ─────────────────────────── -->
+    <section id="teaching" class="scroll-mt-24 mt-10 border-t border-white/[0.06] pt-10">
+      <h2 class="page-title page-title--sm mb-6">Teaching &amp; Service</h2>
+
+      <div class="space-y-7">
+        {
+          teaching.map((item) => (
+            <AboutEntry
+              title={item.title}
+              org={item.org}
+              date={item.date}
+              place={item.place}
+            >
+              {item.text}
+            </AboutEntry>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ── Fellowships & Awards ───────────────────────── -->
+    <section id="awards" class="scroll-mt-24 mt-10 border-t border-white/[0.06] pt-10">
+      <h2 class="page-title page-title--sm mb-6">Fellowships &amp; Awards</h2>
+
+      <ul class="space-y-4">
+        {
+          awards.map((item) => (
+            <li class="grid grid-cols-1 gap-x-8 gap-y-0.5 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <div class="min-w-0">
+                <p class="text-sm text-ink">{item.name}</p>
+                {item.detail && (
+                  <p class="mt-0.5 text-xs text-ink-dim">{item.detail}</p>
+                )}
+              </div>
+              <p class="whitespace-nowrap font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-ink-dim sm:pt-0.5 sm:text-right">
+                {item.issuer} · {item.year}
               </p>
-              <h3 class="text-base font-semibold text-white leading-snug">{h.title}</h3>
-              <p class="text-ink-muted text-sm leading-relaxed">{h.line}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- ── Research Interests ─────────────────────────── -->
+    <section id="interests" class="scroll-mt-24 mt-10 border-t border-white/[0.06] pt-10">
+      <h2 class="page-title page-title--sm mb-5">Research Interests</h2>
+
+      <p class="max-w-2xl text-sm leading-relaxed text-ink-muted">
+        {researchInterests.join(" · ")}
+      </p>
+    </section>
+
+    <!-- ── Research focus ─────────────────────────────── -->
+    <section id="research-focus" class="scroll-mt-24 mt-10 border-t border-white/[0.06] pt-10">
+      <p class="eyebrow mb-3">Research focus</p>
+      <h2 class="page-title page-title--sm mb-6">My North Star</h2>
+
+      <p class="max-w-2xl text-lg font-medium leading-snug text-ink">
+        “How can intelligent security systems help people decide under
+        uncertainty?”
+      </p>
+
+      <div class="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-3">
+        {
+          pillars.map((p) => (
+            <div>
+              <h3 class="text-sm font-semibold text-ink">{p.t}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-ink-muted">{p.d}</p>
             </div>
           ))
         }
       </div>
-    </div>
 
-  </div>
-</section>
-
-<!-- ── CTA → /contact ───────────────────────────────────── -->
-<section class="pb-24 md:pb-32" aria-label="Next step">
-  <div class="max-w-3xl mx-auto px-4">
-    <div class="glass glass-hover relative p-8 md:p-10 text-center">
-      <p class="eyebrow mb-3">Next step</p>
-      <h2 class="page-title page-title--sm">Open to PhD opportunities</h2>
-      <p class="text-ink-muted text-sm mt-4 max-w-xl mx-auto leading-relaxed">
-        If your group works on human-centered security, explainable AI for
-        cyber defense, or usable security — I would love to talk.
+      <p class="mt-6 font-mono text-[11px]">
+        <a
+          href="/research"
+          class="text-ink-dim transition-colors hover:text-nova-soft"
+        >
+          See the research →
+        </a>
       </p>
-      <a href="/contact" class="btn btn-primary mt-7">
-        Get in touch
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </a>
+    </section>
+
+    <!-- ── Contact ────────────────────────────────────── -->
+    <div class="mt-10 border-t border-white/[0.06] pt-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-dim">
+        Contact
+      </p>
+      <p class="mt-2 font-mono text-sm">
+        <a
+          href="mailto:pmedrano566@gmail.com"
+          class="text-ink transition-colors hover:text-nova"
+        >
+          pmedrano566@gmail.com
+        </a>
+      </p>
     </div>
+
   </div>
 </section>
-
-<style>
-  /* Final milestone: a pulsar-green star marking the next horizon */
-  .timeline-item--next::before {
-    background: radial-gradient(circle, #ffffff 0%, var(--pulsar) 45%, transparent 72%);
-    box-shadow: 0 0 14px rgba(0, 207, 138, 0.75);
-    animation: next-pulse 2.6s ease-in-out infinite;
-  }
-  @keyframes next-pulse {
-    0%, 100% {
-      opacity: 0.85;
-      box-shadow: 0 0 10px rgba(0, 207, 138, 0.55);
-    }
-    50% {
-      opacity: 1;
-      box-shadow: 0 0 20px rgba(0, 207, 138, 0.95);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .timeline-item--next::before {
-      animation: none;
-      opacity: 1;
-    }
-  }
-</style>
