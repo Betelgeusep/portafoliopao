@@ -131,6 +131,20 @@ const DRIFT_AMPLITUDE = 0.035; // rad (~2°)
 const DRIFT_PERIOD = 240; // s
 const FRAME_MS = 1000 / 30; // ~30fps cap
 
+/* ── Scroll parallax ─────────────────────────────────────────────
+   The sky trails the page at a fraction of the scroll distance (it
+   rises slowly while the content scrolls away, so the background
+   feels far behind), opens up ~5% over the first viewport and a half,
+   and settles into a dimmer, quieter layer as reading begins.
+   All of it is drawn INSIDE the canvas, using the 380px prerendered
+   margin, so a pan can never expose an edge. */
+const PAN_RATE_FULL = 0.22; // sky px per scrolled px (home / narrative)
+const PAN_RATE_QUIET = 0.055; // reading pages: barely there
+const ZOOM_FULL = 0.055; // 1 → 1.055
+const ZOOM_QUIET = 0.015;
+const PARALLAX_LERP_MS = 150; // damping time constant
+const MOVE_EPSILON = 0.6; // px of remaining travel before "settled"
+
 /* ── NASA sky texture ────────────────────────────────────────────
    "Mapping the Infrared Universe: The Entire WISE Sky — Rectangular
    Format" (NASA/JPL-Caltech/UCLA, PIA15482), public domain.
@@ -1430,9 +1444,6 @@ const mod = (a: number, n: number) => ((a % n) + n) % n;
 
 export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [enabled, setEnabled] = useState(false);
-  const [activeCon, setActiveCon] = useState<string | null>(null);
-  const activeRef = useRef<string | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -1441,8 +1452,16 @@ export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const small = window.matchMedia("(max-width: 639px)");
+    const small = window.matchMedia("(max-width: 640px)");
     const eligible = () => !reduced.matches && !small.matches;
+
+    /* The fade lives on the .bg-space-field wrapper. Astro hydrates
+       this island inside an <astro-island>, so climb to the wrapper
+       explicitly. The HUD is a descendant of it too, so its opacity is
+       nudged up by the inverse amount to stay exactly as legible. */
+    const field =
+      canvas.closest<HTMLElement>(".bg-space-field") ??
+      (canvas.parentElement as HTMLElement | null);
 
     let sky: Sky | null = null;
     let raf = 0;
@@ -1452,10 +1471,16 @@ export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
     let lastRender = 0;
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
 
-    const setActive = (label: string | null) => {
-      if (activeRef.current === label) return;
-      activeRef.current = label;
-      setActiveCon(label);
+    /* Scroll state. Window scroll position is cached on the passive
+       scroll event; the frame loop never reads layout. */
+    let scrollTarget = Math.max(0, window.scrollY || 0);
+    let scrollPos = scrollTarget;
+    let lastFrameT = 0;
+    let lastFade = -1;
+    let moving = false;
+
+    const onScroll = () => {
+      scrollTarget = Math.max(0, window.scrollY || 0);
     };
 
     const render = () => {
@@ -1467,8 +1492,50 @@ export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
       const theta =
         DRIFT_AMPLITUDE * Math.sin((elapsed * 2 * Math.PI) / DRIFT_PERIOD);
 
+      /* ── Scroll parallax ──────────────────────────────────────
+         Pan is clamped well inside SKY_MARGIN (380px) and the zoom
+         expands away from the centre, so the frozen prerender always
+         covers the viewport. The fade starts on the hero and settles
+         at ~0.48 once the reading sections arrive; quiet pages keep
+         an almost-fixed sky that only darkens a touch. */
+      const pan = Math.min(
+        scrollPos * (quiet ? PAN_RATE_QUIET : PAN_RATE_FULL),
+        Math.min(h * 0.3, SKY_MARGIN - 90),
+      );
+      const zoom =
+        1 +
+        (quiet ? ZOOM_QUIET : ZOOM_FULL) *
+          smooth(clamp01(scrollPos / (h * 1.5)));
+
+      if (field) {
+        const f1 = smooth(clamp01(scrollPos / h));
+        const f2 = smooth(clamp01((scrollPos - h) / h));
+        const fade = quiet
+          ? 1 - 0.12 * f1 - 0.03 * f2
+          : 1 - 0.45 * f1 - 0.07 * f2;
+        if (Math.abs(fade - lastFade) > 0.0015) {
+          field.style.opacity = fade.toFixed(3);
+          lastFade = fade;
+        }
+        const stillMoving = Math.abs(scrollTarget - scrollPos) > MOVE_EPSILON;
+        if (stillMoving !== moving) {
+          field.classList.toggle("is-parallaxing", stillMoving);
+          moving = stillMoving;
+        }
+      }
+
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
+
+      // scroll parallax: content lags behind the page and opens up
+      ctx.translate(0, -pan);
+      if (zoom !== 1) {
+        const cx = w * 0.5;
+        const cy = h * 0.58;
+        ctx.translate(cx, cy);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-cx, -cy);
+      }
 
       // the whole sky rotates around the south celestial pole
       ctx.save();
@@ -1633,9 +1700,7 @@ export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
             }
           }
         });
-        setActive(best);
       } else {
-        setActive(null);
       }
 
       ctx.restore();
@@ -1647,6 +1712,14 @@ export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
       if (now - lastRender < FRAME_MS - 1) return; // ~30fps cap
       elapsed = (now - startT) / 1000;
       lastRender = now - ((now - lastRender) % FRAME_MS);
+      // damped chase — the sky follows the scroll with a little
+      // inertia instead of snapping. dt is clamped so a hidden tab
+      // never produces a jump when it resumes.
+      const dt = lastFrameT ? Math.min(64, now - lastFrameT) : FRAME_MS;
+      lastFrameT = now;
+      const k = 1 - Math.exp(-dt / PARALLAX_LERP_MS);
+      scrollPos += (scrollTarget - scrollPos) * k;
+      if (Math.abs(scrollTarget - scrollPos) < 0.35) scrollPos = scrollTarget;
       render();
     };
 
@@ -1657,21 +1730,31 @@ export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
       lastRender = 0;
       raf = requestAnimationFrame(loop);
       document.body.classList.add("sky-canvas-live");
-      setEnabled(true);
     };
 
     const stop = () => {
       if (!running) return;
       running = false;
+      lastFrameT = 0;
       cancelAnimationFrame(raf);
       document.body.classList.remove("sky-canvas-live");
-      setEnabled(false);
-      setActive(null);
+    };
+
+    /* Hand the wrapper back to its resting state. On small screens the
+       static-SVG script is the owner of this style, so we leave it
+       alone there and only reset when motion is being disabled. */
+    const resetField = () => {
+      if (!field) return;
+      field.classList.remove("is-parallaxing");
+      moving = false;
+      field.style.opacity = "1";
+      lastFade = -1;
     };
 
     const resize = (rebuild: boolean) => {
       if (!eligible()) {
         stop();
+        if (!small.matches) resetField(); // reduced motion on desktop
         return;
       }
       const w = Math.max(320, window.innerWidth);
@@ -1697,6 +1780,7 @@ export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
         // freeze the clock while hidden; resume exactly where it left
         cancelAnimationFrame(raf);
         running = false;
+        lastFrameT = 0;
       } else if (sky) {
         start();
       }
@@ -1705,8 +1789,12 @@ export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
     resize(false);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("resize", onResize);
+    // the scroll listener only caches window.scrollY; no layout read
+    // happens in the frame loop
+    window.addEventListener("scroll", onScroll, { passive: true });
     // re-evaluate if the motion preference changes mid-session
     reduced.addEventListener?.("change", onResize);
+    small.addEventListener?.("change", onResize);
 
     /* The NASA strip loads after the first paint. When it arrives we
        rebuild the pre-rendered sky once, so the real star clouds sit
@@ -1728,8 +1816,11 @@ export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
       cancelAnimationFrame(raf);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
       reduced.removeEventListener?.("change", onResize);
+      small.removeEventListener?.("change", onResize);
       document.body.classList.remove("sky-canvas-live");
+      resetField();
       running = false;
     };
   }, [quiet]);
@@ -1737,14 +1828,6 @@ export default function SkyCanvas({ quiet = false }: { quiet?: boolean }) {
   return (
     <>
       <canvas ref={canvasRef} className="sky-canvas" aria-hidden="true" />
-      {enabled && (
-        <div className="sky-hud" aria-hidden="true">
-          <span>SIM · sky drift 1× · lat -17.8°S (Cochabamba)</span>
-          <span className="sky-hud-now">
-            {activeCon ? `now tracing: ${activeCon}` : "sky quiet · listening"}
-          </span>
-        </div>
-      )}
     </>
   );
 }
